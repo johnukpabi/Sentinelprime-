@@ -83,7 +83,7 @@ function make(o) {
   if (seededPx) log("[D98] warmed " + seededPx + " prices from disk (v2.1.23)");
   setInterval(flushPx, 30e3).unref?.();
   const OHOST = () => process.env.OANDA_ENV === 'practice' ? 'https://api-fxpractice.oanda.com' : 'https://api-fxtrade.oanda.com';
-  const oanda = o.oanda || (async p => { let last = ''; for (let k = 0; k < 3; k++) { try { const r = await fetch(OHOST() + p, { headers: { Authorization: 'Bearer ' + String(process.env.OANDA_API_TOKEN || '').trim() }, signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.json(); last = 'HTTP ' + r.status; } catch (e) { last = e.message; } await new Promise(r => setTimeout(r, 800 * (k + 1))); } throw new Error(last); });
+  const oanda = o.oanda || (async p => { if (!String(process.env.OANDA_API_TOKEN || '').trim()) throw new Error('waiting for OANDA_API_TOKEN on server'); let last = ''; for (let k = 0; k < 3; k++) { try { const r = await fetch(OHOST() + p, { headers: { Authorization: 'Bearer ' + String(process.env.OANDA_API_TOKEN || '').trim() }, signal: AbortSignal.timeout(20000) }); if (r.ok) return await r.json(); last = 'HTTP ' + r.status; } catch (e) { last = e.message; } await new Promise(r => setTimeout(r, 800 * (k + 1))); } throw new Error(last); });
   let wasBenched = null;
   const ev = (k, s) => { if (s && (s.replay || s.late)) return; try { o.event && o.event(k, s, benched()); } catch (e) { log('[D98] event ' + e.message); } };
   const cost = (sym, px) => IS_C(sym) ? px * ((T98.crypto && T98.crypto.cost) || 0.0014) : PL.cost(sym, px);   /* crypto: 0.14 % round trip, as tested */
@@ -329,7 +329,7 @@ function make(o) {
       else if (up ? px <= stop : px >= stop) { s.hitSent = { kind: s.t1Sent ? 'lock' : 'sl', px: stop, t: T }; say(s.t1Sent ? 'win' : 'loss', `${s.t1Sent ? '🔒' : '⛔'} ${s.sym} live price hit the ${s.t1Sent ? 'lock' : 'stop'} ${fmt(s, stop)}`, T); ev('hit', s); } }
     for (const s of S.pend) { const n = NOW[s.sym]; if (n) s.now = n.px; }
     if (boot && !errs.length) S.replayed = true; else if (boot && errs.length < LIST.length) S.replayed = true;
-    S.scanAt = Date.now(); S.err = errs.slice(0, 3).join(' · '); save(); return { errs: errs.length }; }
+    S.scanAt = Date.now(); S.err = errs.slice(0, 3).join(' · '); if (errs.length && Date.now() - (S.errLogAt || 0) > 30 * 60e3) { S.errLogAt = Date.now(); log('[D98] ⚠️ data feed: ' + S.err.slice(0, 200)); } save(); return { errs: errs.length }; }
   const st = a => { const n = a.length, w = a.filter(x => x.r > 0).length, R = a.reduce((s, x) => s + x.r, 0); return { n, w, win: n ? +(100 * w / n).toFixed(1) : null, R: +R.toFixed(3), usd: +a.reduce((s, x) => s + (x.usd || 0), 0).toFixed(2) }; };
   function state() { const C = S.closed.filter(x => x.st === 'closed'), mk = {};
     for (const m of LIST) { const r = S.runs[m.sym]; if (r) mk[m.sym] = r; }

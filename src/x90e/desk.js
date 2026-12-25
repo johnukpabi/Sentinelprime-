@@ -155,7 +155,7 @@ function create(o) { const FILE = path.join(o.dataDir, 'x90e.json'), log = o.log
           manageOpen(sym, now); } catch (e) { errs.push(sym + ' · ' + e.message); } }
       /* v2.1.45: the replay is a full 12-month walk over every market and it produced 0 trades (hist.ms 1). Running it
      every 20 h and after every restart was pure allocation. Keep the result for 7 days unless it is empty. */
-      if (!process.env.X90E_NOHIST && (!S.hist || (S.hist.trades && S.hist.trades.length) ? Date.now() - S.hist.at > 7 * 24 * H : Date.now() - S.hist.at > 20 * H)) { try { history(); } catch (e) { errs.push('history: ' + e.message); log('[X90E] history ' + e.stack); } }
+      if (!process.env.X90E_NOHIST && (!S.hist || ((S.hist.trades && S.hist.trades.length) ? Date.now() - S.hist.at > 7 * 24 * H : Date.now() - S.hist.at > 20 * H))) { try { history(); } catch (e) { errs.push('history: ' + e.message); log('[X90E] history ' + e.stack); } }
     } finally { S.at = Date.now(); S.scans = (S.scans || 0) + 1; S.err = errs.length ? errs.slice(0, 3).join(' · ') : null; save(); busy = false; } }
   /* v2.1.45 JOHN — a real bug: this checked S.at, but the scan only ever writes S.at4. With S.at undefined every
      comparison was true, so the minute-tick re-ran a full scan (32 markets × OANDA loads + the replay) whenever the

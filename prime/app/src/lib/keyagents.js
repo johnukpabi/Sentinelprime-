@@ -61,9 +61,10 @@ module.exports = function makeKeyAgents({ load, save, oandaCandles, costOf, lots
   async function run() {
     if (busy) return; busy = true;
     try {
-      const W = [], lev = {}; let ok = 0;
+      if (!String(process.env.OANDA_API_TOKEN || '').trim()) { lastErr = 'waiting for OANDA_API_TOKEN on server'; log('KEYAGENTS ' + lastErr); return; }
+      const W = [], lev = {}; let ok = 0, firstErr = '';
       for (const s of SY) {
-        let bars; try { bars = (await oandaCandles(s.slice(0, 3) + '_' + s.slice(3), 'D', 400, 'M')).map(b => ({ t: b.t, o: b.o, h: b.h, l: b.l, c: b.c })); ok++; } catch (e) { continue; }
+        let bars; try { bars = (await oandaCandles(s.slice(0, 3) + '_' + s.slice(3), 'D', 400, 'M')).map(b => ({ t: b.t, o: b.o, h: b.h, l: b.l, c: b.c })); ok++; } catch (e) { if (!firstErr) firstErr = e.message || String(e); continue; }
         await new Promise(r => setTimeout(r, process.env.EDGE_FAST ? 0 : 120));
         const closed = bars.filter(b => b.t + DAY <= Date.now());
         const closedMsg = t => { log(`KEYAGENTS ${t.sym} ${t.kind} ${t.st} ${t.r}R`); emit({ id: 'ka-' + t.id + '-x', sym: t.sym, title: `${t.r > 0 ? '✅' : t.st === 'void' ? '⚪' : '⚠️'} 🤖 KEY AGENT ${t.kind} · ${t.sym} ${t.d > 0 ? 'BUY' : 'SELL'} closed ${t.r >= 0 ? '+' : ''}${t.r}R`, body: t.st === 'win' ? 'Target 3R reached.' : t.st === 'loss' ? 'Stopped out. Losses are counted, never hidden.' : t.st === 'time' ? '100 Daily candles passed: closed at the Daily close.' : (t.why || '') }); };
@@ -79,7 +80,7 @@ module.exports = function makeKeyAgents({ load, save, oandaCandles, costOf, lots
         for (const w of sc.watch) W.push({ sym: s, dp: dpOf(s), ...w });
         try { const r = detect(bars, 'D', Date.now(), priceOf(s)); if (r) lev[s] = r.levels; } catch (e) { }
       }
-      if (ok < 20) throw new Error('only ' + ok + '/30 markets loaded');
+      if (ok < 20) throw new Error('only ' + ok + '/30 markets loaded' + (firstErr ? ' — ' + firstErr : ''));
       if (!ST.fa) ST.fa = [];
       for (const w of W) { if (w.state !== 'waiting for the shift' || !w.checks.every(x => x[1]) || Date.now() - (w.sweepT + DAY) > 2 * DAY) continue; const fid = w.sym + '|' + w.kind + '|' + w.sweepT, fk = w.sym + '|' + w.kind; if (ST.fa.some(x => x && (x.id === fid || (x.k === fk && Date.now() - x.t < 6 * DAY)))) continue; ST.fa = [{ id: fid, k: fk, t: Date.now() }, ...ST.fa.filter(x => x && typeof x === 'object')].slice(0, 80);   /* one forming alert per market + side per 6 days */
         emit({ id: 'kaf-' + fid, sym: w.sym, title: `🧩 FORMING · 🤖 ${w.kind} Agent · ${w.d > 0 ? '▲ BUY' : '▼ SELL'} ${w.sym}`, body: `Old ${w.d > 0 ? 'low' : 'high'} ${fx(w.oldLvl, w.sym)} was swept. Becomes a signal only if a Daily candle CLOSES ${w.d > 0 ? 'above' : 'below'} ${fx(w.trig, w.sym)} within 5 days (SL ≈ ${fx(w.sl, w.sym)}). Not a signal yet.` }); }

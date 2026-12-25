@@ -40,11 +40,11 @@ module.exports = function create(o) {
     for (const s of SET.filter(x => x.sym === sym)) { if (S.bench[s.k] || S.open.some(x => x.k === s.k)) continue; const dir = E.fires(s, d, P, i); if (!dir) continue;
       const { T, S: Sx } = E.exitOf(s.x), t = { id: s.k + '-' + lt, k: s.k, sym, rule: s.rule, dir, sigT: lt, atr: P.I.atr[i], Tx: T, Sx, dp: dpOf(sym), at: now };
       S.open.push(t); log(`[N90] \ud83c\udfaf ${s.k} ${sym} ${dir > 0 ? 'BUY' : 'SELL'} (${s.rule})`); } }
-  let busy = false;
+  let busy = false, errLogAt = 0;
   async function cycle(first) { if (busy) return; busy = true; const now = Date.now();
     for (const sym of SYMS) { try { const need = !D[sym] || D[sym].length < 3200; merge(sym, await fetchBars(sym, need ? 5000 : 80)); delete S.err[sym];
         manage(sym, D[sym], Date.now()); if (!first || !need) { scan(sym, Date.now()); manage(sym, D[sym], Date.now()); } else { const c = D[sym].filter(b => b.t + H <= Date.now()); if (c.length) S.last[sym] = Math.max(S.last[sym] || 0, c[c.length - 1].t); } }
-      catch (e) { S.err[sym] = String(e.message || e).slice(0, 80); } await new Promise(r => setTimeout(r, 400)); }
+      catch (e) { S.err[sym] = String(e.message || e).slice(0, 80); if (Date.now() - errLogAt > 30 * 60e3) { errLogAt = Date.now(); log('[N90] ⚠️ data feed: ' + sym + ': ' + S.err[sym]); } } await new Promise(r => setTimeout(r, 400)); }
     S.at = now; save(); busy = false; }
   function start() { setTimeout(() => cycle(true).catch(() => {}), +(process.env.N90_DELAY_MS || 120e3));
     setInterval(() => { const m = new Date().getUTCMinutes(); if (m === 1 || m === 6 || m === 20) cycle(false).catch(() => {}); }, 60e3); }

@@ -37,11 +37,12 @@ module.exports = function makeEdge({ load, save, oandaCandles, costOf, lotsOf, e
   async function run() {
     if (busy) return; busy = true;
     try {
-      const M = {}; let ok = 0;
+      if (!String(process.env.OANDA_API_TOKEN || '').trim()) { lastErr = 'waiting for OANDA_API_TOKEN on server'; log('[edge] ' + lastErr); return; }
+      const M = {}; let ok = 0, firstErr = '';
       for (const s of SY) { try { const bars = await oandaCandles(s.slice(0, 3) + '_' + s.slice(3), 'D', 200, 'M'); const last = bars[bars.length - 1];
           const forming = last && Date.now() < last.t + 864e5 ? last : null; M[s] = { D: (forming ? bars.slice(0, -1) : bars).map(b => ({ t: b.t, o: b.o, h: b.h, l: b.l, c: b.c })), form: { D: forming }, spread: spreads[s] || 0 }; ok++; }
-        catch (e) { M[s] = { D: [], form: { D: null } }; } await new Promise(r => setTimeout(r, process.env.EDGE_FAST ? 0 : 120)); }
-      if (ok < 20) throw new Error('only ' + ok + '/30 markets loaded');
+        catch (e) { if (!firstErr) firstErr = e.message || String(e); M[s] = { D: [], form: { D: null } }; } await new Promise(r => setTimeout(r, process.env.EDGE_FAST ? 0 : 120)); }
+      if (ok < 20) throw new Error('only ' + ok + '/30 markets loaded' + (firstErr ? ' — ' + firstErr : ''));
       LAST = { M, at: Date.now() }; fCache = null;   // v1.9.24 kept for FORMING (≈30×200 small bars)
       for (const t of ST.trades)  /* v1.9.23 close finished trades first (frees slots) */ { if (t.st !== 'open') continue; const was = t.st, wasBe = !!t.be; LONE.follow(t, M);
         if (!t.test) { try { if (t.st === 'open' && t.be && !wasBe) onEv('be', t); if (t.st !== was) onEv('close', t); } catch (er) { log('[edge] onEv ' + er.message); } }   /* v1.9.42 cTrader copies follow the book */

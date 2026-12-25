@@ -3604,7 +3604,7 @@ server.listen(PORT, process.env.IP || '0.0.0.0', () => { console.log(`SENTINEL F
 // keep the free host awake (Render spins down after 15 idle minutes)
 const SELF_URL = (process.env.RENDER_EXTERNAL_URL || process.env.PUBLIC_URL || '').replace(/\/+$/, '');
 if (SELF_URL && process.env.RENDER) setInterval(() => fetch(SELF_URL + '/api/health').catch(() => {}), 10 * 60e3);   /* v1.9.53c low traffic: self-ping only on Render */
-process.on('unhandledRejection', e => console.error('unhandled', e && e.message));
+process.on('unhandledRejection', e => console.error('unhandled', e && (e.stack || e.message)));
 /* v2.3.36 ⚖️ 24/7 — John: "It has to run 24/7". This host only starts the app again when a request arrives, so after any
    exit at night the god eye slept for hours (19 Dec: 01:42→03:48, 04:25→06:28 …). Three guards:
    1 · a heartbeat through the public address every 4 min (no idle stop while alive);
@@ -3626,4 +3626,4 @@ if (process.env.PUBLIC_URL && !process.env.RENDER) setInterval(() => { try { fet
 let _hgAt = 0; setInterval(() => { try { const v8 = require('v8'); let h = v8.getHeapStatistics(); if (h.used_heap_size < h.heap_size_limit * 0.9 || Date.now() - _hgAt < 60e3) return; _hgAt = Date.now();
   try { if (typeof global.gc === 'function') global.gc(); } catch (e) { } h = v8.getHeapStatistics();
   if (h.used_heap_size >= h.heap_size_limit * 0.95) { console.log('[24/7] heap ' + Math.round(h.used_heap_size / 1048576) + '/' + Math.round(h.heap_size_limit / 1048576) + ' MB — clean hand-over before an out-of-memory crash'); wakeMe(4); setTimeout(() => process.exit(0), 500); } } catch (e) { } }, 10e3).unref?.();
-process.on('uncaughtException', e => console.error('uncaught', e && e.message));
+process.on('uncaughtException', e => console.error('uncaught', e && (e.stack || e.message)));

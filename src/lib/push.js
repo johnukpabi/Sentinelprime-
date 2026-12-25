@@ -210,7 +210,7 @@ async function sendTo(info, endpoints, topic) {
     h['Content-Length'] = String(body ? body.length : 0);
     const r = await fetch(s.endpoint, { method: 'POST', headers: h, body }); if (r.status === 404 || r.status === 410) gone(s.endpoint); if (!r.ok) throw new Error('push ' + r.status); return 1;
   }));
-  const ok = res.filter(r => r.status === 'fulfilled').length; console.log(`[push] ${info.ka ? 'AGENTS ' + info.title : info.gs || info.edge ? (info.edge ? 'PRIME X ' : 'GAP SNIPER ') + info.title : info.chat ? 'CHAT ' + (info.tag || '') : `FORMING ${info.dir} ${info.sym} Q${info.pq}`} → ${ok}/${mine.length} phones`);
+  const ok = res.filter(r => r.status === 'fulfilled').length; console.log(`[push] ${info.ka ? 'AGENTS ' + info.title : info.gs || info.edge ? (info.edge ? 'PRIME X ' : 'GAP SNIPER ') + info.title : info.chat ? 'CHAT ' + (info.tag || '') : `FORMING ${info.dir || info.side || ''} ${info.sym} Q${info.pq != null ? info.pq : '—'}`} → ${ok}/${mine.length} phones`);
   return { sent: ok, total: mine.length, ntfy: await nt };
 }
 // v1.9.8 Prime Plus alerts for everyone (owner switch): same phones as signals, not logged in /api/alerts.

@@ -107,7 +107,7 @@ function make({ DATA, event = () => { }, log = () => { } }) {
   }
 
   const OHOST = () => process.env.OANDA_ENV === 'practice' ? 'https://api-fxpractice.oanda.com' : 'https://api-fxtrade.oanda.com';
-  async function getJ(u) { let last = ''; for (let k = 0; k < 2; k++) { try { const r = await fetch(OHOST() + u, { headers: { Authorization: 'Bearer ' + String(process.env.OANDA_API_TOKEN || '').trim() }, signal: AbortSignal.timeout(8000) }); if (r.ok) return await r.json(); last = 'HTTP ' + r.status; } catch (e) { last = e.message; } await new Promise(r => setTimeout(r, 500 * (k + 1))); } throw new Error(last); }
+  async function getJ(u) { if (!String(process.env.OANDA_API_TOKEN || '').trim()) throw new Error('waiting for OANDA_API_TOKEN on server'); let last = ''; for (let k = 0; k < 2; k++) { try { const r = await fetch(OHOST() + u, { headers: { Authorization: 'Bearer ' + String(process.env.OANDA_API_TOKEN || '').trim() }, signal: AbortSignal.timeout(8000) }); if (r.ok) return await r.json(); last = 'HTTP ' + r.status; } catch (e) { last = e.message; } await new Promise(r => setTimeout(r, 500 * (k + 1))); } throw new Error(last); }
   async function fetchBars(c, tf, n) { const j = await getJ(`/v3/instruments/${c.id}/candles?granularity=${TFG[tf]}&price=M&count=${Math.min(5000, n)}`);
     return (j.candles || []).map(x => ({ t: Date.parse(x.time), o: +x.mid.o, h: +x.mid.h, l: +x.mid.l, c: +x.mid.c, done: !!x.complete })); }
   async function bars(c, tf) { const k = tf + ':' + c.sym; let B = BARS[k];
