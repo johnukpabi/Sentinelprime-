@@ -1,0 +1,13 @@
+Lesson three: fair value gaps. This is the zone Prime uses for its trend entries.
+
+A fair value gap is a three candle pattern. The middle candle moves so fast that the wick of the first candle and the wick of the third candle do not overlap. That empty space is the gap.
+
+Because one side was hardly traded, price often comes back to that gap later. Traders call this filling, or retesting, the gap.
+
+An inverse fair value gap is a gap that price broke straight through. After the break it often flips its role, like broken support turning into resistance.
+
+Prime waits for a fresh gap in the direction of the trend, then waits for price to come back and retest it on the fifteen minute chart. Only then can a trend setup form.
+
+On the Forming tab you can watch these setups build. A forming plan is not a signal. It becomes a signal only when all four agents agree.
+
+Gaps are zones of interest, not guarantees. Many gaps fail. Trading carries risk, so always use a stop loss.

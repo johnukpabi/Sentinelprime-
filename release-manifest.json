@@ -1,0 +1,11 @@
+{
+  "product": "Sentinel FX Prime",
+  "build": "2.3.60",
+  "release": "server.js",
+  "scope": "full",
+  "releaseSha256": "338ff30114f41919b3f6c4d8c5b982cf67655aa2564ef79ed08a84d3166631f3",
+  "packedSourceFiles": 207,
+  "projectFiles": 1023,
+  "generatedAt": "2026-12-25T00:16:18.869Z",
+  "policy": "Full safe mirror: excludes mutable state, credentials, secret files, signed links, sensitive screenshots, opaque archives and host data."
+}

@@ -1,0 +1,1298 @@
+[
+ {
+  "sym": "USDJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "AUDUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GBPUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "NZDUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURGBP",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURGBP",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURGBP",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDCAD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDCAD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDCAD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "AUDJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GBPJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURAUD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURAUD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURAUD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·!",
+  "short": ""
+ },
+ {
+  "sym": "EURJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPCAD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPCAD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GBPCAD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GBPCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURCAD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURCAD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURCAD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "The direction is right but price is in \"no man's land\" — there is no gap (FVG / iFVG) under it to lean on, so ",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "NZDJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDCAD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDCAD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "AUDCAD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "CADJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "CADJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "CADJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Price is in the zone, but no strong candle has proven that sellers are defending it yet. Entering before that ",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "CHFJPY",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "CHFJPY",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "CHFJPY",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURNZD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURNZD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURNZD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "The bigger trend is still pointing the other way. Taking it now means trading against the big money — I wait u",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPNZD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPNZD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·!",
+  "short": ""
+ },
+ {
+  "sym": "GBPNZD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDNZD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDNZD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "AUDNZD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "The bigger trend is still pointing the other way. Taking it now means trading against the big money — I wait u",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPAUD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GBPAUD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GBPAUD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "CADCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "CADCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "CADCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDCAD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDCAD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "NZDCAD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NZDCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "NZDCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDCHF",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "AUDCHF",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "AUDCHF",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "TRADE SELL EB",
+  "why": "Engine B · REVERSAL fired (tested 98.1% · 152 of 155 won on swing). Engine A · TREND: waiting for a strong 1H ",
+  "eng": "A· B✓!",
+  "short": ""
+ },
+ {
+  "sym": "USDSEK",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDSEK",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDSEK",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDZAR",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDZAR",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDZAR",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURNOK",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "EURNOK",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "EURNOK",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDNOK",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDNOK",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDNOK",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "XAGUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "XAGUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "XAGUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "XPTUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "XPTUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "XPTUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "XAUUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "XAUUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "XAUUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDMXN",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USDMXN",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USDMXN",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NATGAS",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NATGAS",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "NATGAS",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Buying here = buying at the top, after the rise already happened (chasing). From here price usually pulls back",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "UKOIL",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "UKOIL",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "UKOIL",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "USOIL",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "USOIL",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "USOIL",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "XPDUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "XPDUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "XPDUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "UK100",
+  "style": "scalp",
+  "bars": "330/330/330/330",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "UK100",
+  "style": "day",
+  "bars": "329/330/330/330",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "UK100",
+  "style": "swing",
+  "bars": "329/329/329/330",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "US500",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "US500",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "US500",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "US30",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "US30",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "US30",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "NAS100",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "NAS100",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·!",
+  "short": ""
+ },
+ {
+  "sym": "NAS100",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "ETHUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "ETHUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "ETHUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "GER40",
+  "style": "scalp",
+  "bars": "330/330/330/330",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "GER40",
+  "style": "day",
+  "bars": "329/330/330/330",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "GER40",
+  "style": "swing",
+  "bars": "329/329/329/330",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "JP225",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "JP225",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "JP225",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "No clear direction. In a choppy market a swing trade's small target gets hit on both sides — you get stopped b",
+  "eng": "A· B✓",
+  "short": ""
+ },
+ {
+  "sym": "BTCUSD",
+  "style": "scalp",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 8:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B✓",
+  "short": ""
+ },
+ {
+  "sym": "BTCUSD",
+  "style": "day",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "It is outside 7:00–17:00 Lagos. Outside these hours the market is thin — spreads widen and moves fake out. In ",
+  "eng": "A✓ B·",
+  "short": ""
+ },
+ {
+  "sym": "BTCUSD",
+  "style": "swing",
+  "bars": "329/329/329/329",
+  "v": "WAIT",
+  "why": "Selling here = selling at the bottom, after the drop already happened (chasing). From here price usually bounc",
+  "eng": "A· B✓",
+  "short": ""
+ }
+]

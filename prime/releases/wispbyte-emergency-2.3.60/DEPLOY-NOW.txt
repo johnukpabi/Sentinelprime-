@@ -1,0 +1,21 @@
+WISBYTE EMERGENCY — EXACT TWO ACTIONS
+
+1. In the existing Wispbyte server's Files page, upload sentinel-prime-recovery-2.3.60.js to the server root.
+   Do NOT delete or overwrite the existing data folder.
+
+2. In Startup, set the command to:
+   node sentinel-prime-recovery-2.3.60.js
+   Then restart the server and open its Console.
+
+The console will print:
+  HTTPS ADDRESS READY: https://...trycloudflare.com
+
+Copy that whole HTTPS address. In the installed Sentinel FX Prime app:
+  Settings → Server address → paste the new HTTPS address → Save → reopen Prime.
+
+The launcher preserves /home/container/data by linking it into the new 2.3.60 release.
+It does not download old GitLab code.
+
+A trycloudflare address is the fastest secure recovery route but changes after a tunnel restart.
+For a fixed address, set the existing Cloudflare named-tunnel token as CF_TUNNEL_TOKEN in Wispbyte,
+then restart and use the domain already attached to that named tunnel.

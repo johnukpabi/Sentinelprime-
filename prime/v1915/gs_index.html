@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gap Sniper · Sentinel FX Prime</title>
+<meta name="theme-color" content="#000000"><style>
+:root{--bg:#000;--card:#0d0d0f;--card2:#141417;--line:#24242a;--gold:#d4af37;--gold2:#f3d77a;--buy:#3b9eff;--sell:#ff4d4f;--txt:#ececec;--mut:#8b8b94;--ok:#2ecc71;--warn:#f5a623}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;flex:none}
+.brand b{display:block;letter-spacing:3px;font-size:15px;color:var(--gold)}.brand span{font-size:11px;color:var(--mut);letter-spacing:1px}
+.live{margin-left:auto;font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#555}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+main{padding:12px 12px 78px;max-width:1100px;margin:0 auto}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:10px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:12.5px;color:var(--mut)}.seg button.on{background:linear-gradient(180deg,#2a2410,#17140a);color:var(--gold2);box-shadow:inset 0 0 0 1px #5a4a17}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:6px 11px;border-radius:20px;border:1px solid var(--line);font-size:12px;color:var(--mut)}.chip.on{border-color:var(--gold);color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}
+.mk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;position:relative;overflow:hidden}
+.mk.hot{border-color:#5a4a17;box-shadow:0 0 0 1px #2a2410 inset}
+.mk .s{font-weight:700;letter-spacing:.5px}.mk .n{font-size:10.5px;color:var(--mut)}
+.mk .px{font-variant-numeric:tabular-nums;font-size:15px;margin-top:4px}.up{color:var(--buy)}.dn{color:var(--sell)}
+.mk .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;color:var(--mut)}
+.bd{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;margin:5px 4px 0 0}
+.bd.form{background:#2a2410;color:var(--gold2);animation:pul 1.6s infinite}.bd.buy{background:#0d2440;color:var(--buy)}.bd.sell{background:#3a1012;color:var(--sell)}.bd.g{background:var(--card2);color:var(--mut)}
+@keyframes pul{50%{opacity:.55}}
+.reach{font-size:10.5px;color:var(--mut);margin-top:6px;font-variant-numeric:tabular-nums}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(0,0,0,.95);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{padding:9px 0 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}.nav button.on{color:var(--gold)}.nav svg{width:22px;height:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:13px;letter-spacing:1px;color:var(--gold);text-transform:uppercase}
+.mut{color:var(--mut)}.sm{font-size:12px}.tab{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500;font-size:11px}
+.pbar{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;min-width:44px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#7a6320,var(--gold))}
+#sheet{position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;display:none}#sheet.on{display:block}
+.sh-top{position:sticky;top:0;z-index:2;background:rgba(0,0,0,.95);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.back{font-size:22px;padding:0 6px;color:var(--gold)}
+canvas{width:100%;display:block;border-radius:12px;background:#050506;border:1px solid var(--line)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.agc{background:var(--card2);border-radius:10px;padding:8px;border-left:3px solid #444}
+.agc.pass{border-color:var(--ok)}.agc.warn{border-color:var(--warn)}.agc.fail{border-color:var(--sell)}.agc.wait{border-color:#555}
+.agc b{font-size:11.5px;display:block}.agc span{font-size:11px;color:var(--mut)}
+.gp{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.st{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--card2);color:var(--mut);text-transform:uppercase}
+.st.fresh{color:var(--gold2)}.st.touched{color:#fff;background:#3a3215}.st.setup{color:#000;background:var(--gold)}.st.invalid{color:var(--sell)}.st.done{color:var(--mut)}
+.grade{font-weight:800;color:var(--gold)}
+.fe{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.fe .ic{font-size:18px;width:24px;text-align:center}.fe .tm{font-size:11px;color:var(--mut)}
+.big{font-size:22px;font-weight:700;color:var(--gold2)}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:var(--card2);border-radius:10px;padding:10px;text-align:center}.kpi small{display:block;color:var(--mut);font-size:11px}
+#lock{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#1a1505,#000 70%);display:none;align-items:center;justify-content:center;padding:24px}#lock.on{display:flex}
+#lock .box{width:100%;max-width:340px;text-align:center}#lock input{width:100%;padding:14px;border-radius:12px;border:1px solid #5a4a17;background:#0b0b0b;color:#fff;font-size:16px;text-align:center;letter-spacing:2px;margin:18px 0 10px}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#000;font-weight:800;letter-spacing:1px}
+.note{font-size:11.5px;color:var(--mut);border-left:2px solid var(--gold);padding:6px 10px;background:#0b0a06;border-radius:0 8px 8px 0;margin-top:8px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1a1505;border:1px solid var(--gold);color:var(--gold2);padding:9px 16px;border-radius:20px;font-size:12.5px;z-index:70;display:none}
+.lkp{text-align:center;padding:60px 18px;color:var(--mut)}.lkp b{display:block;color:var(--gold2);font-size:17px;letter-spacing:2px;margin:10px 0 6px}
+.sw2{display:flex;gap:6px;margin-top:8px}.sw2 button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-weight:700;font-size:12px}.sw2 button.on{border-color:var(--gold);color:var(--gold2);background:#17140a}
+.gbtn{margin-left:auto;margin-right:8px;padding:6px 10px;border:1px solid #5a4a17;border-radius:9px;color:var(--gold2);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;background:#0b0a06}.gbtn:active{border-color:var(--gold)}.gbtn+.live{margin-left:0}@media(max-width:380px){.brand span{display:none}}
+.legend{font-size:12px;color:var(--mut);margin:-4px 2px 10px;line-height:1.45}.todo{margin-top:10px;font-size:13.5px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.todo ol{margin:6px 0;padding-left:20px}.todo li{margin:3px 0}
+.zbar{display:flex;gap:6px;margin:0 0 6px}.zbar button{flex:1;padding:8px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:13px;font-weight:700}.zbar button:active{border-color:var(--gold)}.zbar button.on{border-color:var(--gold);color:var(--gold2)}
+</style></head>
+<body>
+<div class="top">
+ <svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="#d4af37" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="none" stroke="#d4af37" stroke-width="2"/><path d="M32 3v14M32 47v14M3 32h14M47 32h14" stroke="#d4af37" stroke-width="3"/><rect x="25" y="25" width="14" height="14" fill="#d4af37" opacity=".85"/></svg>
+ <div class="brand"><b>GAP SNIPER</b><span>Sentinel FX Prime · advanced · HTF FVG + iFVG</span></div>
+ <a class="gbtn" id="bGuide" href="guide.html" aria-label="Guide">📖 Guide</a>
+ <div class="live"><i class="dot" id="dot"></i><span id="clock">—</span></div>
+</div>
+<main id="main"></main>
+<nav class="nav" id="nav">
+ <button data-t="markets" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Markets</button>
+ <button data-t="future"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Future</button>
+ <button data-t="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</button>
+ <button data-t="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Results</button>
+</nav>
+<div id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1915"></script>
+</body></html>

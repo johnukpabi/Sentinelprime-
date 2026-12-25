@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:430px;background:#000;font-family:'Barlow','Inter',system-ui,sans-serif;color:#fff;padding:14px}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.in label{font:800 10px system-ui;letter-spacing:.18em;color:#c9a54a;display:flex;flex-direction:column;gap:5px}
+.in div{font:800 19px system-ui;color:#fff;padding:10px 12px;border-radius:10px}
+.g{color:#2bf07a}.r{color:#ff3b3b}.au{color:#f2c94c}

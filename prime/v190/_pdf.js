@@ -1,0 +1,2 @@
+const { chromium } = require('/opt/playwright/node_modules/playwright');
+(async () => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('file:///home/user/crtdesk/kit/cheat.html'); await p.pdf({ path: '/home/user/prime/v190/crt/crt-cheat-sheet.pdf', format: 'A4', printBackground: true }); await b.close(); })();

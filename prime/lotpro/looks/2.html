@@ -1,0 +1,38 @@
+<html><head><link rel=stylesheet href=common.css><style>
+body{background:#050505}
+.card{border-radius:22px;padding:16px;background:linear-gradient(160deg,#1a1408,#070707 40%);border:1px solid #3a2c0c;box-shadow:0 20px 50px rgba(0,0,0,.8)}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.sym{font:900 24px system-ui;letter-spacing:.02em}.sym em{font-style:normal;font:900 12px system-ui;padding:4px 10px;border-radius:20px;background:#2bf07a;color:#002a12;margin-left:8px;vertical-align:middle}
+.lot{font:900 13px system-ui;color:#000;background:linear-gradient(90deg,#fff1b8,#f2c94c,#c99a2b);padding:7px 14px;border-radius:30px;box-shadow:0 0 18px rgba(242,201,76,.5)}
+.in{margin-top:14px}.in div{background:#0e0e0e;border:1px solid #2c2416}
+.map{position:relative;height:440px;margin-top:8px;border-radius:16px;overflow:hidden;background:#080808;border:1px solid #1d1a12}
+.zone{position:absolute;left:0;right:0}
+.tpz{top:62px;height:74px;background:linear-gradient(180deg,rgba(43,240,122,.35),rgba(43,240,122,.06))}
+.slz{top:136px;height:270px;background:linear-gradient(180deg,rgba(255,59,59,.06),rgba(255,59,59,.38))}
+.ln{position:absolute;left:0;right:0;height:0;border-top:2px dashed}
+.ln.tp{top:62px;border-color:#2bf07a}.ln.en{top:136px;border-top:3px solid #f2c94c;box-shadow:0 0 14px #f2c94c}.ln.sl{top:406px;border-color:#ff3b3b}
+.pill{position:absolute;right:10px;transform:translateY(-50%);padding:8px 12px;border-radius:12px;text-align:right;backdrop-filter:blur(6px)}
+.pill i{display:block;font:800 10px system-ui;letter-spacing:.2em;font-style:normal;opacity:.85}
+.pill b{display:block;font:900 22px system-ui}.pill span{font:800 13px system-ui}
+.p-tp{top:52px;background:rgba(0,40,18,.85);border:1px solid #2bf07a;color:#2bf07a;box-shadow:0 0 16px rgba(43,240,122,.4)}
+.p-en{top:146px;background:rgba(40,30,5,.9);border:1px solid #f2c94c;color:#ffe9a8}
+.p-sl{top:380px;background:rgba(50,5,5,.9);border:1px solid #ff3b3b;color:#ff6b6b;box-shadow:0 0 16px rgba(255,59,59,.4)}
+.px{position:absolute;left:12px;transform:translateY(-50%);font:900 15px system-ui;padding:4px 8px;border-radius:6px;background:#000}
+.mid{position:absolute;left:12px;font:800 12px system-ui;letter-spacing:.15em}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.foot div{background:#0d0d0d;border:1px solid #241d10;border-radius:12px;padding:10px 6px;text-align:center}
+.foot i{display:block;font:800 9.5px system-ui;letter-spacing:.2em;color:#a99f86;font-style:normal}.foot b{font:900 16px system-ui}
+</style></head><body><div class=card>
+<div class=hd><div class=sym>BTCUSD<em>▲ BUY</em></div><div class=lot>0.05 LOT</div></div>
+<div class=in><label>BALANCE $<div>100,000</div></label><label>BALANCE ₦<div>139,052,000</div></label></div>
+<div class=map>
+<div class="zone tpz"></div><div class="zone slz"></div>
+<div class="ln tp"></div><div class="ln en"></div><div class="ln sl"></div>
+<div class=px style="top:62px;color:#2bf07a">47,500.0</div><div class=px style="top:136px;color:#f2c94c">47,010.3</div><div class=px style="top:406px;color:#ff3b3b">45,000.0</div>
+<div class="mid g" style="top:92px">+489.7 PTS</div><div class="mid r" style="top:250px">−2,010.3 PTS</div>
+<div class="pill p-tp"><i>TAKE PROFIT</i><b>+$23.25</b><span>₦32,337</span></div>
+<div class="pill p-en"><i>ENTRY · RISK 0.10%</i><b>0.05 LOT</b></div>
+<div class="pill p-sl"><i>STOP LOSS</i><b>−$101.75</b><span>₦141,478</span></div>
+</div>
+<div class=foot><div><i>R : R</i><b class=au>1 : 0.23</b></div><div><i>$ / POINT</i><b>$0.05</b></div><div><i>₦ / POINT</i><b>₦70</b></div></div>
+</div></body></html>

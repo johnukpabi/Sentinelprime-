@@ -1,0 +1,13 @@
+{
+  "name": "sentinel-fx-prime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sentinel FX Prime by Greg Ballerz (GB_FX) - 28 forex pairs + gold & silver, 4 strict agents (OANDA)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node uppcoder-start.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

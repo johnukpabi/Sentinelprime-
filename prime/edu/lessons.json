@@ -1,0 +1,50 @@
+[
+ {"n":1,"title":"Market structure","sub":"Highs and lows · uptrend · downtrend · range","scenes":[
+  {"v":"title","t":"Welcome to GB FX Prime Education. Lesson one: market structure. Before any entry, you need to know which way the market is really moving."},
+  {"v":"uptrend","t":"An uptrend makes higher highs and higher lows. Each pullback stops above the last low, and each push goes beyond the last high. Buyers are in control."},
+  {"v":"downtrend","t":"A downtrend is the mirror image. Lower highs and lower lows. Each bounce fails below the last high. Sellers are in control."},
+  {"v":"range","t":"When price keeps turning at the same high and the same low, the market is ranging. There is no clear side, so it is usually best to wait."},
+  {"v":"bos","t":"A break of structure happens when a candle closes beyond the last swing point. That close tells you the trend may be continuing, or changing."},
+  {"v":"prime","t":"Prime's trend setups need that break of structure on both the one hour and the four hour chart, pointing the same way. If the two timeframes disagree, Prime stays out."},
+  {"v":"end","t":"Next time you open a chart, mark the last two highs and the last two lows first. That one habit tells you the trend. Trading carries risk, so always use a stop loss."}]},
+ {"n":2,"title":"Support & resistance","sub":"Floors · ceilings · the bounce · the flip","scenes":[
+  {"v":"title","t":"Lesson two: support and resistance. These are the price levels the market remembers."},
+  {"v":"support","t":"Support is a floor. It is a price where buyers stepped in before and pushed the market back up. When price returns to that floor, buyers often appear again."},
+  {"v":"resistance","t":"Resistance is a ceiling. It is a price where sellers took control before and pushed the market down. Price often stalls when it reaches that ceiling again."},
+  {"v":"flip","t":"When a level finally breaks, it often flips its role. Old resistance becomes new support, and old support becomes new resistance."},
+  {"v":"zones","t":"Treat levels as zones, not thin lines. Price can poke a little through a level and still respect it. That is why a stop sits beyond the zone, not on it."},
+  {"v":"prime","t":"In Prime, open Analysis and look at nearest support and resistance. It shows the closest swing levels on each timeframe, so you can see where price may react."},
+  {"v":"end","t":"Before you buy, ask: is there resistance just above me? Before you sell, ask: is there support just below? Trading carries risk, so always use a stop loss."}]},
+ {"n":3,"title":"Fair value gaps","sub":"FVG · iFVG · why price returns","scenes":[
+  {"v":"title","t":"Lesson three: fair value gaps. This is the zone Prime uses for its trend entries."},
+  {"v":"fvg","t":"A fair value gap is a three candle pattern. The middle candle moves so fast that the wick of the first candle and the wick of the third candle do not overlap. That empty space is the gap."},
+  {"v":"fill","t":"Because one side was hardly traded, price often comes back to that gap later. Traders call this filling, or retesting, the gap."},
+  {"v":"ifvg","t":"An inverse fair value gap is a gap that price broke straight through. After the break it often flips its role, like broken support turning into resistance."},
+  {"v":"retest","t":"Prime waits for a fresh gap in the direction of the trend, then waits for price to come back and retest it on the fifteen minute chart. Only then can a trend setup form."},
+  {"v":"prime","t":"On the Forming tab you can watch these setups build. A forming plan is not a signal. It becomes a signal only when all four agents agree."},
+  {"v":"end","t":"Gaps are zones of interest, not guarantees. Many gaps fail. Trading carries risk, so always use a stop loss."}]},
+ {"n":4,"title":"Mean reversion","sub":"Stretched moves · the average · higher risk","scenes":[
+  {"v":"title","t":"Lesson four: mean reversion. Sometimes price runs too far, too fast, and snaps back."},
+  {"v":"stretch","t":"Think of the moving average as a rubber band. Prime uses the fifty period moving average on the one hour chart. When price moves very far away from it, the band is stretched."},
+  {"v":"atr","t":"To measure how far is far, Prime uses the average true range. A reversion setup needs the one hour close to be at least three times that range away from the average."},
+  {"v":"snap","t":"From that stretched point, price often moves back toward the average. The reversion trade aims for that move back."},
+  {"v":"risk","t":"This is counter trend trading. You trade against the recent push, so it uses a wider stop based on the four hour chart. Treat it as higher risk than a trend setup."},
+  {"v":"prime","t":"Prime only looks for reversion on cross pairs, the pairs without the US dollar, and shows them as Prime reversion on the Forming tab."},
+  {"v":"end","t":"A stretched market can stay stretched longer than you expect. Size small and respect the stop. Trading carries risk, so always use a stop loss."}]},
+ {"n":5,"title":"Risk and lot size","sub":"Why the stop decides your lot","scenes":[
+  {"v":"title","t":"Lesson five: risk and lot size. This lesson protects your account more than any other."},
+  {"v":"money","t":"Start with money, not with the lot. Decide how much you are willing to lose if this trade is wrong. Many traders risk a small part of the account, such as half a percent or one percent."},
+  {"v":"distance","t":"Next, look at the distance from your entry to your stop loss. A far stop needs a smaller lot. A close stop allows a bigger lot, for the same money at risk."},
+  {"v":"formula","t":"Size the lot so that hitting the stop loses exactly the amount you chose. Money at risk, divided by the stop distance, gives your position size."},
+  {"v":"prime","t":"Every Prime plan already shows a lot size, and how much you lose if the stop is hit. Change the account amount, and Prime recalculates it for you."},
+  {"v":"locked","t":"Never move your stop further away to avoid a loss. Prime keeps the stop loss locked. A small loss you accept is far better than a big loss you hoped would turn around."},
+  {"v":"end","t":"Protect the account first, and profits have time to grow. Trading carries risk, so always use a stop loss."}]},
+ {"n":6,"title":"News and spread","sub":"Red news · costs · staying out","scenes":[
+  {"v":"title","t":"Lesson six: news and spread. Two things that can turn a good setup into a losing trade."},
+  {"v":"news","t":"High impact news, shown in red, can make price jump straight through support, resistance, and even your stop loss. Spreads can also widen sharply at that moment."},
+  {"v":"shield","t":"Prime's News Shield pauses new trades around red news. You get a warning forty minutes before the event, and a voice alert when it starts."},
+  {"v":"spread","t":"Every trade also pays a cost. The spread is the gap between the buy price and the sell price, and some brokers add a commission. You pay it the moment you enter."},
+  {"v":"ratio","t":"A cost that looks small can be large compared to a tight stop. That is why Prime's Risk Guardian skips setups where the spread is more than three percent of the stop distance."},
+  {"v":"prime","t":"In Prime, open the News tab to see the next red events and the countdown. Plan your trades around them, not through them."},
+  {"v":"end","t":"Check the calendar before you trade, and always count your costs. Trading carries risk, so always use a stop loss. That is the end of this series. Thank you for learning with GB FX Prime."}]}
+]

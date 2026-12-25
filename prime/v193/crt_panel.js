@@ -1,0 +1,70 @@
+
+/* v1.9.3 📡 CRT SIGNALS panel (TEST) — sits on top of the CRT Desk. Forming alerts + signals from the CRT agent (server lib/crt-agent.js).
+   Owner sees everything and chooses who gets the alerts (only me / everyone). Members see it only when the owner picks "everyone". Never auto-trades. */
+(function () {
+  try {
+    const css = document.createElement('style');
+    css.textContent = '#crtSig{margin:0 0 8px;border:1px solid rgba(212,175,55,.38);border-radius:12px;background:#07090d;color:#e8e8e8;font:12px/1.35 Inter,system-ui,sans-serif;overflow:hidden}' +
+      '#crtSig .h{display:flex;align-items:center;gap:8px;padding:9px 11px;cursor:pointer;user-select:none}#crtSig .h b{font-size:12px;letter-spacing:.06em;color:#d4af37}' +
+      '#crtSig .tg{font-size:9px;font-weight:800;letter-spacing:.1em;padding:2px 6px;border-radius:99px;border:1px solid #ff9f43;color:#ff9f43}' +
+      '#crtSig .ct{margin-left:auto;color:#aab3bd;font-size:11px;white-space:nowrap}#crtSig .ct em{font-style:normal;color:#00e5a0;font-weight:700}' +
+      '#crtSig .bd{padding:0 10px 10px;max-height:44vh;overflow:auto}#crtSig .st{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}' +
+      '#crtSig .st span{background:#10141b;border:1px solid #1d2430;border-radius:8px;padding:4px 7px;font-size:11px}#crtSig .st b{color:#fff}' +
+      '#crtSig .sec{color:#7d8794;font-size:9.5px;letter-spacing:.12em;font-weight:700;margin:9px 0 2px}' +
+      '.crc{border:1px solid #1d2430;border-left:3px solid #3b9eff;border-radius:10px;padding:8px 9px;margin:6px 0;background:#0b0e14;cursor:pointer}.crc.s{border-left-color:#ff4d4f}.crc.f{border-left-style:dashed;opacity:.95}' +
+      '.crc .t{display:flex;gap:6px;align-items:center;font-weight:700;font-size:12.5px}.crc .t i{font-style:normal;margin-left:auto;color:#8a93a0;font-weight:500;font-size:10.5px;white-space:nowrap}' +
+      '.crc .l{color:#b9c2cc;font-size:11.5px;margin-top:3px}.crc .l b{color:#fff;font-weight:600}.crc .w{color:#ff9f43;font-size:10.5px;margin-top:3px}' +
+      '#crtSig .sw{display:flex;gap:6px;align-items:center;margin:4px 0 2px}#crtSig .sw span{color:#8a93a0;font-size:10.5px;white-space:nowrap}' +
+      '#crtSig .sw button{flex:1;padding:7px 4px;border-radius:9px;border:1px solid #2a3240;background:#0f131a;color:#ccd;font-weight:700;font-size:11.5px}#crtSig .sw button.on{border-color:#d4af37;color:#d4af37;background:rgba(212,175,55,.1)}' +
+      '#crtSig .nt{color:#7d8794;font-size:10.5px;margin-top:8px;line-height:1.45}#crtSig .em{color:#8a93a0;font-size:11.5px;padding:6px 2px}';
+    document.head.appendChild(css);
+    let D = null, busy = false, at = 0;
+    const open = () => LS.get('crtSigOpen', '1') !== '0';
+    const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fx = (v, dp) => v == null || !isFinite(v) ? '—' : (+v).toFixed(dp);
+    const tw = t => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short', hour12: false }).format(new Date(t)); } catch { return ''; } };
+    const isOw = () => typeof ME !== 'undefined' && ME && ME.owner;
+    function card(x, kind) {
+      const dp = x.dp, buy = x.d === 1, ltf = x.tf === 'h4' ? '15m' : '5m', htf = x.tf === 'h4' ? '4H' : '1H';
+      if (kind === 'f') return `<div class="crc f${buy ? '' : ' s'}" data-sym="${esc(x.sym)}" data-tf="${esc(x.tf)}"><div class="t">🧩 FORMING · ${buy ? 'BUY' : 'SELL'} ${esc(x.sym)} · ${esc(x.tfl)}<i>${tw(x.T)}</i></div>` +
+        `<div class="l">${htf} candle swept the ${buy ? 'low' : 'high'} <b>${fx(x.key, dp)}</b> and closed back inside. <b>Not a signal yet</b> — waiting for the ${ltf} MSS.</div>` +
+        `<div class="l">Plan: entry near <b>${fx(x.edge, dp)}</b> · ⛔ SL <b>${fx(x.sl, dp)}</b> · TP1 <b>${fx(x.tp1, dp)}</b> (50%) · <b>${x.lots == null ? '—' : x.lots.toFixed(2)}</b> lots</div>${x.note ? `<div class="w">⚠ ${esc(x.note)}</div>` : ''}</div>`;
+      const st = x.status === 'OPEN' ? (x.half ? 'LIVE · TP1 ✓ · SL at entry' : 'LIVE') : x.status === 'TP2' ? '✅ TP2 hit' : x.status === 'BE' ? '✅ TP1 then break-even' : x.status === 'SL' ? '⛔ Stopped' : '⏱ Closed (time)';
+      const r = x.status === 'OPEN' ? '' : ` · <b style="color:${x.r >= 0 ? '#00e5a0' : '#ff4d4f'}">${x.r >= 0 ? '+' : ''}${x.r}R</b>`;
+      return `<div class="crc${buy ? '' : ' s'}" data-sym="${esc(x.sym)}" data-tf="${esc(x.tf)}"><div class="t">${buy ? '🟢' : '🔴'} ${buy ? 'BUY' : 'SELL'} ${esc(x.sym)} · ${esc(x.tfl)} · ${st}${r}<i>${tw(x.t)}</i></div>` +
+        `<div class="l">Entry <b>${fx(x.entry, dp)}</b> · ⛔ SL <b>${fx(x.sl, dp)}</b> · TP1 <b>${fx(x.tp1, dp)}</b> (half, SL → entry) · TP2 <b>${fx(x.tp2, dp)}</b></div>` +
+        `<div class="l">${x.lots == null ? '—' : x.lots.toFixed(2)} lots · $${x.riskUSD} risk · CRH ${fx(x.crh, dp)} / CRL ${fx(x.crl, dp)}</div></div>`;
+    }
+    function render() {
+      const el = document.getElementById('txCrt'); if (!el || !D) return;
+      let p = document.getElementById('crtSig');
+      if (D.hidden) { if (p) { p.remove(); window.dispatchEvent(new Event('resize')); } return; }
+      if (!p) { p = document.createElement('div'); p.id = 'crtSig'; el.prepend(p); }
+      const s = D.stats || {}, f = D.forming || [], o = D.open || [], rc = D.recent || [], op = open();
+      p.innerHTML = `<div class="h" id="crtSigH"><b>📡 CRT SIGNALS</b><span class="tg">TEST</span><span class="ct">${f.length ? `<em>${f.length}</em> forming · ` : ''}${o.length ? `<em>${o.length}</em> live · ` : ''}${s.n || 0} signals ${op ? '▴' : '▾'}</span></div>` + (op ? `<div class="bd">` +
+        (isOw() ? `<div class="sw"><span>Alerts to:</span><button data-pub="0" class="${D.public ? '' : 'on'}">👑 Only me</button><button data-pub="1" class="${D.public ? 'on' : ''}">👥 Everyone</button></div>` : '') +
+        `<div class="st"><span>Signals <b>${s.n || 0}</b></span><span>Closed <b>${s.done || 0}</b></span><span>Reached TP1 <b>${s.winRate == null ? '—' : s.winRate + '%'}</b></span><span>Net <b style="color:${(s.netR || 0) >= 0 ? '#00e5a0' : '#ff4d4f'}">${(s.netR || 0) >= 0 ? '+' : ''}${s.netR || 0}R</b></span></div>` +
+        (f.length ? `<div class="sec">FORMING · NOT SIGNALS YET</div>` + f.map(x => card(x, 'f')).join('') : '') +
+        (o.length ? `<div class="sec">LIVE SIGNALS</div>` + o.map(x => card(x, 'o')).join('') : '') +
+        (!f.length && !o.length ? `<div class="em">Watching XAUUSD, XAGUSD and the 7 majors on 1H→5m and 4H→15m. A forming alert comes when an hour (or 4-hour) candle sweeps a high/low and closes back inside; the signal comes on the MSS.</div>` : '') +
+        (rc.length ? `<div class="sec">RESULTS</div>` + rc.slice(0, 12).map(x => card(x, 'o')).join('') : '') +
+        `<div class="nt">TEST mode: the 1-year back-test of these exact rules lost money (1H→5m −173.7R, 4H→15m −51.6R). Never auto-traded, not counted in Prime's results. Tap a card to load it in the desk.</div></div>` : '');
+      window.dispatchEvent(new Event('resize'));
+    }
+    async function load(force) {
+      if (busy || (!force && Date.now() - at < 25e3)) return; busy = true;
+      try { const r = await fetch('/api/crt/sig', { cache: 'no-store', credentials: 'same-origin' }); if (r.ok) { D = await r.json(); at = Date.now(); render(); } } catch {} busy = false;
+    }
+    document.addEventListener('click', async e => {
+      if (e.target.closest('#crtSigH')) { LS.set('crtSigOpen', open() ? '0' : '1'); render(); return; }
+      const pb = e.target.closest('#crtSig [data-pub]');
+      if (pb) { if (typeof owKey === 'undefined' || !owKey) { toast('Open 👑 Owner and enter your key first'); return; }
+        try { const r = await post('api/owner/crt', { key: owKey, did: DID, public: pb.dataset.pub === '1' }); if (r && r.error) toast(r.error); else { toast(pb.dataset.pub === '1' ? 'CRT alerts now go to everyone' : 'CRT alerts now go only to you'); load(true); } } catch { toast('Could not save'); } return; }
+      const c = e.target.closest('#crtSig .crc');
+      if (c) { const f = document.getElementById('crtFrame'); if (f && f.contentWindow) { f.contentWindow.postMessage({ crt: 'open', sym: c.dataset.sym, tf: c.dataset.tf }, location.origin); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    });
+    const _set = setTab; setTab = function (t) { const r = _set.apply(this, arguments); try { if (t === 'crt' && tab === 'crt') { render(); load(true); } } catch {} return r; };
+    setInterval(() => { try { if (typeof tab !== 'undefined' && tab === 'crt' && !document.hidden) load(false); } catch {} }, 30e3);
+    setTimeout(() => { try { if (typeof tab !== 'undefined' && tab === 'crt') load(true); } catch {} }, 600);
+  } catch (e) { console.warn('crt signals', e); }
+})();

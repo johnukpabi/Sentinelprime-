@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('assert');
+const L=require('./ledger'),R=require('./replay');
+const record=L.confirm({instrument:'XAUUSD',observedAt:0,decisionAt:1,evidence:{ruleId:'unit'},plan:{side:'buy',entry:100,stop:99,targets:[101,102,103],timeframe:'H4'}});
+const winBars=[{t:2,o:100,h:101.3,l:99.8,c:101},{t:3,o:101,h:103.1,l:100.7,c:103}];
+const won=R.replay(record,winBars,{startIndex:0,maxBars:10});
+assert.equal(won.outcome,'WIN');assert.deepEqual(won.targetHits,[0,1,2]);assert.equal(won.record.state,'WON');assert(R.assertMapStable(record,won.record));assert.equal(won.record.plan.stop,99);assert.deepEqual(won.record.plan.targets,[101,102,103]);
+const sameBar=[{t:2,o:100,h:101.4,l:98.8,c:100.5}];
+const loss=R.replay(record,sameBar,{startIndex:0});
+assert.equal(loss.outcome,'LOSS');assert.equal(loss.record.state,'CLOSED');assert.equal(loss.events[0].type,'STOP_FIRST');assert(R.assertMapStable(record,loss.record));
+const waiting=R.replay(record,[{t:2,o:100,h:100.5,l:99.5,c:100.1}],{startIndex:0,maxBars:1});
+assert.equal(waiting.outcome,'OPEN');assert.equal(waiting.record.state,'HOLD_WAIT');assert(R.assertMapStable(record,waiting.record));
+console.log('Eye of Ra locked candle-by-candle replay: PASS');

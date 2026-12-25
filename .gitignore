@@ -1,0 +1,15 @@
+# Prime never commits mutable state or secrets
+data/
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*token*
+*secret*
+*credential*
+.ssh/
+node_modules/
+uploads/

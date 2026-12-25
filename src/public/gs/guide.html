@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gap Sniper · Full Guide</title>
+<style>
+:root{--bg:#000;--card:#0d0d0f;--card2:#141417;--line:#24242a;--gold:#d4af37;--gold2:#f3d77a;--buy:#3b9eff;--sell:#ff4d4f;--txt:#ececec;--mut:#9a9aa3;--ok:#2ecc71;--warn:#f5a623}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line);padding:9px 12px;display:flex;align-items:center;gap:10px}
+.top a{color:var(--gold);text-decoration:none;font-size:22px;padding:0 6px}.top b{color:var(--gold);letter-spacing:2px}
+main{max-width:820px;margin:0 auto;padding:14px 14px 60px}
+h1{color:var(--gold2);font-size:22px;letter-spacing:1px;margin:6px 0 2px}h2{color:var(--gold);font-size:16px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px}
+h3{font-size:15px;margin:14px 0 4px;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.mut{color:var(--mut)}.sm{font-size:13px}.up{color:var(--buy)}.dn{color:var(--sell)}.g{color:var(--gold2)}
+.note{font-size:13.5px;color:#d9d3bd;border-left:3px solid var(--gold);padding:8px 12px;background:#0b0a06;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{font-size:13.5px;color:#ffd0d0;border-left:3px solid var(--sell);padding:8px 12px;background:#140707;border-radius:0 8px 8px 0;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px}
+.bd{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;white-space:nowrap}.bd.form{background:#2a2410;color:var(--gold2)}.bd.buy{background:#0d2440;color:var(--buy)}.bd.sell{background:#3a1012;color:var(--sell)}.bd.gr{background:var(--card2);color:var(--mut)}
+.st{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);text-transform:uppercase}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.toc a{color:var(--gold2);text-decoration:none}.toc li{margin:2px 0}
+.ag{display:grid;grid-template-columns:1fr;gap:8px}.agc{background:var(--card2);border-radius:10px;padding:10px;border-left:3px solid var(--ok)}
+.qa{display:grid;gap:8px;margin:6px 0}.qr{background:var(--card2);border-radius:10px;padding:9px 11px;font-size:14px}.qr>div{margin-bottom:5px}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
+@media print{.top{display:none}body{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+</style></head>
+<body>
+<div class="top"><a href="index.html" onclick="if(history.length>1&&document.referrer){history.back();return false}">‹</a><b>📖 GAP SNIPER GUIDE</b></div>
+<main>
+<h1>🎯 Gap Sniper: the full guide</h1>
+<div class="mut sm">Sentinel FX Prime · advanced indicator by Greg Ballerz (GB_FX) · every time is WAT (Nigeria time)</div>
+
+<div class="card toc"><h2>Contents</h2><ol>
+<li><a href="#which">⚡ Quick answer: BUY or SELL?</a></li>
+<li><a href="#what">What Gap Sniper is</a></li>
+<li><a href="#words">The words you need</a></li>
+<li><a href="#lanes">The 3 lanes (time frames)</a></li>
+<li><a href="#markets">Markets screen: every badge</a></li>
+<li><a href="#detail">Market details screen</a></li>
+<li><a href="#chart">The chart: colours + zoom</a></li>
+<li><a href="#peek">⚡ Early peek + survival %</a></li>
+<li><a href="#forecast">🔭 Gap forecast (one candle ahead)</a></li>
+<li><a href="#candles">🕯 Candle patterns (all 43)</a></li>
+<li><a href="#projected">🔮 Projected candles (👻 + "if it closes here")</a></li>
+<li><a href="#news">📰 Live news + ⚠ fake candles</a></li>
+<li><a href="#agents">The 4 agents + grades A/B/C</a></li>
+<li><a href="#setup">How a setup is made (entry, SL, TP)</a></li>
+<li><a href="#future">🔮 Future Map</a></li>
+<li><a href="#tabs">Alerts tab, Results tab, phone alerts</a></li>
+<li><a href="#honest">The honest truth: what the tests found</a></li>
+<li><a href="#use">How to use it in real trading</a></li>
+<li><a href="#access">Access, sleeping and running 24/7</a></li>
+<li><a href="#faq">Questions and problems</a></li>
+</ol></div>
+
+<div class="card" id="which" style="border-color:#5a4a17"><h2>⚡ Quick answer: is it BUY or SELL?</h2>
+<div class="qa">
+<div class="qr"><div><span class="bd sell">🎯 SELL · B</span> <span class="bd buy">🎯 BUY · A</span></div><b>This is the trade.</b> Entry, SL and TP are ready. Tap the card to read them. Only these are trades.</div>
+<div class="qr"><div><span class="bd form">⚡ <span class="dn">SELL</span> zone ▼ · 92% stays</span></div>A <b>bearish</b> gap is forming now. Later it can give a SELL. <b class="g">Wait, no trade yet.</b></div>
+<div class="qr"><div><span class="bd form">⚡ <span class="up">BUY</span> zone ▲ · 80% stays</span></div>A <b>bullish</b> gap is forming now. Later it can give a BUY. <b class="g">Wait, no trade yet.</b></div>
+<div class="qr"><div><span class="bd gr">4 sell zones · B</span></div>Gaps already on the chart, waiting for price to come back. <b class="g">Wait.</b></div>
+</div>
+<p><b>▼ red arrow = SELL side. ▲ blue arrow = BUY side.</b> A SELL zone turns into 🎯 SELL only when all 3 happen:</p>
+<ol><li>The candle closes and the gap is still there.</li><li>Price comes back <b>UP</b> into the zone (for a BUY zone: back <b>DOWN</b>).</li><li>A <span class="dn">red</span> confirmation candle (15m on Intraday, 1H on Swing, 4H on Daily) closes back below the middle of the zone (for BUY: a <span class="up">blue</span> one closing above).</li></ol>
+<p>Then the card changes to <b>🎯 SELL</b> and you get a phone alert (grade A and B). Tap any card: the <b>"What to do"</b> box shows the exact zone and middle price.</p>
+<div class="warn"><b>"92% stays" is NOT a 92% chance to win.</b> It only means the gap will very likely still exist when the candle closes. After a gap, price went up or down about 50/50 in testing. Always use the stop loss and risk small.</div>
+</div>
+
+<div class="card" id="what"><h2>1 · What Gap Sniper is</h2>
+<p>Gap Sniper watches <b>30 markets</b> (28 forex pairs + Gold + Silver) live from OANDA. It finds <b>price gaps</b> (Fair Value Gaps) on the bigger time frames. Then it follows every gap and tells you:</p>
+<ul>
+<li>where each gap is, and whether it is still <b>valid</b> or has <b>failed</b>;</li>
+<li>when price comes back <b>into</b> a gap;</li>
+<li>when a <b>confirmation candle</b> makes a BUY or SELL <b>setup</b> (entry, stop loss, take profit);</li>
+<li>what <b>4 agents</b> think about each gap (grade A, B or C);</li>
+<li>a gap that is <b>forming right now</b>, before the candle closes, and the <b>% chance it stays</b>;</li>
+<li>how far price is likely to travel next (<b>Future Map</b>), with real % chances.</li>
+</ul>
+<div class="note"><b>Watch-only.</b> Gap Sniper never places trades and never touches your cTrader. It is a map and a helper, not an auto-trader.</div>
+</div>
+
+<div class="card" id="words"><h2>2 · The words you need</h2>
+<h3>Candle and time frame</h3>
+<p>Each candle shows the price for a fixed time: <b>15m</b> = 15 minutes, <b>1H</b> = 1 hour, <b>4H</b> = 4 hours, <b>D</b> = 1 day, <b>W</b> = 1 week. Blue candle = price went up. Red candle = price went down.</p>
+<h3>ATR (how much the market normally moves)</h3>
+<p>ATR = the average size of one candle (last 14 candles). Gap Sniper measures sizes and distances in ATR so that Gold, Silver and every pair can be compared. <b>0.5 ATR</b> = half of a normal candle. <b>2 ATR</b> = two normal candles.</p>
+<h3>FVG: Fair Value Gap (the main thing)</h3>
+<p>Look at <b>3 candles in a row</b>. If candle 3 does not touch candle 1, the space between them is a gap: price moved so fast that nothing traded there.</p>
+<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+<rect width="640" height="230" rx="12" fill="#0b0b0e"/>
+<text x="160" y="22" fill="#3b9eff" font-size="14" font-weight="700" text-anchor="middle">BULLISH FVG (price jumped UP)</text>
+<line x1="70" y1="150" x2="70" y2="205" stroke="#ff4d4f" stroke-width="2"/><rect x="58" y="160" width="24" height="35" fill="#ff4d4f"/>
+<line x1="150" y1="70" x2="150" y2="200" stroke="#3b9eff" stroke-width="2"/><rect x="138" y="80" width="24" height="110" fill="#3b9eff"/>
+<line x1="230" y1="45" x2="230" y2="110" stroke="#3b9eff" stroke-width="2"/><rect x="218" y="55" width="24" height="45" fill="#3b9eff"/>
+<rect x="55" y="110" width="250" height="40" fill="rgba(59,158,255,.2)" stroke="#3b9eff" stroke-dasharray="4 3"/>
+<text x="292" y="134" fill="#3b9eff" font-size="12" text-anchor="end">GAP</text>
+<text x="70" y="222" fill="#999" font-size="11" text-anchor="middle">1</text><text x="150" y="222" fill="#999" font-size="11" text-anchor="middle">2</text><text x="230" y="222" fill="#999" font-size="11" text-anchor="middle">3</text>
+<text x="480" y="22" fill="#ff4d4f" font-size="14" font-weight="700" text-anchor="middle">BEARISH FVG (price fell DOWN)</text>
+<line x1="390" y1="30" x2="390" y2="85" stroke="#3b9eff" stroke-width="2"/><rect x="378" y="40" width="24" height="35" fill="#3b9eff"/>
+<line x1="470" y1="35" x2="470" y2="165" stroke="#ff4d4f" stroke-width="2"/><rect x="458" y="45" width="24" height="110" fill="#ff4d4f"/>
+<line x1="550" y1="125" x2="550" y2="190" stroke="#ff4d4f" stroke-width="2"/><rect x="538" y="135" width="24" height="45" fill="#ff4d4f"/>
+<rect x="375" y="85" width="250" height="40" fill="rgba(255,77,79,.2)" stroke="#ff4d4f" stroke-dasharray="4 3"/>
+<text x="612" y="109" fill="#ff4d4f" font-size="12" text-anchor="end">GAP</text>
+<text x="390" y="222" fill="#999" font-size="11" text-anchor="middle">1</text><text x="470" y="222" fill="#999" font-size="11" text-anchor="middle">2</text><text x="550" y="222" fill="#999" font-size="11" text-anchor="middle">3</text>
+</svg>
+<ul>
+<li><b class="up">Bullish gap</b>: candle 3's low is above candle 1's high. The gap is the zone between them. When price comes back down into it, traders look for a <b>BUY</b>.</li>
+<li><b class="dn">Bearish gap</b>: candle 3's high is below candle 1's low. When price comes back up into it, traders look for a <b>SELL</b>.</li>
+<li>Gap Sniper ignores very small gaps (smaller than <b>0.1 ATR</b>).</li>
+</ul>
+<h3>iFVG: inverse gap</h3>
+<p>If a candle <b>closes right through</b> a gap, the gap has <b>failed</b>. The same zone then flips to the other side and becomes an <b>iFVG</b> (inverse gap). A failed bullish gap becomes a bearish iFVG, and the other way round. On the chart, an iFVG has a <b>dashed</b> border.</p>
+<h3>Gap status words</h3>
+<table>
+<tr><td><span class="st" style="color:#f3d77a">fresh</span></td><td>Price has not come back to the gap yet.</td></tr>
+<tr><td><span class="st" style="color:#fff;background:#3a3215">touched</span></td><td>Price is back inside the gap. Gap Sniper is waiting for a confirmation candle.</td></tr>
+<tr><td><span class="st" style="color:#000;background:#d4af37">setup</span></td><td>A confirmation candle came. There is now an entry, stop loss and take profit.</td></tr>
+<tr><td><span class="st" style="color:#ff4d4f">invalid</span></td><td>A candle closed through the gap. The gap failed (and may flip to an iFVG).</td></tr>
+<tr><td><span class="st">done</span></td><td>The setup finished: hit TP ✅, hit SL ❌ or closed on the time stop.</td></tr>
+</table>
+<p class="sm mut">A gap also expires if it gets too old (no touch for 48 candles on 1H, 30 on 4H, 20 on Daily), or if price sits inside it for 8 entry candles with no confirmation.</p>
+<h3>Trend</h3>
+<p>Up trend ▲ = the last close and the 20 EMA are above the 50 EMA, and the 50 EMA is rising. Down trend ▼ = the opposite. Anything else = flat •. Only closed candles are used.</p>
+</div>
+
+<div class="card" id="lanes"><h2>3 · The 3 lanes (time frames)</h2>
+<p>At the top you choose a lane. Each lane uses 3 time frames: the <b>gap</b> time frame, a <b>bigger</b> one for the trend, and a <b>smaller</b> one for the entry.</p>
+<table>
+<tr><th>Lane</th><th>Gaps</th><th>Trend</th><th>Entry</th><th>Time stop</th></tr>
+<tr><td><b>Intraday</b></td><td>1H</td><td>4H</td><td>15m</td><td>24 h</td></tr>
+<tr><td><b>Swing</b></td><td>4H</td><td>Daily</td><td>1H</td><td>5 days</td></tr>
+<tr><td><b>Position</b></td><td>Daily</td><td>Weekly</td><td>4H</td><td>15 days</td></tr>
+</table>
+<p class="sm mut">Intraday = trades that last hours · Swing = days · Position = weeks.</p>
+<div class="note">Bigger lanes give fewer signals, bigger moves and a wider stop loss. Use a smaller lot size on bigger lanes.</div>
+</div>
+
+<div class="card" id="markets"><h2>4 · Markets screen: every badge</h2>
+<p>Each card is one market. Cards with a setup or a forming gap have a gold border and come first.</p>
+<table>
+<tr><th>You see</th><th>Meaning</th></tr>
+<tr><td><b>EURUSD ▲</b> (top right)</td><td>Trend on the bigger time frame of this lane (▲ up, ▼ down, • flat).</td></tr>
+<tr><td><b>1.10312 +0.24%</b></td><td>Price now and the change since today's daily open.</td></tr>
+<tr><td><span class="bd buy">🎯 BUY · B</span> <span class="bd sell">🎯 SELL · C</span></td><td>A live setup on this lane and its grade (A best, C weakest). Tap the card to see entry, SL and TP.</td></tr>
+<tr><td><span class="bd form">⚡ <span class="dn">SELL</span> zone ▼ · 71% stays</span></td><td>A gap is forming in the candle that is still open (▼ SELL side, ▲ BUY side). 71% = the chance it is still there when the candle closes. Not a trade yet.</td></tr>
+<tr><td><span class="bd gr">2 buy · 1 sell zones · B</span></td><td>Live gaps on this lane: 2 bullish (BUY side), 1 bearish (SELL side). B = the best grade among them. Not trades yet.</td></tr>
+<tr><td><span class="up">▲ 1.10876 83%</span> · <span class="dn">▼ 1.10739 99%</span> (24h)</td><td>The nearest important level above and below, and the chance price <b>touches</b> it within the time shown (24h, 5 days or 4 weeks). From the Future Map.</td></tr>
+</table>
+<h3>Filter buttons</h3>
+<ul><li><b>All 30</b>: every market. <b>🎯 Setups</b>: only markets with a live setup. <b>⚡ Forming</b>: only forming gaps. <b>◎ At a gap</b>: price is inside a gap now. <b>Gold &amp; Silver</b>: only metals.</li></ul>
+<h3>Bottom buttons inside Gap Sniper</h3>
+<ul><li><b>Markets</b>: this screen. <b>Future</b>: the Future Map for all 30 markets. <b>Alerts</b>: everything that happened, newest first. <b>Results</b>: the honest live score.</li></ul>
+</div>
+
+<div class="card" id="detail"><h2>5 · Market details screen</h2>
+<p>Tap any card. From top to bottom you see:</p>
+<ol>
+<li><b>Header</b>: market name, price now, spread, and the trend of the bigger time frames.</li>
+<li><b>Lane buttons</b>: switch between 1H / 4H / Daily without going back.</li>
+<li><b>⚡ Early peek</b> (only when a gap is forming): see section 7.</li>
+<li><b>Chart</b>: see section 6.</li>
+<li><b>🔮 Future Map</b>: see section 10.</li>
+<li><b>Gaps · 4-agent panel</b>: every live gap with its status, grade, zone (from–to), size in ATR, when it formed, and the 4 agents. If it is a setup, you get the BUY/SELL box with entry, SL, TP and the result when it ends. Under it, <b>Recently failed</b> lists gaps that were closed through.</li>
+<li><b>Events</b>: what happened on this market (new gap, touch, setup, result, failed).</li>
+</ol>
+</div>
+
+<div class="card" id="chart"><h2>6 · The chart: colours + zoom</h2>
+<table>
+<tr><td><span style="color:#3b9eff">■</span> blue box</td><td>Bullish gap (live)</td></tr>
+<tr><td><span style="color:#ff4d4f">■</span> red box</td><td>Bearish gap (live)</td></tr>
+<tr><td>dashed border</td><td>Inverse gap (iFVG)</td></tr>
+<tr><td><span style="color:#888">■</span> grey box</td><td>Failed gap (it stops where it failed)</td></tr>
+<tr><td>darker box</td><td>Price is inside it (touched) or it is a setup</td></tr>
+<tr><td><span class="g">■</span> gold dashed box "⚡ forming"</td><td>The gap that is forming in the open candle</td></tr>
+<tr><td>gold dotted lines + %</td><td>Future Map levels, with the chance to touch</td></tr>
+<tr><td>white dashed line + gold price tag</td><td>Price now</td></tr>
+<tr><td>faded last candle</td><td>The candle that is still open (not closed yet)</td></tr>
+<tr><td>label "FVG B"</td><td>Gap type and grade</td></tr>
+</table>
+<h3>Zoom and scroll</h3>
+<ul>
+<li><b>Pinch</b> with two fingers to zoom in or out.</li>
+<li><b>Drag</b> left or right with one finger to go back in time (up to 250 candles).</li>
+<li>Buttons: <b>＋</b> zoom in · <b>－</b> zoom out · <b>⏩ Now</b> back to the latest candle · <b>⟲ Reset</b> · <b>⤢ Bigger</b> makes the chart taller.</li>
+<li><b>Double-tap</b> the chart to reset.</li>
+<li>When you scroll back, the forming box and the Future Map lines are hidden (they are about now).</li>
+</ul>
+<p><b>📐 LONG / SHORT box.</b> Every 🎯 setup is drawn like a TradingView long/short tool: a white line at the entry, a blue box up to the TP (+1R) and a red box down to the SL (−1R), for a SHORT the other way round. The labels show the entry, your lot size (from your account size and risk), TP, SL and the time stop. When the setup finishes the box stays faded for a few candles with ✅ TP hit or ❌ SL hit, so losses are never hidden.</p>
+</div>
+
+<div class="card" id="peek"><h2>7 · ⚡ Early peek + survival %</h2>
+<p>The early peek looks at the candle that is <b>still open</b>. If that candle is already making a gap with the candle two back, you see it <b>before the close</b>.</p>
+<div class="note">How it really works: the open candle's low can only go lower and its high can only go higher. So a gap can only <b>shrink or vanish</b> while the candle is open. It never appears late. Gap Sniper sees it from the first minutes, and the question is only: <b>will it still be there at the close?</b></div>
+<p>That is the <b>"Chance it is still there at the close"</b> number. It comes from testing hundreds of thousands of real gaps on 2–10 years of OANDA data. It depends on two things:</p>
+<ul><li><b>How much of the candle is done</b> (an older candle has less time left to kill the gap).</li><li><b>How wide the gap is now</b> (a wide gap is harder to close).</li></ul>
+<h3>Survival table: 1H gaps (4H is almost the same)</h3>
+<table>
+<tr><th>Candle done</th><th>Small gap<br>0.1–0.25 ATR</th><th>Medium<br>0.25–0.5</th><th>Wide<br>0.5–1</th><th>Very wide<br>&gt;1 ATR</th></tr>
+<tr><td>25%</td><td>47%</td><td>67%</td><td>85%</td><td>96%</td></tr>
+<tr><td>50%</td><td>63%</td><td>81%</td><td>93%</td><td>99%</td></tr>
+<tr><td>75%</td><td>81%</td><td>92%</td><td>98%</td><td>100%</td></tr>
+</table>
+<h3>Daily gaps (they vanish more often)</h3>
+<table>
+<tr><th>Candle done</th><th>Small</th><th>Medium</th><th>Wide</th><th>Very wide</th></tr>
+<tr><td>25%</td><td>30%</td><td>52%</td><td>77%</td><td>94%</td></tr>
+<tr><td>50%</td><td>54%</td><td>74%</td><td>90%</td><td>98%</td></tr>
+<tr><td>75%</td><td>71%</td><td>86%</td><td>96%</td><td>99%</td></tr>
+</table>
+<p>The card also shows: the zone, its size in ATR, how much of the candle is done, when it closes (WAT), and when Gap Sniper first spotted it.</p>
+<div class="warn"><b>Important:</b> a gap that survives is <b>not</b> a buy or sell signal by itself. After a gap, the next move up or down was a coin flip (about 49%) in the tests. The early peek tells you a new zone is coming, so you can prepare.</div>
+</div>
+
+<div class="card" id="forecast" style="border-color:#3b2a66"><h2>🔭 Gap forecast (one candle ahead)</h2>
+<p>The early peek sees a gap while its candle is forming. The <b>gap forecast</b> comes one step earlier: right after candle 2 closes, it says if the <b>next</b> candle is likely to finish a gap.</p>
+<p>The rule: how far candle 2 <b>closed</b> beyond candle 1's high (bullish) or low (bearish), measured in ATR. Tested on 2009–2026 OANDA candles, 28 FX pairs + Gold + Silver:</p>
+<div class="qa"><div><b>Closed 0.5–0.75 ATR beyond</b><span>about 57–59% chance the next candle finishes a gap</span></div><div><b>0.75–1 ATR beyond</b><span>about 72–76%</span></div><div><b>1–1.5 ATR beyond</b><span>about 83–88%</span></div><div><b>More than 1.5 ATR beyond</b><span>about 95%</span></div></div>
+<p>Normally only about 8% of candles finish a gap, so this is a strong forecast. It looks the same on old and new data.</p>
+<p>Where you see it: the <b>🔭 gap next candle · %</b> badge on a market card, the <b>🔭 Gap coming</b> filter, a purple dashed box on the chart, and a 🔭 card on the market screen. The Results tab checks every forecast live.</p>
+<div class="warn"><b>Not a trade.</b> The forecast says a gap will form, not where price goes after it. Buying or selling on the forecast alone lost money after costs on 1H, 4H and Daily. Use it to get ready, then follow the normal ⚡ → 🎯 steps.</div>
+</div>
+<div class="card" id="candles" style="border-color:#3a2e10"><h2>🕯 Candle patterns (all 43)</h2>
+<p>Gap Sniper names the candlestick pattern on every candle: doji (4 kinds), hammer, hanging man, inverted hammer, shooting star, spinning top, marubozu, belt hold, wide-range candle, pin bar, NR7, inside and outside bar, engulfing, harami, harami cross, piercing line, dark cloud, tweezers, kickers, morning and evening (doji) star, abandoned baby, three soldiers, three crows, three inside and three outside up/down, three-line strike, and rising/falling three methods.</p>
+<p>On the chart each pattern shows as a small letter: blue below the candle = bullish, red above = bearish, grey = neutral. The <b>🕯 Candle patterns</b> card lists the last ones with their tested numbers on that timeframe. Open "All 43 patterns" to see every one.</p>
+<div class="qa"><div><b>Way after 5:</b> <span>how often price was on the pattern's side 5 candles later</span></div><div><b>1R trade:</b> <span>average result per trade (next open, stop beyond the pattern, TP 1R, costs included)</span></div><div><b>Gap next:</b> <span>how often the next candle finished a gap with this candle in the middle (small inside candles almost never do, big candles often do)</span></div></div>
+<div class="warn"><b>The honest result:</b> on 1H and 4H not one pattern beat costs. On Daily a few were slightly positive (+0.01 to +0.17R), about what luck alone would give. Patterns help you <b>read</b> a candle. They are not buy or sell signals.</div>
+<p>A few pattern effects repeated on old and new data, so they fine-tune the 🔭 forecast: an <b>outside bar</b> lowers the gap chance (3–10 points), and a bullish marubozu or belt hold on 1H raises it by about 7 points.</p>
+</div>
+<div class="card" id="projected" style="border-color:#3d3d48"><h2>🔮 Projected candles</h2>
+<p><b>👻 Ghost candles.</b> Right of the NOW candle the chart draws 5 grey see-through candles: the next 5 candles of that lane (1H, 4H or Daily). The <b>wick</b> shows where the high and low usually reach (8 times in 10). The <b>body</b> shows where the candle usually closes (5 times in 10). The white line is the middle. They are measured on that market's own last 600 candles, so quiet markets get small ghosts and wild ones get big ghosts.</p>
+<p><b>🕯 If this candle closes here…</b> Gap Sniper tries every closing price for the candle that is forming now and tells you which candlestick pattern it would make: for example "close above 0.96776 → Three white soldiers". Each one shows how often a gap formed on the next candle after that pattern. On the chart the nearest bullish one is a blue dashed line and the nearest bearish one is a red dashed line.</p>
+<p><b>🎯 What the close means for the gaps.</b> For each live gap near price: the closing price that makes it FAIL (and flip), and the price a 15m candle must close past to make a 🎯 setup.</p>
+<div class="warn"><b>Honest test</b> (6 markets, last 5,000 candles of 1H, 4H and Daily, only past candles used): the real candle stayed inside the ghost wicks 79–81% of the time and closed inside the ghost body about 50% of the time, as designed. It went up about 50% of the time, which is why the ghosts are grey: they show <b>size, not direction</b>. Use them for stops, targets and "how far can it go", not as buy or sell signals.</div>
+</div>
+<div class="card" id="news" style="border-color:#4a3d0a"><h2>📰 Live news + ⚠ fake candles</h2>
+<p><b>News everywhere.</b> The top of the market list shows the latest market-moving headlines. New ones arrive every minute. Each market card shows a 📰 badge when red-folder news for its currencies is less than 4 hours away (🔴 LIVE while it is out). Inside a market, the 📰 News card lists the calendar (time in WAT, forecast, previous) and the latest headlines for that pair, gold or silver. The chart also shows the next red news.</p>
+<div class="warn">From 15 minutes before to 30 minutes after red-folder news, spreads widen and candles jump. Don't open new trades in that window.</div>
+<p><b>Fake candles.</b> A candle is marked fake (greyed out with ✕ on the chart) when its move was not real trading:</p>
+<div class="qa"><div><b>Very low volume:</b> <span>it traded at a third of normal or less for that hour</span></div><div><b>Spread spike:</b> <span>the bid/ask spread jumped to 4× normal, so the high or low may be a bad price</span></div><div><b>Rollover hour:</b> <span>the 1H candles around the daily broker rollover (about 22:00–23:00 WAT), when liquidity is thinnest</span></div><div><b>Weekend open:</b> <span>the first 1H/4H candle after the weekend</span></div></div>
+<p>What the test on 2009–2026 OANDA data found: on 1H, when candle 2 is fake, the next candle completed a gap only 54–60% of the time instead of 70%, so the 🔭 forecast drops 12 points. On 4H, gaps with a fake candle lost about 0.1R more per trade. That is why 1H and 4H setups on those gaps are <b>skipped</b> (no alert, not counted). On Daily it is only a warning.</p>
+<p><b>📰 News candles are real.</b> Big candles (3+ ATR, or a red-folder release inside the candle) made the strongest gaps: they failed 57% of the time vs 77% for normal gaps. They are marked 📰, never filtered.</p>
+</div>
+<div class="card" id="agents"><h2>8 · The 4 agents + grades A/B/C</h2>
+<div class="ag">
+<div class="agc"><b>① Gap Validator: is the gap real?</b><br><span class="sm">Checks 4 things: size at least <b>0.3 ATR</b> · a strong push candle (middle candle body at least <b>1 ATR</b>) · the push <b>broke structure</b> (closed beyond the last swing high/low) · the push candle is in the gap's direction. 3–4 yes = ✅ pass, 2 = ⚠️ warn, 0–1 = ⛔ fail.</span></div>
+<div class="agc"><b>② HTF Bias: does the bigger picture agree?</b><br><span class="sm">Checks the trend on the bigger time frame and on the gap time frame, and whether the gap sits inside a bigger time frame gap in the same direction. Bigger trend <b>against</b> the gap = ⛔ fail. 2 or more agree = ✅ pass.</span></div>
+<div class="agc"><b>③ Trap Detector: is it a trap?</b><br><span class="sm">Judges when price reaches the gap. Warning signs: a strong push <b>into</b> the gap (momentum against you) · <b>equal highs/lows</b> just beyond the gap (a stop-hunt magnet) · the gap sits in the <b>wrong half</b> of the recent range. 0 signs = ✅, 1 = ⚠️, 2+ = ⛔. It also notes if liquidity was swept first. Before the touch it shows ⏳ wait.</span></div>
+<div class="agc"><b>④ Risk &amp; Entry: is the trade clean?</b><br><span class="sm">Judges at the confirmation candle: spread more than <b>10% of the stop</b> · less than <b>1R of room</b> to the next level · a <b>weak</b> confirmation candle. 0 problems = ✅, 1 = ⚠️, 2+ = ⛔. Before a setup it shows ⏳ wait.</span></div>
+</div>
+<h3>Grade</h3>
+<p>Points: ✅ pass = 2 · ⚠️ warn = 1 · ⏳ wait = 1 · ⛔ fail = 0.</p>
+<ul><li><b>A</b> = 7–8 points and no fail · <b>B</b> = 5–6 points and no fail · <b>C</b> = less than 5, or <b>any</b> agent failed.</li></ul>
+<div class="note">Honest: in the tests, grades A/B/C did not change the results after costs. The agents <b>describe</b> each gap so you understand it. They are not a guarantee.</div>
+</div>
+
+<div class="card" id="setup"><h2>9 · How a setup is made (entry, SL, TP)</h2>
+<ol>
+<li>A gap forms on the lane's gap time frame (1H, 4H or Daily).</li>
+<li>Price comes back and <b>touches</b> the gap.</li>
+<li>Gap Sniper watches the <b>entry</b> time frame (15m, 1H or 4H). It waits for a <b>confirmation candle</b>: a candle in the trade direction that <b>closes back past the middle</b> of the gap (for a BUY: a blue candle closing above the middle).</li>
+<li>If a candle <b>closes through</b> the far side of the gap first, the gap fails (no trade).</li>
+<li>If 8 entry candles pass inside the gap with no confirmation, the gap expires.</li>
+</ol>
+<table>
+<tr><td><b>Entry</b></td><td>The close of the confirmation candle.</td></tr>
+<tr><td><b>Stop loss</b></td><td>Beyond the gap and beyond the furthest price reached inside it, plus a small buffer (0.1 ATR). It never moves.</td></tr>
+<tr><td><b>Take profit</b></td><td><b>1R</b>: the same distance as the stop. Risk $10 to make $10.</td></tr>
+<tr><td><b>Time stop</b></td><td>If neither SL nor TP is hit: 24h (Intraday), 5 days (Swing), 15 days (Position).</td></tr>
+<tr><td><b>Costs</b></td><td>Results include spread and commission. If SL and TP are both hit in the same 15m candle, it counts as a loss (the safe way).</td></tr>
+</table>
+<p class="sm mut">Phone alerts: grade A and B setups only, at most 5 alerts per market per day.</p>
+</div>
+
+<div class="card" id="future"><h2>10 · 🔮 Future Map</h2>
+<p>The Future Map shows <b>how far</b> price is likely to travel, using how often price really touched levels at each distance in 6–10 years of OANDA candles.</p>
+<table>
+<tr><td><b>90% box</b></td><td>Price stayed inside this box 90% of the time over the period shown (4 weeks on Daily, 5 days on 4H, 24h on 1H).</td></tr>
+<tr><td><b>50/50 reach</b></td><td>Levels price touched about half the time in that period.</td></tr>
+<tr><td><b>Next candle size</b></td><td>Normal size of the next candle (usually X, between low and high), to plan your stop.</td></tr>
+<tr><td><b>Levels table</b></td><td>Real levels near price: gap edges (this time frame and the bigger one), swing highs/lows (where stops sit), yesterday's high/low, last week's high/low. Each shows the distance in ATR and the % chance to touch it in the short and long period.</td></tr>
+</table>
+<div class="warn">The Future Map is about <b>distance, not direction</b>. Gap edges get touched about as often as any price at the same distance: gaps are <b>not magnets</b>. Use it to set realistic targets and stops, not to choose buy or sell.</div>
+</div>
+
+<div class="card" id="tabs"><h2>11 · Alerts tab, Results tab, phone alerts</h2>
+<h3>Alerts tab</h3>
+<p>Everything Gap Sniper saw, newest first: 🎯 setup · ⚡ forming gap · ▣ new gap · ◎ price reached a gap · ✖ gap failed · 🏁 result. Filter by type at the top.</p>
+<h3>Results tab</h3>
+<ul>
+<li><b>Live results</b>: every setup since Gap Sniper started tracking, with its win rate and total in R after costs. Nothing is edited or hidden.</li>
+<li><b>Early peek check</b>: how many early gaps really stayed until the close, compared with the % the app predicted. If the app is honest, the two numbers match.</li>
+<li><b>What 3 rounds of testing found</b>: the back-test results per lane.</li>
+<li><b>👑 Running mode</b> (owner only): see section 14.</li>
+</ul>
+<h3>Phone alerts</h3>
+<ul>
+<li>🎯 grade A and B setups.</li>
+<li>⚡ 4H and Daily gaps when their survival chance first reaches <b>80%</b> (1H gaps are too many to alert).</li>
+<li>Max 5 per market per day. Sent to the owner and to members who have both <b>🎯 Gap Sniper</b> and <b>Push alerts</b> unlocked. Tapping the alert opens Gap Sniper.</li>
+</ul>
+</div>
+
+<div class="card" id="honest"><h2>12 · The honest truth: what the tests found</h2>
+<p>Before building Gap Sniper, about <b>140,000 gaps</b> on 28 forex pairs + Gold + Silver were tested over 2–10 years of OANDA data, with real spread and commission:</p>
+<table>
+<tr><th>Lane</th><th>Win at 1R</th><th>Average per trade after costs</th></tr>
+<tr><td>Intraday · 1H</td><td>47%</td><td class="dn">−0.38R</td></tr>
+<tr><td>Swing · 4H</td><td>49.5%</td><td class="dn">−0.17R</td></tr>
+<tr><td>Position · Daily</td><td>49.7%</td><td class="dn">−0.08R</td></tr>
+</table>
+<p>Many filters were tried (grades, trend, sessions, sweeps, stacked gaps, different stops and targets). None of them made trading every gap setup profitable after costs. That is why Gap Sniper is <b>watch-only</b> and never auto-trades.</p>
+<div class="note">What <b>does</b> work: the <b>survival %</b> (it matches reality) and the <b>Future Map distances</b> (real touch chances). They help you plan and see zones, not predict direction.</div>
+</div>
+
+<div class="card" id="use"><h2>13 · How to use it in real trading</h2>
+<ol>
+<li>Start on <b>Swing · 4H</b> or <b>Position · Daily</b>. They lose least to costs.</li>
+<li>Use gaps as <b>zones on your chart</b>: places where price may react. Combine them with Prime's own signals. A Prime signal that agrees with a fresh gap and the bigger trend is stronger.</li>
+<li>Prefer gaps where the bigger trend agrees (② HTF Bias ✅) and with no trap signs (③ ✅).</li>
+<li>Never enter just because a gap is "forming". Wait for the close and a confirmation candle.</li>
+<li>Use the Future Map to check that your target is realistic. A target with a 20% touch chance is a dream; a target with 60–80% is realistic.</li>
+<li>Risk small: <b>0.25–0.5%</b> of your account per trade. Always use the stop loss. Never move it further away.</li>
+<li>Avoid big red news (Prime's News Shield shows it) and avoid trading when the spread is wide.</li>
+</ol>
+<div class="warn">Trading carries risk. You can lose money. Gap Sniper is a tool, not financial advice, and past results do not promise future results.</div>
+</div>
+
+<div class="card" id="access"><h2>14 · Access, sleeping and running 24/7</h2>
+<ul>
+<li>Gap Sniper is an <b>advanced</b> section. Every access code starts with it <b>🔒 locked</b>. Only the owner can unlock it: <b>Owner panel → Member access → the member's code → tap "🎯 Gap Sniper (advanced)"</b>. "Unlock all" does not unlock it.</li>
+<li>Open it from the <b>🎯 gold button</b> in the top bar (left of the bell) or from <b>☰ → Gap Sniper</b>. Locked members see 🔒 and a lock page, and the server sends them no data.</li>
+<li>To save memory on the free server, Gap Sniper <b>starts when someone opens it</b> and <b>sleeps after 3 hours</b> with nobody looking. When it wakes you see "⏳ waking up" for about 30 seconds while it loads 30 markets.</li>
+<li>While it sleeps there are no Gap Sniper phone alerts. The owner can choose <b>Results → 👑 Running mode → Run 24/7</b> for alerts all day (uses about 17 MB more server memory).</li>
+</ul>
+</div>
+
+<div class="card" id="faq"><h2>15 · Questions and problems</h2>
+<h3>I see "⏳ Gap Sniper is waking up"</h3><p>Normal after it has slept. Wait about 30 seconds. The markets appear by themselves.</p>
+<h3>The dot at the top right is grey</h3><p>Still loading, or no connection. Green = live.</p>
+<h3>"Nothing here right now"</h3><p>The filter you chose has no markets at the moment (for example no forming gaps). Tap <b>All 30</b>.</p>
+<h3>Why did a gap disappear?</h3><p>It failed (closed through), expired (too old), or its setup finished. Failed gaps show in grey for a few candles and in "Recently failed".</p>
+<h3>Why are there fewer setups on Daily?</h3><p>Bigger time frames make fewer gaps. That is normal.</p>
+<h3>Are the prices the same as my broker?</h3><p>Gap Sniper uses OANDA mid prices (between buy and sell). Your broker may differ by a few points.</p>
+<h3>Times</h3><p>All times are WAT (Nigeria). The Daily candle closes at 23:00 WAT (22:00 WAT in summer, when New York changes its clock).</p>
+</div>
+
+<div class="foot">GB_FX Gap Sniper inside Sentinel FX Prime · by Greg Ballerz · watch-only · trading carries risk, not financial advice</div>
+</main>
+</body></html>

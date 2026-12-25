@@ -1,0 +1,30 @@
+SCALP 48 markets, 88 days
+  ALL      TP1  1276  stopped  38  win  97.1%  exits    0 (avg +0.00 of stop)  per day  15.0
+  Eng A    TP1   876  stopped  27  win  97.0%  exits    0 (avg +0.00 of stop)  per day  10.3
+  Eng B    TP1   400  stopped  11  win  97.3%  exits    0 (avg +0.00 of stop)  per day   4.7
+  fx       TP1   888  stopped  27  win  97.0%  exits    0 (avg +0.00 of stop)  per day  10.4
+  metal    TP1   134  stopped   3  win  97.8%  exits    0 (avg +0.00 of stop)  per day   1.6
+  energy   TP1    83  stopped   4  win  95.4%  exits    0 (avg +0.00 of stop)  per day   1.0
+  index    TP1   133  stopped   3  win  97.8%  exits    0 (avg +0.00 of stop)  per day   1.5
+  crypto   TP1    38  stopped   1  win  97.4%  exits    0 (avg +0.00 of stop)  per day   0.4
+  worst: USD_CHF 13/15, CHF_JPY 15/17, NATGAS_USD 17/19, GBP_USD 22/24, AUD_JPY 12/13
+DAY 48 markets, 362 days
+  ALL      TP1  2073  stopped   3  win  99.9%  exits  496 (avg -0.16 of stop)  per day   7.1
+  Eng A    TP1  2073  stopped   3  win  99.9%  exits  496 (avg -0.16 of stop)  per day   7.1
+  Eng B    TP1     0  stopped   0  win   0.0%  exits    0 (avg +0.00 of stop)  per day   0.0
+  fx       TP1  1477  stopped   1  win  99.9%  exits  384 (avg -0.16 of stop)  per day   5.1
+  metal    TP1   182  stopped   0  win 100.0%  exits   31 (avg -0.15 of stop)  per day   0.6
+  energy   TP1   102  stopped   0  win 100.0%  exits   20 (avg -0.18 of stop)  per day   0.3
+  index    TP1   246  stopped   2  win  99.2%  exits   44 (avg -0.17 of stop)  per day   0.8
+  crypto   TP1    66  stopped   0  win 100.0%  exits   17 (avg -0.12 of stop)  per day   0.2
+  worst: US30_USD 28/29, EUR_GBP 43/44, UK100_GBP 67/68, EUR_USD 47/47, GBP_USD 45/45
+SWING 48 markets, 1086 days
+  ALL      TP1  3199  stopped  21  win  99.3%  exits    0 (avg +0.00 of stop)  per day   3.0
+  Eng A    TP1     0  stopped   0  win   0.0%  exits    0 (avg +0.00 of stop)  per day   0.0
+  Eng B    TP1  3199  stopped  21  win  99.3%  exits    0 (avg +0.00 of stop)  per day   3.0
+  fx       TP1  2272  stopped  15  win  99.3%  exits    0 (avg +0.00 of stop)  per day   2.1
+  metal    TP1   345  stopped   0  win 100.0%  exits    0 (avg +0.00 of stop)  per day   0.3
+  energy   TP1   235  stopped   2  win  99.2%  exits    0 (avg +0.00 of stop)  per day   0.2
+  index    TP1   249  stopped   2  win  99.2%  exits    0 (avg +0.00 of stop)  per day   0.2
+  crypto   TP1    98  stopped   2  win  98.0%  exits    0 (avg +0.00 of stop)  per day   0.1
+  worst: AUD_JPY 28/29, NAS100_USD 32/33, USD_ZAR 71/73, EUR_CHF 36/37, ETH_USD 39/40

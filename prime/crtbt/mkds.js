@@ -1,0 +1,7 @@
+const { run } = require('./bt2.js'); const fs = require('fs');
+const SYMS = 'XAUUSD XAGUSD EURUSD GBPUSD USDJPY AUDUSD USDCAD USDCHF NZDUSD'.split(' ');
+const base = { maxSpr: 0.35, maxDay: 99, noBusy: true, feat: true, entry: 'mss', fib: 0.5, be: false, minRng: 0.5, maxRng: 99, minSweep: 0, maxSweep: 99, maxCpos: 1, c1col: false, trend: 0, conf: null, sess: null, buf: 0.1, tp2f: 1, minRR: 0.3, win: 2 };
+const sets = { h1_mss_tp1: { htf: 'h1', exit: 'tp1', tp1f: 1, hold: 12 }, h4_mss_tp1: { htf: 'h4', exit: 'tp1', tp1f: 1, hold: 8 }, h1_mss_split: { htf: 'h1', exit: 'split', tp1f: 1, hold: 12 }, h4_mss_split: { htf: 'h4', exit: 'split', tp1f: 1, hold: 8 },
+  h1_lim_tp1: { htf: 'h1', entry: 'lim', exit: 'tp1', tp1f: 1, hold: 12 }, h4_lim_tp1: { htf: 'h4', entry: 'lim', exit: 'tp1', tp1f: 1, hold: 8 }, h4_lim_split: { htf: 'h4', entry: 'lim', exit: 'split', tp1f: 1, hold: 8 }, h1_lim_split: { htf: 'h1', entry: 'lim', exit: 'split', tp1f: 1, hold: 12 } };
+for (const [nm, x] of Object.entries(sets)) { let rows = []; for (const s of SYMS) rows = rows.concat(run(s, { ...base, ...x }).map(t => ({ t: t.t, win: +t.win, r: t.r, ...t.f }))); rows.sort((a, b) => a.t - b.t);
+  const cols = Object.keys(rows[0]); fs.writeFileSync(`ds_${nm}.csv`, cols.join(',') + '\n' + rows.map(r => cols.map(c => r[c]).join(',')).join('\n')); console.log(nm, rows.length, 'win', (100 * rows.filter(r => r.win).length / rows.length).toFixed(1), 'avgR', (rows.reduce((a, r) => a + r.r, 0) / rows.length).toFixed(3)); }

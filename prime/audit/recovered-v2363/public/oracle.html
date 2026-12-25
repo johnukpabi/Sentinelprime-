@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🔮 ORACLE · Obsidian 98 analyst</title>
+<style>
+/* ── ORACLE — skinned in the exact OBSIDIAN 98 language (--gold, Orbitron, .sig/.lv/.chip/.tile) ── */
+@font-face{font-family:'Orbitron';src:url('/fonts/orbitron.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Orbitron';src:url('/fonts/orbitron.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/inter.woff2') format('woff2');font-weight:400 900;font-display:swap}
+:root{
+  --bg:#000;--card:#0b0b0e;--card2:#111216;--card3:#16171c;
+  --line:#24262d;--line2:#2f323a;--txt:#eef1f5;--mut:#9aa3ad;--dim:#636b75;
+  --green:#22c55e;--red:#ef4444;--cyan:#22c3e6;--yellow:#eab308;
+  --gold:#f6cc4c;--gold2:#cc7e0b;--goldL:#ffe9a3;
+  --w:'Orbitron',system-ui,sans-serif;
+  --i:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--i);font-size:14px;line-height:1.45}
+body{padding:0 0 90px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mut{color:var(--mut)}.gld{color:var(--gold)}.up{color:var(--green)}.dn{color:var(--red)}.mono{font-family:var(--mono)}
+
+/* ── the gold hero, same kit as OBSIDIAN 98 ── */
+.hero{
+  position:relative;border:1.5px solid var(--gold);border-radius:20px;margin:12px;padding:16px 16px 14px;
+  background:linear-gradient(100deg,#070502 0%,#0d0a03 50%,#000 100%);
+  box-shadow:0 0 20px rgba(232,183,44,.55),inset 0 0 34px rgba(232,183,44,.14);
+  overflow:hidden;
+}
+.hero .tt{display:flex;align-items:center;gap:9px}
+.hero .tt b{font-family:var(--w);font-weight:800;letter-spacing:.06em;font-size:17px;color:var(--gold);text-shadow:0 0 12px rgba(246,204,76,.5)}
+.hero .tt i{font-style:normal;font-size:11px;color:#0a0a0a;background:var(--gold);border-radius:6px;padding:2px 7px;font-weight:800}
+.hero .tg{font-size:10.5px;letter-spacing:.22em;color:#b9a467;margin-top:5px}
+.hero .tg em{font-style:normal;color:var(--gold);margin:0 4px}
+.hero .bd{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hero .bd>div{display:flex;align-items:center;gap:6px;border:1px solid #6b571d;border-radius:10px;padding:5px 9px;font-size:11px;color:#e6d9a8;background:rgba(0,0,0,.45)}
+.hero .bd small{display:block;color:#8d8464;font-size:9px;letter-spacing:.08em}
+.hero .bd svg{width:16px;height:16px;color:var(--gold)}
+.hero .cdl{position:absolute;right:10px;top:12px;opacity:.5}
+.hero .gem{position:absolute;right:12px;bottom:10px;width:78px;height:78px;opacity:.95;filter:drop-shadow(0 0 14px rgba(242,181,30,.45))}
+
+/* ── controls, in the desk's dark card language ── */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:19px;margin:12px;padding:15px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sel{flex:1;min-width:150px;background:var(--card3);border:1.5px solid var(--line2);border-radius:13px;color:var(--txt);font-size:14px;padding:11px 12px}
+.btn{border:1.5px solid var(--gold);background:linear-gradient(180deg,#2a2007,#141005);color:var(--goldL);border-radius:13px;padding:11px 18px;font-weight:800;font-size:13.5px;letter-spacing:.03em;box-shadow:0 0 12px rgba(232,183,44,.25)}
+.btn.ghost{border-color:var(--line2);background:var(--card3);color:var(--txt);box-shadow:none}
+.btn.gold2{border-color:#8a6210;background:linear-gradient(180deg,#1b1405,#0c0903);color:#ffd84d;box-shadow:0 0 10px rgba(232,183,44,.18)}
+.btn:disabled{opacity:.45}
+.mode{display:flex;gap:16px;margin-top:11px;font-size:12.5px;color:var(--mut)}
+.mode label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.mode input{accent-color:#f6cc4c}
+.hdr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr .sp{flex:1}
+.ttl{font-family:var(--w);font-weight:800;letter-spacing:.06em;font-size:15.5px;color:var(--gold)}
+.sub{color:var(--mut);font-size:12.5px;margin-top:6px}
+
+/* ── the signal card, verbatim d98 ── */
+.sig{border:1.5px solid var(--line2);border-radius:16px;padding:12px;margin-top:11px;background:#08090b}
+.sig.buy{border-color:rgba(34,197,94,.55);box-shadow:0 0 12px rgba(34,197,94,.18)}
+.sig.sell{border-color:rgba(239,68,68,.55);box-shadow:0 0 12px rgba(239,68,68,.18)}
+.sig .hdr b{font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line2);border-radius:999px;padding:3.5px 10px;font-size:11.5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.g{border-color:#5c4612;color:var(--gold);box-shadow:0 0 8px rgba(232,183,44,.3)}
+.chip.w{border-color:#6b4a0c;color:#fcd34d}
+.chip.r{border-color:#5b1414;color:#f87171}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.lv div{background:var(--card3);border-radius:11px;padding:7px 10px}
+.lv small{display:block;color:var(--mut);font-size:10.5px;letter-spacing:.08em}
+.lv b{font-family:var(--mono);font-size:15px}
+.lv .e b{color:var(--txt)}.lv .x b{color:#f87171}.lv .t b{color:#4ade80}
+.note{font-size:12.5px;margin-top:9px;color:#d7dde4}
+.note.w{color:#fcd34d}
+.meta{font-size:11.5px;color:var(--mut);margin-top:6px}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stamps>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:11px;background:var(--card3);border:1px solid var(--line)}
+.stamps small{font-size:9px;letter-spacing:.1em;color:var(--dim)}
+.stamps b{font-size:11.5px;color:#cfd7e3;font-weight:700}
+.stamps span{font-size:10px;color:var(--mut)}
+.riskline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding:10px;border:1.5px solid #3a2a08;border-radius:14px;background:linear-gradient(180deg,#120d02,#080705)}
+.riskline>div{display:flex;flex-direction:column;gap:2px}
+.riskline small{font-size:9.5px;letter-spacing:.09em;color:#8d8464}
+.riskline b{font-size:15px;font-family:var(--mono)}
+.riskline span{font-size:10px;color:var(--dim);line-height:1.25}
+.ylw{color:var(--yellow)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tiles.t4{grid-template-columns:repeat(4,1fr)}
+.tile{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.tile b{display:block;font-size:20px;font-weight:900;font-family:var(--mono)}
+.tiles.t4 .tile b{font-size:17px}
+.tile small{color:var(--mut);font-size:11px}
+.lad{display:flex;gap:4px;margin:10px 0 0}
+.lad .rung{flex:1;height:20px;line-height:20px;text-align:center;border-radius:4px;font-size:11px;font-weight:800}
+.lad .rung.on{background:rgba(246,204,76,.18);color:#f6cc4c;border:1px solid #8a6210}
+.lad .rung.off{background:#15171b;color:#3d4046;border:1px solid #23262b}
+.wait ul{margin:6px 0 0 16px;padding:0}
+.wait li{margin:2px 0}
+.wait .d{color:var(--mut)}
+.prog{position:relative;height:7px;border-radius:6px;background:#1b1d22;overflow:hidden;margin:9px 0 0}
+.prog i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8a6210,#f6cc4c);box-shadow:0 0 8px rgba(246,204,76,.5)}
+.prog em{position:absolute;right:6px;top:-1px;font-style:normal;font-size:9.5px;color:#0a0a0a;font-weight:800}
+.wait{margin-top:8px;font-size:12px;color:#fcd34d;line-height:1.45}
+.gate{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:var(--card3);margin-top:6px;border:1px solid var(--line)}
+.gate .ic{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none}
+.gate.pass .ic{background:#14532d;color:#4ade80}
+.gate.fail .ic{background:#5b1414;color:#f87171}
+.gate .nm{font-weight:700;font-size:13px}
+.gate .dt{margin-left:auto;font-size:11px;color:var(--mut);text-align:right;max-width:56%}
+.warnbox{border:1.5px solid #6b4a0c;background:#140e02;border-radius:14px;padding:11px 12px;margin-top:12px;font-size:12.5px;color:#fde68a}
+.empty{color:var(--mut);padding:12px 2px;font-size:12.5px}
+table.st{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+table.st th{color:var(--mut);font-size:10.5px;letter-spacing:.1em;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line2)}
+table.st td{padding:6px;border-bottom:1px solid var(--line);font-family:var(--mono)}
+table.st td.ok{color:#4ade80}table.st td.bad{color:#f87171}
+
+/* ── the chart ── */
+.chartwrap{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;background:#07080a;padding:8px 6px 4px;position:relative}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mut);padding:6px 8px 4px}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.spin{width:15px;height:15px;border:2px solid rgba(246,204,76,.25);border-top-color:var(--gold);border-radius:50%;display:inline-block;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO — same gold kit as OBSIDIAN 98 ═══ -->
+<div class="hero">
+  <div class="tt"><b>🔮 ORACLE</b><i>ANALYST</i></div>
+  <div class="tg">SWEEP<em>•</em>DISPLACE<em>•</em>READ</div>
+  <div class="bd">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>On demand<small>never forces a trade</small></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v16"/></svg><span id="hMkt">4H · 50 markets<small id="hPlan">7 gates · d98 maths</small></span></div>
+    <div class="gd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"/></svg><span id="hRec">7 gates<small>ORACLE · 0.78R plan</small></span></div>
+  </div>
+  <svg class="gem" viewBox="0 0 120 120"><defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2b51e"/><stop offset="1" stop-color="#8a5a05"/></linearGradient>
+    <radialGradient id="g2"><stop offset="0" stop-color="#f2b51e" stop-opacity=".35"/><stop offset="1" stop-color="#f2b51e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="url(#g2)"/>
+  <polygon points="60,10 104,40 90,104 30,104 16,40" fill="#060606" stroke="url(#g1)" stroke-width="4"/>
+  <polyline points="16,40 46,40 60,10 74,40 104,40" fill="none" stroke="url(#g1)" stroke-width="1.6" opacity=".8"/>
+  <text x="60" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-style="italic" font-size="34" fill="url(#g1)">🔮</text></svg>
+</div>
+
+<!-- ═══ controls ═══ -->
+<div class="card">
+  <div class="bar">
+    <select id="sym" class="sel" aria-label="market"></select>
+    <button id="go" class="btn">Analyse</button>
+    <button id="form" class="btn gold2">Forming</button>
+    <button id="scan" class="btn ghost">Scan all</button>
+  </div>
+  <div class="mode">
+    <label><input type="radio" name="mode" value="signal" checked> <span>Signal — what fired</span></label>
+    <label><input type="radio" name="mode" value="forming"> <span>Forming — what is building</span></label>
+  </div>
+  <div class="sub" id="status">Pick a market and press <b>Analyse</b>.</div>
+</div>
+
+<div id="out"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var out=$('out'), cur=null, P=null;
+
+  function api(url,opt){
+    return fetch(url,Object.assign({credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'}},opt||{}))
+      .then(function(r){return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; })});
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function n(v,dp){ if(v==null||!isFinite(v))return '—'; return (+v).toFixed(dp==null?5:dp); }
+  /* WAT = Africa/Lagos, the desk's clock */
+  function wat(t){ if(!t) return '—'; try{ return new Date(t).toLocaleString('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' WAT'; }catch(e){ return new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC'; } }
+  function ago(t){ if(!t) return ''; var s=Math.max(0,(Date.now()-t)/1000);
+    if(s<90) return 'just now'; if(s<3600) return Math.round(s/60)+' min ago';
+    if(s<86400) return Math.round(s/3600)+' h ago'; return Math.round(s/86400)+' d ago'; }
+  function h4(ms){ var h=Math.round(ms/3600e3); return h+(h===1?' candle':' candles'); }
+  function busy(on,txt){
+    $('go').disabled=!!on; $('scan').disabled=!!on; $('form').disabled=!!on;
+    if(txt) $('status').innerHTML='<span class="spin"></span>'+esc(txt)+'…';
+  }
+
+  /* ── boot ── */
+  api('/api/oracle').then(function(p){
+    P=p; cur=p;
+    $('hMkt').innerHTML=(p.tf||'H4')+' · '+p.markets.length+' markets<small>'+p.gates.length+' gates · d98 maths</small>';
+    $('hRec').innerHTML=', '.replace(',','')+ (p.record.win)+'%<small>'+p.record.trades+'-trade record</small>';
+    var s=$('sym'); s.innerHTML='';
+    p.markets.forEach(function(m){
+      var o=document.createElement('option'); o.value=m.sym;
+      o.textContent=(m.name||m.sym)+(m.cls?' · '+m.cls:'');
+      s.appendChild(o);
+    });
+    if([].some.call(s.options,function(o){return o.value==='EURUSD'})) s.value='EURUSD';
+    $('status').innerHTML='Ready. Choose a market and press <b>Analyse</b> — or <b>Scan all</b>.';
+  }).catch(function(e){
+    out.innerHTML='<div class="card"><div class="empty">Could not reach ORACLE.<br>'+esc(e.message)+'</div></div>';
+    $('status').textContent='—';
+  });
+
+  /* ── the chart: candles, the OB∩FVG zone, and every level — auto-scaled to the TRADE, not the stop ── */
+  function chart(r){
+    var bars=(r.series||[]).slice(-90); if(!bars.length) return '';
+    var W=720,H=340,padL=8,padR=86,padT=14,padB=22;
+    var lo=Infinity,hi=-Infinity;
+    bars.forEach(function(b){ if(b[3]<lo)lo=b[3]; if(b[2]>hi)hi=b[2]; });
+    var z=r.draw.zone; if(z){ lo=Math.min(lo,z.lo); hi=Math.max(hi,z.hi); }
+    /* scale to the PRICE ACTION: candles + zone + entry only.
+       targets the trade cannot reach on this screen are clipped and flagged at the edge,
+       exactly as a desk chart does — never squeeze the candles to fit a level. */
+    lo=Math.min(lo, r.entry.market); hi=Math.max(hi, r.entry.market);
+    var pad=(hi-lo)*0.10||0.001; lo-=pad; hi+=pad;
+    var levels = r.draw.lines;
+    var inView=function(l){ return l.p>=lo&&l.p<=hi; };
+    var X=function(i){ return padL+(i+0.5)*((W-padL-padR)/bars.length); };
+    var Y=function(p){ return padT+(hi-p)/(hi-lo)*(H-padT-padB); };
+    var bw=Math.max(1.4,Math.min(7,(W-padL-padR)/bars.length*0.62));
+    var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="ORACLE chart">';
+    /* horizontal grid + price labels */
+    for(var g=0;g<=4;g++){ var p=lo+(hi-lo)*g/4, y=Y(p);
+      s+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#1a1d22" stroke-width="1"/>';
+      s+='<text x="'+(W-padR+6)+'" y="'+(y+4).toFixed(1)+'" fill="#4b5563" font-size="10" font-family="ui-monospace,monospace">'+n(p,r.dp)+'</text>'; }
+    /* the OB ∩ FVG zone band */
+    if(z){ var y1=Y(z.hi), y2=Y(z.lo);
+      s+='<rect x="'+padL+'" y="'+y1.toFixed(1)+'" width="'+(W-padL-padR)+'" height="'+Math.max(2,y2-y1).toFixed(1)+'" fill="rgba(246,204,76,.14)" stroke="rgba(246,204,76,.5)" stroke-width="1"/>';
+      s+='<text x="'+(padL+6)+'" y="'+(y1-4).toFixed(1)+'" fill="#f6cc4c" font-size="9.5" font-family="ui-monospace,monospace">'+esc(z.label||'ZONE')+'</text>'; }
+    /* candles */
+    bars.forEach(function(b,i){
+      var up=b[4]>=b[1], cx=X(i), col=up?'#22c55e':'#ef4444';
+      s+='<line x1="'+cx.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" x2="'+cx.toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+col+'" stroke-width="1"/>';
+      var yo=Y(b[1]), yc=Y(b[4]), top=Math.min(yo,yc), hgt=Math.max(1.2,Math.abs(yc-yo));
+      s+='<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hgt.toFixed(1)+'" fill="'+col+'"/>';
+    });
+    /* levels — drawn if on screen, flagged at the edge if not */
+    var COL={entry:'#e5e7eb',t1:'#4ade80',t2:'#22c55e',t3:'#16a34a',stop:'#f87171'};
+    var off={up:[],down:[]};
+    levels.forEach(function(l){
+      var c=COL[l.kind]||'#9aa3ad';
+      if(l.p>hi){ off.up.push(l); return; }
+      if(l.p<lo){ off.down.push(l); return; }
+      var y=Y(l.p), dash=l.kind==='entry'?'':' stroke-dasharray="5 4"';
+      s+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="'+c+'" stroke-width="1.3" opacity=".95"'+dash+'/>';
+      s+='<text x="'+(W-padR+6)+'" y="'+(y+3.4).toFixed(1)+'" fill="'+c+'" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">'+esc(l.kind.toUpperCase())+'</text>';
+    });
+    off.up.slice(0,3).forEach(function(l,k){
+      var c=COL[l.kind]||'#9aa3ad', y=padT+7+k*13;
+      s+='<text x="'+(W-padR+6)+'" y="'+y+'" fill="'+c+'" font-size="9" font-family="ui-monospace,monospace">'+esc(l.kind.toUpperCase())+' ▲</text>';
+    });
+    off.down.slice(0,3).forEach(function(l,k){
+      var c=COL[l.kind]||'#9aa3ad', y=H-padB-7-k*13;
+      s+='<text x="'+(W-padR+6)+'" y="'+y+'" fill="'+c+'" font-size="9" font-family="ui-monospace,monospace">'+esc(l.kind.toUpperCase())+' ▼</text>';
+    });
+    /* the sweep marker */
+    if(r.draw.sweep){ var si=bars.findIndex(function(b){return Math.abs(b[0]-r.draw.sweep.t)<1}); if(si>=0){
+      var sx=X(si), sy=Y(r.draw.sweep.p);
+      s+='<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="3.4" fill="none" stroke="#f6cc4c" stroke-width="1.6"/>';
+      s+='<text x="'+(sx+6).toFixed(1)+'" y="'+(sy-6).toFixed(1)+'" fill="#f6cc4c" font-size="9">sweep</text>'; } }
+    s+='</svg>';
+    var offTxt = (off.up.length||off.down.length) ? '<span class="mut">▲▼ = target beyond this window</span>' : '';
+    var leg='<div class="legend"><span><i style="background:#22c55e"></i>candles</span>'+
+      '<span><i style="background:#f6cc4c"></i>OB ∩ FVG zone</span>'+
+      '<span><i style="background:#e5e7eb"></i>entry</span>'+
+      '<span><i style="background:#4ade80"></i>T1 · T2 · T3</span>'+
+      (r.draw.lines.some(function(l){return l.kind==='stop'})?'<span><i style="background:#f87171"></i>stop</span>':'')+offTxt+'</div>';
+    return '<div class="chartwrap">'+s+leg+'</div>';
+  }
+
+  /* ── one signal card, in the d98 .sig shape ── */
+  function sigCard(r){
+    var b=r.side>0, LIVE=r.state==='LIVE';
+    var chip = r.state==='LIVE' ? '<span class="chip g">GO · LIVE</span>'
+             : r.state==='DECIDED' ? '<span class="chip w">FIRED · DECIDED</span>'
+             : '<span class="chip r">REJECTED</span>';
+    var html='<div class="sig '+(b?'buy':'sell')+'">'+
+      '<div class="hdr"><b>'+(b?'🟢 BUY':'🔴 SELL')+' '+esc(r.sym)+'</b>'+chip+
+        '<span class="sp"></span><small class="mut">read '+wat(r.readAt||r.now)+' · '+ago(r.readAt)+'</small></div>'+
+      '<div class="stamps">'+
+        '<div><small>SIGNAL BAR</small><b class="mono">'+wat(r.at)+'</b><span>'+esc(r.barsAgo==null?'':(r.barsAgo===0?'the last closed candle':h4(r.barsAgo*4*3600e3)+' ago'))+'</span></div>'+
+        '<div><small>LAST CANDLE USED</small><b class="mono">'+wat(r.lastBar||r.now)+'</b><span>'+esc(r.tf.toUpperCase())+' closed</span></div>'+
+        '<div><small>PRICE NOW</small><b class="mono">'+n(r.price,r.dp)+'</b><span>drift '+r.drift+' ATR from entry</span></div>'+
+      '</div>'+
+      '<div class="lv">'+
+        '<div class="e"><small>ENTRY · market NOW</small><b>'+n(r.entry.market,r.dp)+'</b></div>'+
+        '<div class="t"><small>🎯 T1 · bank ¼'+(r.t1R!=null?' · '+r.t1R.toFixed(3)+'R':'')+'</small><b>'+n(r.t1,r.dp)+'</b></div>'+
+        '<div class="t"><small>🎯 T2 · liquidity ¼</small><b>'+n(r.t2,r.dp)+'</b></div>'+
+        '<div class="t"><small>🎯 T3 · runner ½</small><b>'+n(r.t3,r.dp)+'</b></div>'+
+        '<div class="t"><small>LOCK after T1</small><b>'+n(r.lock,r.dp)+'</b></div>'+
+      '</div>'+
+      /* ── the risk panel: the numbers that decide whether this is tradeable ── */
+      '<div class="riskline">'+
+        '<div><small>1R (STRUCTURAL)</small><b class="mono">'+n(r.R,r.dp)+'</b><span class="mut">pts · entry → swept low</span></div>'+
+        '<div><small>T2 IN R</small><b class="mono up">'+(r.rrReal!=null?r.rrReal.toFixed(2)+'R':'—')+'</b><span class="mut">the real reward:risk</span></div>'+
+        '<div><small>FULL PLAN PAYS</small><b class="mono '+(r.planR>=0.5?'up':'ylw')+'">'+(r.planR!=null?r.planR.toFixed(3)+'R':'—')+'</b><span class="mut">if T1+T2+T3 all hit</span></div>'+
+      '</div>'+
+      (r.stale ? '<div class="warnbox" style="margin-top:10px"><b>⌛ this set-up is old</b><br>The signal bar is '+h4((r.barsAgo||0)*4*3600e3)+' back — d98 waits a maximum of 12 candles for a fill, so this one would have expired. Shown for reading, not for entry.</div>' : '')+
+      (r.deskStop!=null ? '<div class="meta" style="margin-top:8px">d98 desk variant (8× stop): '+n(r.deskStop,r.dp)+' · R would be '+n(Math.abs(r.entry.market-r.deskStop),r.dp)+' pts · full plan '+(r.deskPlanR!=null?r.deskPlanR.toFixed(3)+'R':'—')+'. The analyst shows the structural stop above so the reward:risk is real.</div>' : '')+
+      '<div class="meta">zone '+n(r.draw.zone.lo,r.dp)+'–'+n(r.draw.zone.hi,r.dp)+' · drift '+r.drift+' ATR · cost '+n(r.cost,r.dp)+' pts booked</div>'+
+      chart(r)+
+      '<div class="tiles t4">'+
+        '<div class="tile"><b>'+r.quality+'</b><small>quality</small></div>'+
+        '<div class="tile"><b>'+r.depth.toFixed(2)+'</b><small>sweep ATR</small></div>'+
+        '<div class="tile"><b>'+(r.planR!=null?r.planR.toFixed(3):'—')+'R</b><small>plan R</small></div>'+
+        '<div class="tile"><b>'+r.state+'</b><small>verdict</small></div>'+
+      '</div>'+
+      '<div style="margin-top:12px">'+r.gates.map(function(g){
+        return '<div class="gate '+(g.pass?'pass':'fail')+'"><span class="ic">'+(g.pass?'✓':'✕')+'</span>'+
+          '<span class="nm">'+esc(g.name)+'</span><span class="dt">'+esc(g.detail)+'</span></div>';
+      }).join('')+'</div>'+
+      '<div class="note'+(r.ok?'':' w')+'" style="margin-top:11px">'+esc(r.why)+'</div>'+
+      '<div class="meta">invalid on a close beyond '+n(r.structuralStop,r.dp)+'</div>'+
+    '</div>';
+    return html;
+  }
+
+  function noSetup(a){
+    return '<div class="card"><div class="hdr"><b class="ttl">'+esc(a.sym||'')+'</b>'+
+      '<span class="chip">NO SET-UP</span><span class="sp"></span><small class="mut">read '+wat(a.readAt||a.now||a.at)+'</small></div>'+
+      '<div class="note" style="margin-top:10px">'+esc(a.message||'')+'</div>'+
+      '<div class="empty" style="margin-top:8px">ORACLE only reports what the d98 detector actually produced. Standing aside is a result, not a failure.</div></div>';
+  }
+
+  /* ── analyse one ── */
+  function analyse(){
+    var sym=$('sym').value; if(!sym) return;
+    busy(true,'Reading '+sym);
+    var mode=(document.querySelector('input[name=mode]:checked')||{}).value||'signal';
+    api('/api/oracle/analyse',{method:'POST',body:JSON.stringify(mode==='forming'?{sym:sym,forming:true}:{sym:sym})})
+      .then(function(r){ busy(false); $('status').innerHTML=(mode==='forming'?'Read forming on ':'Analysed ')+'<b>'+esc(sym)+'</b>.';
+        out.innerHTML = mode==='forming' ? (r.found?formCard(r):noSetup(r)) : (r.found?sigCard(r):noSetup(r)); })
+      .catch(function(e){ busy(false); $('status').textContent='—'; out.innerHTML='<div class="card"><div class="empty">'+esc(e.message)+'</div></div>'; });
+  }
+  $('go').onclick=analyse;
+  $('sym').onchange=function(){ if(cur) analyse(); };
+
+  /* ── scan all ── */
+  $('scan').onclick=function(){
+    busy(true,'Scanning every market');
+    out.innerHTML='<div class="card"><div class="empty"><span class="spin"></span>Scanning the whole book — each market downloads its own 4H candles…</div></div>';
+    api('/api/oracle/analyse',{method:'POST',body:JSON.stringify({all:true,max:50})})
+      .then(function(r){
+        busy(false); $('status').innerHTML='Scanned <b>'+r.scanned+'</b> markets.';
+        var h='<div class="card"><div class="hdr"><b class="ttl">📡 SCAN</b><span class="sp"></span><small class="mut">'+new Date(r.at).toISOString().slice(5,16).replace('T',' ')+' UTC</small></div>'+
+          '<div class="note">'+esc(r.summary)+'</div>';
+        if(r.sets&&r.sets.length){
+          h+='<div style="margin-top:10px">'+r.sets.map(function(x,i){
+            var xb = (x.dir==='LONG');
+            return '<div class="sig '+(xb?'buy':'sell')+'" data-i="'+i+'" style="cursor:pointer">'+
+              '<div class="hdr"><b>'+(xb?'🟢 BUY':'🔴 SELL')+' '+esc(x.sym)+'</b><span class="chip g">LIVE</span>'+
+              '<span class="sp"></span><small class="mut">'+n(x.entry.market,x.dp)+' · '+(x.rr||0).toFixed(2)+'R · q'+x.quality+'</small></div></div>';
+          }).join('')+'</div><div class="meta">tap a row to draw it</div>';
+        }
+        if(r.decided&&r.decided.length){
+          h+='<div class="warnbox" style="margin-top:12px"><b>Already fired — no chase entries</b><br>'+
+            r.decided.map(function(d){return esc(d.sym)+' '+d.dir.toLowerCase()+' · '+d.drift+' ATR past entry';}).join('<br>')+'</div>';
+        }
+        if(r.none&&r.none.length){
+          h+='<div class="meta" style="margin-top:10px">No set-up: '+r.none.map(esc).join(' · ')+'</div>';
+        }
+        h+='</div>';
+        out.innerHTML=h;
+        [].forEach.call(out.querySelectorAll('.sig[data-i]'),function(row){
+          row.onclick=function(){
+            var x=r.sets[+row.dataset.i];
+            busy(true,'Drawing '+x.sym);
+            api('/api/oracle/analyse',{method:'POST',body:JSON.stringify({sym:x.sym})})
+              .then(function(f){ busy(false); out.innerHTML=f.found?sigCard(f):noSetup(f); window.scrollTo(0,0); })
+              .catch(function(e){ busy(false); });
+          };
+        });
+      })
+      .catch(function(e){ busy(false); out.innerHTML='<div class="card"><div class="empty">'+esc(e.message)+'</div></div>'; });
+  };
+
+  /* ── FORMING: ORACLE'S OWN LADDER — the seven gates, walked one at a time ── */
+  function gradeChip(g){
+    return g==='A+' ? '<span class="chip g">⭐ A+ READY</span>'
+         : g==='B'  ? '<span class="chip w">B · close</span>'
+         : '<span class="chip">C · early</span>';
+  }
+  function ladder(f){
+    var gs=f.gates||[];
+    return '<div class="lad">'+gs.map(function(g){
+      return '<span class="rung '+(g.pass?'on':'off')+'" title="'+esc(g.detail)+'">'+
+        (g.pass?'✓':'·')+'</span>';
+    }).join('')+'</div>';
+  }
+  function formCard(f){
+    var b=f.side>0, ng=f.gates?f.gates.length:7;
+    return '<div class="sig '+(b?'buy':'sell')+'">'+
+      '<div class="hdr"><b>'+(b?'🟢 BUY':'🔴 SELL')+' '+esc(f.sym)+'</b>'+gradeChip(f.grade)+
+        '<span class="sp"></span><small class="mut">'+(f.passed||0)+'/'+ng+' gates</small></div>'+
+      ladder(f)+
+      '<div class="prog" title="gates passed, not a probability"><i style="width:'+Math.max(2,Math.min(100,+f.pct||0))+'%"></i></div>'+
+      '<div class="meta" style="margin-top:8px">'+esc(f.stage||'')+'</div>'+
+      (f.gates&&f.gates.some(function(g){return !g.pass;})?
+        '<div class="wait"><b>still needs:</b><ul>'+f.gates.filter(function(g){return !g.pass;}).slice(0,3).map(function(g){
+          return '<li>'+esc(g.name)+' — <span class="d">'+esc(g.detail)+'</span></li>';
+        }).join('')+'</ul></div>':'')+
+      (f.plan?
+        '<div class="lv" style="margin-top:10px">'+
+          '<div class="e"><small>ENTRY · locked</small><b>'+n(f.plan.entry,f.dp)+'</b></div>'+
+          '<div class="x"><small>⛔ STOP</small><b>'+n(f.plan.stop,f.dp)+'</b></div>'+
+          '<div class="t"><small>🎯 T1</small><b>'+n(f.plan.t1,f.dp)+'</b></div>'+
+          '<div class="t"><small>🎯 T2'+(f.plan.rr!=null?' · '+f.plan.rr+'R':'')+'</small><b>'+n(f.plan.t2,f.dp)+'</b></div>'+
+        '</div>'
+        : '<div class="meta" style="margin-top:8px">the plan locks the moment all seven gates pass</div>')+
+      '<div class="meta" style="margin-top:6px">swept '+n(f.swept,f.dp)+
+        (f.depth!=null?(' · <b style="color:'+(f.depth>=0.2?'#7ee787':'#fbbf24')+'">'+f.depth.toFixed(2)+' ATR deep'+(f.depth>=0.2?' · real sweep':' · FAKE — desk skips')+'</b>'):'')+
+        ' · decided on the closed candle</div>'+
+    '</div>';
+  }
+  function forming(){
+    busy(true,'Walking every market up the ladder');
+    out.innerHTML='<div class="card"><div class="empty"><span class="spin"></span>ORACLE is checking all seven gates on every market — sweep, displacement, block, discount, liquidity, depth, risk…</div></div>';
+    api('/api/oracle/forming',{cache:'no-store'})
+      .then(function(r){
+        busy(false);
+        $('status').innerHTML='<b>'+r.building+'</b> set-up(s) climbing · <b>'+r.ready+'</b> at A+ · '+r.scanned+' markets read.';
+        if(!r.list||!r.list.length){
+          out.innerHTML='<div class="card"><div class="hdr"><b class="ttl">⏳ FORMING</b><span class="chip">NOTHING YET</span></div>'+
+            '<div class="note" style="margin-top:10px">'+esc(r.summary||'')+'</div>'+
+            '<div class="empty" style="margin-top:8px">No confirmed 4H swing has been taken anywhere. ORACLE will not invent a set-up.</div></div>';
+          return;
+        }
+        out.innerHTML='<div class="card"><div class="hdr"><b class="ttl">⏳ FORMING NOW</b>'+
+          '<span class="chip'+(r.ready?' g':'')+'">'+r.building+' forming'+(r.ready?' · '+r.ready+' A+':'')+'</span>'+
+          '<span class="sp"></span><small class="mut">read '+wat(r.at)+'</small></div>'+
+          '<div class="note">'+esc(r.summary)+'</div>'+
+          '<div class="note" style="color:var(--mut)">ORACLE’s own seven gates, walked on live 4H bars: ① sweep ② displacement + FVG ③ block ∩ FVG ④ discount/premium ⑤ opposite liquidity ⑥ depth ≥ 0.2 ATR ⑦ risk sanity. A+ means all seven pass — the next closed candle decides.</div></div>'+
+          '<div class="card" style="padding:0;border:0;background:none">'+r.list.map(formCard).join('')+'</div>';
+        window.scrollTo(0,0);
+      })
+      .catch(function(e){ busy(false); out.innerHTML='<div class="card"><div class="empty">'+esc(e.message)+'</div></div>'; });
+  }
+  $('form').onclick=forming;
+
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter'&&document.activeElement===$('sym')) analyse(); });
+})();
+</script>
+</body>
+</html>

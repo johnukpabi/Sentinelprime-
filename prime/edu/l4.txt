@@ -1,0 +1,13 @@
+Lesson four: mean reversion. Sometimes price runs too far, too fast, and snaps back.
+
+Think of the moving average as a rubber band. Prime uses the fifty period moving average on the one hour chart. When price moves very far away from it, the band is stretched.
+
+To measure how far is far, Prime uses the average true range. A reversion setup needs the one hour close to be at least three times that range away from the average.
+
+From that stretched point, price often moves back toward the average. The reversion trade aims for that move back.
+
+This is counter trend trading. You trade against the recent push, so it uses a wider stop based on the four hour chart. Treat it as higher risk than a trend setup.
+
+Prime only looks for reversion on cross pairs, the pairs without the US dollar, and shows them as Prime reversion on the Forming tab.
+
+A stretched market can stay stretched longer than you expect. Size small and respect the stop. Trading carries risk, so always use a stop loss.

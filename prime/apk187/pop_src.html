@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Orb;src:url(@@ORB@@)}@font-face{font-family:Int;src:url(@@INT@@)}@font-face{font-family:Bar;font-weight:800;src:url(@@BAR@@)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:transparent;font-family:Int,sans-serif;color:#fff}
+#dim{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,.45),rgba(0,0,0,.88) 70%);opacity:0;transition:opacity .35s}
+body.in #dim{opacity:1}
+#st{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 16px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:420px;position:relative;opacity:0;transform:scale(.82) translateY(30px);transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+body.in .wrap{opacity:1;transform:none}
+.card{position:relative;border-radius:26px;overflow:hidden;max-height:86vh;overflow-y:auto}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.lv div{border-radius:11px;padding:8px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.lv small{display:block;font:600 9.5px Int;letter-spacing:.14em;color:#a8a08a}.lv b{font:800 17px Bar;letter-spacing:.02em}
+.lv .e{grid-column:1/3;border-color:rgba(232,183,44,.55);background:linear-gradient(90deg,rgba(232,183,44,.16),rgba(232,183,44,.03))}.lv .e b{font-size:23px;color:#ffe9a8}
+.lv .x b{color:#ff5a5a}.lv .t b{color:#2bf07a}.lv .w{grid-column:1/3}
+.txt{margin-top:12px;font:500 13.5px/1.5 Int;color:#e6dfc8;white-space:pre-wrap;word-break:break-word}
+.ev{margin-top:8px;font:600 12px/1.4 Int;color:#cfc4a0;text-align:center}
+.btns{display:flex;gap:9px;margin-top:15px}.btns button{flex:1;border:0;border-radius:13px;padding:13px;font:800 14px Bar;letter-spacing:.08em}
+.go{background:linear-gradient(180deg,#ffe27a,#e8b72c 55%,#a8770a);color:#140e00;box-shadow:0 0 18px rgba(232,183,44,.55)}
+.no{background:rgba(255,255,255,.05);color:#d8cfb4;border:1px solid rgba(255,255,255,.14)!important}
+.tag{display:inline-block;font:800 10px Orb;letter-spacing:.22em;padding:4px 10px;border-radius:20px}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,233,168,.16) 47%,transparent 58%);background-size:250% 100%;animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 2px #e8b72c,0 0 0 7px rgba(232,183,44,.15),0 0 34px rgba(232,183,44,.55)}50%{box-shadow:0 0 0 2px #ffe9a8,0 0 0 10px rgba(232,183,44,.22),0 0 60px rgba(232,183,44,.9)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scan{to{background-position:0 120px}}
+/* A · OBSIDIAN SEAL */
+.A .wrap{padding-top:62px}
+.A .card{padding:66px 18px 18px;background:linear-gradient(165deg,rgba(22,18,8,.96),rgba(4,4,4,.98) 45%,rgba(10,8,3,.97));box-shadow:0 0 0 1.5px #e8b72c,0 0 34px rgba(232,183,44,.45),0 0 90px rgba(232,183,44,.18),inset 0 1px 0 rgba(255,233,168,.35)}
+.A .emb{position:absolute;left:50%;top:0;margin-left:-62px;width:124px;height:124px;border-radius:50%;background:#000;overflow:hidden;z-index:3;animation:pulse 2.4s ease-in-out infinite}
+.A .emb img{position:absolute;width:280px;left:-122px;top:-6px}
+.A .hd{text-align:center}.A .hd .tag{color:#140e00;background:linear-gradient(90deg,#ffe9a8,#e8b72c)}
+.A h1{font:900 28px Orb;letter-spacing:.06em;margin-top:9px;background:linear-gradient(180deg,#fff7d6,#e8b72c 60%,#9c6d08);-webkit-background-clip:text;color:transparent}
+.A .sd{font:800 21px Bar;letter-spacing:.1em;margin-top:2px;text-align:center}
+.A .mt{font:600 11px Int;color:#a8a08a;margin-top:5px;letter-spacing:.06em;text-align:center}
+/* B · GOLD VAULT */
+.B .wrap{padding-top:0}
+.B .ring{width:146px;height:146px;margin:0 auto;border-radius:50%;position:relative;z-index:3;padding:7px;box-shadow:0 0 50px rgba(232,183,44,.6)}
+.B .ring:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#7a5306,#ffe9a8,#e8b72c,#7a5306,#f2c94c,#ffe9a8,#7a5306);animation:spin 6s linear infinite}
+.B .ring>div{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a210a,#050402 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid rgba(0,0,0,.6)}
+.B .ring b{font:900 44px Orb;background:linear-gradient(180deg,#fff7d6,#e8b72c);-webkit-background-clip:text;color:transparent;line-height:1}.B .ring small{font:800 8.5px Orb;letter-spacing:.26em;color:#e8b72c;margin-top:5px}
+.B .crown{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:30px;z-index:4;filter:drop-shadow(0 0 8px rgba(232,183,44,.9))}
+.B .card{margin-top:-30px;padding:42px 18px 18px;background:linear-gradient(180deg,#0d0a03,#050403);border:1.5px solid #c9a54a;box-shadow:0 20px 60px rgba(0,0,0,.8),0 0 30px rgba(232,183,44,.28),inset 0 0 0 4px rgba(232,183,44,.06)}
+.B .hd{text-align:center}.B .hd .tag{color:#e8b72c;border:1px solid #e8b72c;background:rgba(232,183,44,.08)}
+.B h1{text-align:center;font:800 27px Bar;letter-spacing:.12em;margin-top:9px}
+.B .mt{text-align:center;font:600 11.5px Int;color:#bfb38d;margin-top:3px}
+.B .lv div{background:linear-gradient(180deg,rgba(232,183,44,.07),rgba(0,0,0,.2));border-color:rgba(232,183,44,.28)}
+/* C · HOLOGRAM GLASS */
+.C .card{padding:0 0 18px;background:linear-gradient(160deg,rgba(10,30,18,.92),rgba(14,14,12,.92) 35%,rgba(30,24,8,.92));border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(43,240,122,.4),0 0 40px rgba(43,240,122,.28),0 0 70px rgba(232,183,44,.2),inset 0 1px 0 rgba(255,255,255,.35)}
+.C .hero{height:160px;background:url(@@HERO@@) center 38%/cover;position:relative}.C .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(5,8,6,.25) 50%,rgba(8,14,10,.98))}
+.C .hero .tag{position:absolute;top:14px;left:14px;z-index:2;color:#2bf07a;border:1px solid #2bf07a;background:rgba(0,0,0,.55);box-shadow:0 0 10px rgba(43,240,122,.5)}
+.C .hero .tm{position:absolute;top:16px;right:14px;z-index:2;font:700 11px Int;color:#ddd}
+.C .in{padding:0 16px;margin-top:-30px;position:relative;z-index:2}
+.C h1{font:900 23px Orb;letter-spacing:.05em;color:#ffe9a8;text-shadow:0 0 14px rgba(232,183,44,.7)}
+.C .sd{display:flex;align-items:center;gap:8px;margin-top:6px;font:800 20px Bar;letter-spacing:.08em;flex-wrap:wrap}
+.C .sd i{font-style:normal;background:#ff3b3b;color:#fff;border-radius:8px;padding:2px 10px;box-shadow:0 0 14px rgba(255,59,59,.7)}.C .sd i.b{background:#18c964;box-shadow:0 0 14px rgba(43,240,122,.7)}
+.C .mt{font:600 11px Int;color:#9fb5a7;margin-top:4px}
+.C .lv div{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.C .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(43,240,122,.04) 0 1px,transparent 1px 4px);animation:scan 6s linear infinite}
+.C .go{background:linear-gradient(90deg,#2bf07a,#e8b72c);color:#03120a}
+.C .ev{text-align:left}
+.sell{color:#ff3b3b;text-shadow:0 0 12px rgba(255,59,59,.55)}.buy{color:#2bf07a;text-shadow:0 0 12px rgba(43,240,122,.55)}
+</style></head><body><div id="dim"></div><div id="st"></div>
+<script>
+(function(){
+var J={};try{J=JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+var S=/^[ABC]$/.test(J.pop)?J.pop:'A';document.body.className=S;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var T=String(J.title||''),Bd=String(J.body||''),X=T+' \n '+Bd;
+var N='([0-9][0-9,]*(?:\\.[0-9]+)?)';
+function g(re){var m=X.match(new RegExp(re,'i'));return m?m[1]:null}
+var side=/\bBUY\b/i.test(T)?'BUY':/\bSELL\b/i.test(T)?'SELL':(/\bBUY\b/i.test(Bd)?'BUY':/\bSELL\b/i.test(Bd)?'SELL':'');
+var entry=g('(?:entry|@|filled at)[^0-9\\n]{0,14}'+N),sl=g('(?:SL|STOP)[^0-9\\n]{0,10}'+N),t1=g('(?:TP1|T1)\\b[^0-9\\n]{0,12}'+N),t2=g('(?:TP2|T2)\\b[^0-9\\n]{0,12}'+N),t3=g('(?:TP3|T3)\\b[^0-9\\n]{0,12}'+N);
+var tp=g('(?:TP|\uD83C\uDFAF)\\s*(?!\\s*T[123]|[123])[^0-9\\n]{0,6}'+N),qk=X.match(new RegExp('([\u00bc\u00bd])\\s*(?:off\\s*)?at[^0-9\\n]{0,4}'+N,'i'));
+var lot=g(N+'\\s*lots?\\b'),tf=(X.match(/\b(5m|15m|1H|4H)\b/i)||[])[1];
+var sym=J.sym||(T.match(/\b([A-Z]{3,6}(?:USD|JPY|EUR|GBP|CHF|CAD|AUD|NZD)|XAUUSD|XAGUSD|BTCUSD|ETHUSD|US500|NAS100|USOIL|UKOIL|COPPER|NATGAS)\b/)||[])[1]||'';
+var trade=!!(side&&(entry||sl));
+var desk=J.desk||'OBSIDIAN 98';
+var d=new Date(J.at||Date.now()),wat=new Date(d.getTime()+3600e3).toISOString().slice(11,16)+' WAT';
+var meta=[tf,lot?('Lot '+lot):null,wat].filter(Boolean).join(' \u00b7 ');
+var sideH=side?'<span class="'+(side==='BUY'?'buy':'sell')+'">'+(side==='BUY'?'\u25B2 BUY':'\u25BC SELL')+'</span>':'';
+function levels(){if(!trade)return '<div class="txt">'+esc(Bd)+'</div>';var L=[];
+ if(entry)L.push(['e','ENTRY',entry]);if(sl)L.push(['x','\u26D4 STOP',sl]);
+ if(t1)L.push(['t','\uD83C\uDFAF T1'+(/98/.test(desk)?' \u00b7 BANK \u00bc':''),t1]);else if(qk)L.push(['t','\u2702\uFE0F '+qk[1]+' OFF',qk[2]]);
+ if(t2)L.push(['t','\uD83C\uDFAF T2'+(/98/.test(desk)?' \u00b7 BANK \u00bc':''),t2]);if(t3)L.push(['t','\uD83C\uDFAF T3 \u00b7 RUNNER',t3]);
+ if(tp&&!t3&&tp!==t1&&tp!==t2)L.push(['t','\uD83C\uDFAF TP',tp]);
+ var r=L.filter(function(x){return x[0]!=='e'}).length;
+ return '<div class="lv">'+L.map(function(x,i){var last=i===L.length-1&&x[0]!=='e'&&r%2===1;return '<div class="'+x[0]+(last?' w':'')+'"><small>'+x[1]+'</small><b>'+esc(x[2])+'</b></div>'}).join('')+'</div>'}
+var evT=T,fk=T.match(/(\u23F3 NEW FORMING|\u2B50 A\+ READY)/);if(fk){var hd=Bd.split(/\s\u00b7\sEntry/)[0];evT=fk[1]+(hd&&hd.length<70?' \u00b7 '+hd:'');var wf=(Bd.match(/Waiting for:\s*([^\n]+)/)||[])[1];if(wf)evT+='\n\u23F1 Waiting for: '+wf;}
+var ev='<div class="ev" style="white-space:pre-line">'+esc(evT)+'</div>';
+var btn='<div class="btns"><button class="no" id="bn">LATER</button><button class="go" id="bg">OPEN \u203A</button></div>';
+var head=trade?(sideH+' \u00b7 '+esc(sym)):esc(sym||'');
+var h='';
+if(S==='A')h='<div class="wrap"><div class="emb"><img src="@@PAN@@"></div><div class="card"><div class="shine"></div><div class="hd"><span class="tag">\uD83D\uDC51 OWNER ALERT</span><h1>'+esc(desk)+'</h1>'+(head?'<div class="sd">'+head+'</div>':'')+'<div class="mt">'+esc(meta)+'</div></div>'+ev+levels()+btn+'</div></div>';
+else if(S==='B')h='<div class="wrap"><div class="ring"><span class="crown">\uD83D\uDC51</span><div><b>'+(/SNIPER/.test(desk)?'X90':/FORMING/.test(desk)?'\uD83D\uDCD2':'98')+'</b><small>'+esc(desk.split(' \u00b7 ')[0].replace('OBSIDIAN 98','OBSIDIAN'))+'</small></div></div><div class="card"><div class="shine"></div><div class="hd"><span class="tag">GOLD VAULT \u00b7 OWNER ONLY</span></div><h1>'+(trade?sideH+' '+esc(sym):esc(desk))+'</h1><div class="mt">'+esc(desk)+' \u00b7 '+esc(meta)+'</div>'+ev+levels()+btn+'</div></div>';
+else h='<div class="wrap"><div class="card"><div class="scan"></div><div class="hero"><span class="tag">\u25CF LIVE \u00b7 OWNER</span><span class="tm">'+wat+'</span></div><div class="in"><h1>'+esc(desk)+'</h1>'+(trade?'<div class="sd"><i class="'+(side==='BUY'?'b':'')+'">'+(side==='BUY'?'\u25B2 BUY':'\u25BC SELL')+'</i>'+esc(sym)+'</div>':'')+'<div class="mt">'+esc([tf,lot?('Lot '+lot):null].filter(Boolean).join(' \u00b7 '))+'</div>'+ev+levels()+btn+'</div></div></div>';
+document.getElementById('st').innerHTML=h;
+requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('in')})});
+function bye(f){document.body.classList.remove('in');setTimeout(f,280)}
+document.getElementById('bn').onclick=function(){bye(function(){try{Pop.close()}catch(e){}})};
+document.getElementById('bg').onclick=function(){bye(function(){try{Pop.open(J.go||'',J.sym||'')}catch(e){}})};
+document.getElementById('dim').onclick=function(){};
+})();
+</script></body></html>

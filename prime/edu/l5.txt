@@ -1,0 +1,13 @@
+Lesson five: risk and lot size. This lesson protects your account more than any other.
+
+Start with money, not with the lot. Decide how much you are willing to lose if this trade is wrong. Many traders risk a small part of the account, such as half a percent or one percent.
+
+Next, look at the distance from your entry to your stop loss. A far stop needs a smaller lot. A close stop allows a bigger lot, for the same money at risk.
+
+Size the lot so that hitting the stop loses exactly the amount you chose. Money at risk, divided by the stop distance, gives your position size.
+
+Every Prime plan already shows a lot size, and how much you lose if the stop is hit. Change the account amount, and Prime recalculates it for you.
+
+Never move your stop further away to avoid a loss. Prime keeps the stop loss locked. A small loss you accept is far better than a big loss you hoped would turn around.
+
+Protect the account first, and profits have time to grow. Trading carries risk, so always use a stop loss.

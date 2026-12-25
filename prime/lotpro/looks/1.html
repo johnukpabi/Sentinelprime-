@@ -1,0 +1,45 @@
+<html><head><link rel=stylesheet href=common.css><style>
+body{background:radial-gradient(120% 60% at 50% 30%,#0b1220,#000 70%)}
+.hud{position:relative;border:1px solid rgba(242,201,76,.35);border-radius:6px;padding:16px 12px;background:
+linear-gradient(rgba(242,201,76,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(242,201,76,.05) 1px,transparent 1px) 0 0/22px 22px,#03060b}
+.hud:before,.hud:after{content:'';position:absolute;width:26px;height:26px;border:3px solid #f2c94c}
+.hud:before{left:-2px;top:-2px;border-right:0;border-bottom:0}.hud:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.tag{font:900 11px system-ui;letter-spacing:.35em;color:#f2c94c;text-align:center}
+.sub{font:700 11px system-ui;letter-spacing:.2em;color:#7d8aa5;text-align:center;margin-top:3px}
+.in div{background:rgba(242,201,76,.06);border:1px solid rgba(242,201,76,.35);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.dial{position:relative;width:270px;height:270px;margin:6px auto 0}
+.dial .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .lot{font:900 54px/1 system-ui;background:linear-gradient(180deg,#fff6cf,#f2c94c 55%,#b8861f);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(242,201,76,.55))}
+.dial .u{font:900 13px system-ui;letter-spacing:.4em;color:#f2c94c;margin-top:4px}
+.dial .rk{margin-top:14px;font:900 26px system-ui;color:#2bf07a;text-shadow:0 0 14px rgba(43,240,122,.7)}
+.dial .rs{font:700 10px system-ui;letter-spacing:.25em;color:#7d8aa5}
+.pods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pod{padding:14px 10px;text-align:center;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.pod.w{background:linear-gradient(180deg,rgba(43,240,122,.22),rgba(43,240,122,.05))}
+.pod.l{background:linear-gradient(180deg,rgba(255,59,59,.25),rgba(255,59,59,.05))}
+.pod i{display:block;font:800 10px system-ui;letter-spacing:.3em;font-style:normal;color:#cfd8ea}
+.pod b{display:block;font:900 28px system-ui;margin-top:3px}
+.pod.w b{color:#2bf07a;text-shadow:0 0 16px rgba(43,240,122,.8)}.pod.l b{color:#ff4d4d;text-shadow:0 0 16px rgba(255,59,59,.8)}
+.pod span{font:800 14px system-ui;color:#fff}
+.rr{margin-top:14px}.bar{height:12px;border-radius:6px;overflow:hidden;display:flex;box-shadow:0 0 14px rgba(0,0,0,.8)}
+.bar .a{background:linear-gradient(90deg,#15b956,#2bf07a);box-shadow:0 0 12px #2bf07a}.bar .b{background:linear-gradient(90deg,#ff3b3b,#8a0f0f)}
+.lg{display:flex;justify-content:space-between;font:800 11px system-ui;color:#7d8aa5;letter-spacing:.12em;margin-top:6px}
+.bal{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(242,201,76,.3)}
+.bal div{font:900 20px system-ui}.bal small{display:block;font:700 10px system-ui;letter-spacing:.25em;color:#7d8aa5}
+</style></head><body>
+<div class=hud>
+<div class=tag>◢ SENTINEL HUD ◣</div><div class=sub>BTCUSD · BUY · ENTRY 47,010.3</div>
+<div class=in style="margin-top:12px"><label>BALANCE $<div>100,000</div></label><label>BALANCE ₦<div>139,052,000</div></label><label>YOUR LOT<div>0.05</div></label><label>RISK LIMIT %<div>1</div></label></div>
+<div class=dial><svg viewBox="0 0 270 270" width=270 height=270>
+<defs><linearGradient id=gg x1=0 x2=1><stop offset=0 stop-color="#2bf07a"/><stop offset=.6 stop-color="#f2c94c"/><stop offset=1 stop-color="#ff3b3b"/></linearGradient></defs>
+<circle cx=135 cy=135 r=118 fill=none stroke="rgba(242,201,76,.12)" stroke-width=2 />
+<circle cx=135 cy=135 r=104 fill=none stroke="#111a2a" stroke-width=16 stroke-dasharray="490 654" transform="rotate(135 135 135)" stroke-linecap=round />
+<circle cx=135 cy=135 r=104 fill=none stroke="#2bf07a" stroke-width=16 stroke-dasharray="49 654" transform="rotate(135 135 135)" stroke-linecap=round style="filter:drop-shadow(0 0 8px #2bf07a)"/>
+<g stroke="rgba(242,201,76,.5)" stroke-width=2>
+<line x1=135 y1=8 x2=135 y2=20 /><line x1=8 y1=135 x2=20 y2=135 /><line x1=250 y1=135 x2=262 y2=135 /></g>
+<text x=40 y=235 fill="#7d8aa5" font-size=11 font-weight=800 font-family=system-ui>0%</text><text x=212 y=235 fill="#7d8aa5" font-size=11 font-weight=800 font-family=system-ui>1% MAX</text>
+</svg><div class=c><div class=lot>0.05</div><div class=u>LOT</div><div class=rk>0.10%</div><div class=rs>RISK USED</div></div></div>
+<div class=pods><div class="pod w"><i>TP · WIN</i><b>+$23.25</b><span>₦32,337</span></div><div class="pod l"><i>SL · LOSS</i><b>−$101.75</b><span>₦141,478</span></div></div>
+<div class=rr><div class=bar><div class=a style="width:18.6%"></div><div class=b style="width:81.4%"></div></div><div class=lg><span class=g>REWARD 489.7 PTS</span><span>R:R 1 : 0.23</span><span class=r>RISK 2,010.3 PTS</span></div></div>
+<div class=bal><div><small>ACCOUNT $</small>$100,000.00</div><div style="text-align:right"><small>ACCOUNT ₦</small>₦139,052,000</div></div>
+</div></body></html>

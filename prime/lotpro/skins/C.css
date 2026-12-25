@@ -1,0 +1,15 @@
+#lotPro .lp-pan{border:1.5px solid transparent;border-radius:24px;background:radial-gradient(90% 70% at 0% 0%,rgba(124,58,237,.30),transparent 60%) padding-box,radial-gradient(90% 70% at 100% 100%,rgba(242,201,76,.22),transparent 60%) padding-box,linear-gradient(180deg,#0d0a16,#050409) padding-box,linear-gradient(135deg,#a78bfa,#f2c94c 50%,#ec4899) border-box;box-shadow:0 0 30px rgba(124,58,237,.25),0 0 30px rgba(242,201,76,.12)}
+#lotPro .lp-acct input{border-radius:14px;border:1px solid rgba(167,139,250,.55);background:rgba(20,12,40,.75);box-shadow:0 0 14px rgba(124,58,237,.25) inset}
+#lotPro .lp-acct input:focus{border-color:#f2c94c!important}
+#lotPro .lp-acct label{color:#d8c8ff;letter-spacing:.12em}
+#lotPro .lp-ana{gap:10px;padding:10px;border:0!important}
+#lotPro .lp-ana>div{border:1px solid rgba(255,255,255,.10)!important;border-radius:20px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px);padding:14px 8px!important}
+#lotPro .lp-ana>div:nth-child(1){box-shadow:0 0 22px rgba(242,201,76,.25),inset 0 0 0 1px rgba(242,201,76,.45)}
+#lotPro .lp-ana>div:nth-child(2),#lotPro .lp-ana>div:nth-child(3){box-shadow:0 0 22px rgba(43,240,122,.22),inset 0 0 0 1px rgba(43,240,122,.45)}
+#lotPro .lp-ana>div:nth-child(4){box-shadow:0 0 22px rgba(255,59,59,.25),inset 0 0 0 1px rgba(255,59,59,.5)}
+#lotPro .lp-ana .k{font-size:12px!important;text-transform:uppercase;letter-spacing:.14em;color:#d8c8ff}
+#lotPro .lp-ana .gold{background:linear-gradient(90deg,#ffe9a8,#f2c94c,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 16px rgba(242,201,76,.6))}
+#lotPro .lp-ana .grn{color:#3dff8f!important;text-shadow:0 0 22px rgba(43,240,122,.8)}
+#lotPro .lp-ana .red{color:#ff4d6d!important;text-shadow:0 0 22px rgba(255,59,109,.8)}
+#lotPro .lp-chip,#lotPro .lp-kpi{border-radius:16px;border:1px solid rgba(167,139,250,.35);background:rgba(124,58,237,.10)}
+#lotPro .lp-warn{border-radius:14px;background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.5);color:#ffd1e8}

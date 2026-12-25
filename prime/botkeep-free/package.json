@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-fx-prime-host-loader",
+  "private": true,
+  "version": "2.3.60",
+  "description": "Sentinel FX Prime verified host bootstrap",
+  "scripts": {
+    "start": "node start-prime.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

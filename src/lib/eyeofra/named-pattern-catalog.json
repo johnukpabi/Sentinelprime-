@@ -1,0 +1,252 @@
+{
+  "version": "CANDLE_DNA_NAMED_PATTERN_CATALOG_v1",
+  "canonicalSource": "TA-Lib curated candle function source",
+  "canonicalCount": 61,
+  "canonicalFunctions": [
+    "CDL2CROWS",
+    "CDL3BLACKCROWS",
+    "CDL3INSIDE",
+    "CDL3LINESTRIKE",
+    "CDL3OUTSIDE",
+    "CDL3STARSINSOUTH",
+    "CDL3WHITESOLDIERS",
+    "CDLABANDONEDBABY",
+    "CDLADVANCEBLOCK",
+    "CDLBELTHOLD",
+    "CDLBREAKAWAY",
+    "CDLCLOSINGMARUBOZU",
+    "CDLCONCEALBABYSWALL",
+    "CDLCOUNTERATTACK",
+    "CDLDARKCLOUDCOVER",
+    "CDLDOJI",
+    "CDLDOJISTAR",
+    "CDLDRAGONFLYDOJI",
+    "CDLENGULFING",
+    "CDLEVENINGDOJISTAR",
+    "CDLEVENINGSTAR",
+    "CDLGAPSIDESIDEWHITE",
+    "CDLGRAVESTONEDOJI",
+    "CDLHAMMER",
+    "CDLHANGINGMAN",
+    "CDLHARAMI",
+    "CDLHARAMICROSS",
+    "CDLHIGHWAVE",
+    "CDLHIKKAKE",
+    "CDLHIKKAKEMOD",
+    "CDLHOMINGPIGEON",
+    "CDLIDENTICAL3CROWS",
+    "CDLINNECK",
+    "CDLINVERTEDHAMMER",
+    "CDLKICKING",
+    "CDLKICKINGBYLENGTH",
+    "CDLLADDERBOTTOM",
+    "CDLLONGLEGGEDDOJI",
+    "CDLLONGLINE",
+    "CDLMARUBOZU",
+    "CDLMATCHINGLOW",
+    "CDLMATHOLD",
+    "CDLMORNINGDOJISTAR",
+    "CDLMORNINGSTAR",
+    "CDLONNECK",
+    "CDLPIERCING",
+    "CDLRICKSHAWMAN",
+    "CDLRISEFALL3METHODS",
+    "CDLSEPARATINGLINES",
+    "CDLSHOOTINGSTAR",
+    "CDLSHORTLINE",
+    "CDLSPINNINGTOP",
+    "CDLSTALLEDPATTERN",
+    "CDLSTICKSANDWICH",
+    "CDLTAKURI",
+    "CDLTASUKIGAP",
+    "CDLTHRUSTING",
+    "CDLTRISTAR",
+    "CDLUNIQUE3RIVER",
+    "CDLUPSIDEGAP2CROWS",
+    "CDLXSIDEGAP3METHODS"
+  ],
+  "legacySource": "prime/app/src/lib/gapsniper/cpat.js (read-only audit reference)",
+  "legacyExplicitAnnotations": [
+    {
+      "key": "dragonfly",
+      "name": "Dragonfly doji",
+      "directionExpression": "afterDn ? 1 : 0"
+    },
+    {
+      "key": "gravestone",
+      "name": "Gravestone doji",
+      "directionExpression": "afterUp ? -1 : 0"
+    },
+    {
+      "key": "longleg",
+      "name": "Long-legged doji",
+      "directionExpression": "0"
+    },
+    {
+      "key": "doji",
+      "name": "Doji",
+      "directionExpression": "0"
+    },
+    {
+      "key": "hammer",
+      "name": "Hammer",
+      "directionExpression": "1"
+    },
+    {
+      "key": "hangman",
+      "name": "Hanging man",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "shootstar",
+      "name": "Shooting star",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "invhammer",
+      "name": "Inverted hammer",
+      "directionExpression": "1"
+    },
+    {
+      "key": "spin",
+      "name": "Spinning top",
+      "directionExpression": "0"
+    },
+    {
+      "key": "beltB",
+      "name": "Bullish belt hold",
+      "directionExpression": "1"
+    },
+    {
+      "key": "beltS",
+      "name": "Bearish belt hold",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "pinB",
+      "name": "Bullish pin bar",
+      "directionExpression": "1"
+    },
+    {
+      "key": "pinS",
+      "name": "Bearish pin bar",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "nr7",
+      "name": "NR7 (narrowest of 7)",
+      "directionExpression": "0"
+    },
+    {
+      "key": "inside",
+      "name": "Inside bar",
+      "directionExpression": "0"
+    },
+    {
+      "key": "outside",
+      "name": "Outside bar",
+      "directionExpression": "0"
+    },
+    {
+      "key": "engB",
+      "name": "Bullish engulfing",
+      "directionExpression": "1"
+    },
+    {
+      "key": "engS",
+      "name": "Bearish engulfing",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "pierce",
+      "name": "Piercing line",
+      "directionExpression": "1"
+    },
+    {
+      "key": "darkcloud",
+      "name": "Dark cloud cover",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "tweezB",
+      "name": "Tweezer bottom",
+      "directionExpression": "1"
+    },
+    {
+      "key": "tweezS",
+      "name": "Tweezer top",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "kickB",
+      "name": "Bullish kicker",
+      "directionExpression": "1"
+    },
+    {
+      "key": "kickS",
+      "name": "Bearish kicker",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "babyB",
+      "name": "Bullish abandoned baby",
+      "directionExpression": "1"
+    },
+    {
+      "key": "babyS",
+      "name": "Bearish abandoned baby",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "soldiers",
+      "name": "Three white soldiers",
+      "directionExpression": "1"
+    },
+    {
+      "key": "crows",
+      "name": "Three black crows",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "3inUp",
+      "name": "Three inside up",
+      "directionExpression": "1"
+    },
+    {
+      "key": "3inDn",
+      "name": "Three inside down",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "3outUp",
+      "name": "Three outside up",
+      "directionExpression": "1"
+    },
+    {
+      "key": "3outDn",
+      "name": "Three outside down",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "strikeB",
+      "name": "Bullish three-line strike",
+      "directionExpression": "1"
+    },
+    {
+      "key": "strikeS",
+      "name": "Bearish three-line strike",
+      "directionExpression": "-1"
+    },
+    {
+      "key": "rise3",
+      "name": "Rising three methods",
+      "directionExpression": "1"
+    },
+    {
+      "key": "fall3",
+      "name": "Falling three methods",
+      "directionExpression": "-1"
+    }
+  ],
+  "policy": "Named patterns are annotations and independent cross-checks. They cannot independently create FORMING, BUY NOW or SELL NOW."
+}

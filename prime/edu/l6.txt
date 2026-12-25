@@ -1,0 +1,13 @@
+Lesson six: news and spread. Two things that can turn a good setup into a losing trade.
+
+High impact news, shown in red, can make price jump straight through support, resistance, and even your stop loss. Spreads can also widen sharply at that moment.
+
+Prime's News Shield pauses new trades around red news. You get a warning forty minutes before the event, and a voice alert when it starts.
+
+Every trade also pays a cost. The spread is the gap between the buy price and the sell price, and some brokers add a commission. You pay it the moment you enter.
+
+A cost that looks small can be large compared to a tight stop. That is why Prime's Risk Guardian skips setups where the spread is more than three percent of the stop distance.
+
+In Prime, open the News tab to see the next red events and the countdown. Plan your trades around them, not through them.
+
+Check the calendar before you trade, and always count your costs. Trading carries risk, so always use a stop loss. That is the end of this series. Thank you for learning with GB FX Prime.

@@ -1,0 +1,12 @@
+#lotPro .lp-pan{border:1px solid rgba(242,201,76,.55);border-radius:22px;background:radial-gradient(120% 60% at 50% -10%,rgba(242,201,76,.22),transparent 60%),linear-gradient(180deg,rgba(28,22,8,.92),rgba(6,6,6,.96));box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(242,201,76,.18),inset 0 1px 0 rgba(255,240,190,.35)}
+#lotPro .lp-acct input{border-radius:16px;border:1px solid rgba(242,201,76,.45);background:linear-gradient(180deg,rgba(255,233,168,.10),rgba(0,0,0,.35));box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,240,190,.06)}
+#lotPro .lp-acct label{color:#ffe9a8;letter-spacing:.12em}
+#lotPro .lp-ana{gap:10px;padding:10px;border:0!important}
+#lotPro .lp-ana>div{border:1px solid rgba(242,201,76,.28)!important;border-radius:18px;background:linear-gradient(160deg,rgba(255,233,168,.10),rgba(255,233,168,.02) 45%,rgba(0,0,0,.35));box-shadow:inset 0 1px 0 rgba(255,240,190,.25),0 8px 22px rgba(0,0,0,.45);padding:14px 8px!important}
+#lotPro .lp-ana .k{font-size:12px!important;text-transform:uppercase;letter-spacing:.14em;color:#e9d9a6}
+#lotPro .lp-ana .gold{background:linear-gradient(180deg,#fff6cf 0%,#ffd75e 45%,#c8911c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 14px rgba(242,201,76,.45))}
+#lotPro .lp-ana .grn{background:linear-gradient(180deg,#d9ffe8,#2bf07a 60%,#15b956);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 12px rgba(43,240,122,.45))}
+#lotPro .lp-ana .red{background:linear-gradient(180deg,#ffd6d6,#ff4d4d 60%,#c41a1a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 12px rgba(255,59,59,.45))}
+#lotPro .lp-ana .bal{background:linear-gradient(180deg,#fff,#e8dcc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lotPro .lp-chip,#lotPro .lp-kpi{border-radius:16px;border:1px solid rgba(242,201,76,.25);background:linear-gradient(160deg,rgba(255,233,168,.09),rgba(0,0,0,.3));box-shadow:inset 0 1px 0 rgba(255,240,190,.2)}
+#lotPro .lp-warn{border-radius:14px;background:linear-gradient(90deg,rgba(255,170,40,.16),rgba(255,170,40,.04));border:1px solid rgba(255,190,80,.45)}

@@ -1,0 +1,13 @@
+Lesson two: support and resistance. These are the price levels the market remembers.
+
+Support is a floor. It is a price where buyers stepped in before and pushed the market back up. When price returns to that floor, buyers often appear again.
+
+Resistance is a ceiling. It is a price where sellers took control before and pushed the market down. Price often stalls when it reaches that ceiling again.
+
+When a level finally breaks, it often flips its role. Old resistance becomes new support, and old support becomes new resistance.
+
+Treat levels as zones, not thin lines. Price can poke a little through a level and still respect it. That is why a stop sits beyond the zone, not on it.
+
+In Prime, open Analysis and look at nearest support and resistance. It shows the closest swing levels on each timeframe, so you can see where price may react.
+
+Before you buy, ask: is there resistance just above me? Before you sell, ask: is there support just below? Trading carries risk, so always use a stop loss.

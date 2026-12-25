@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert');const {CandidateLedger}=require('./candidate-ledger');
+const L=new CandidateLedger({researchId:'EYE_OF_RA_TEST'});
+const a=L.register({origin:'UNNAMED_MOTIF',definition:{surface:'v1',motif:'cluster-7'},planPolicy:{entry:'closed-candle',stop:'structural'},side:'BUY'});
+const b=L.register({origin:'NAMED_PATTERN',definition:{source:'TA-Lib',pattern:'CDLHAMMER'},planPolicy:{entry:'next-open',stop:'structural'},side:'BUY'});
+L.recordInSample(a,{trades:80,netR:1.2});assert.throws(()=>L.recordUnseen(a,{trades:20}),/freeze selection/);
+const selection=L.freezeSelection([a],{selectionRule:{objective:'frozen training metric',version:'1'}});assert.deepEqual(selection.selected,[a]);
+assert.throws(()=>L.register({origin:'FOUNDATION_MODEL',definition:{model:'x'},planPolicy:{x:1}}),/frozen/);assert.throws(()=>L.recordUnseen(b,{trades:20}),/not selected/);
+L.recordUnseen(a,{trades:50,netR:.3});const first=L.manifest(),second=L.manifest();assert.equal(first.hash,second.hash);assert.equal(first.entries.length,2);assert.equal(first.events.filter(x=>x.type==='UNSEEN').length,1);
+console.log('Eye of Ra append-only candidate ledger: PASS');

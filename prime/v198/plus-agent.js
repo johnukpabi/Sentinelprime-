@@ -1,0 +1,92 @@
+// SENTINEL FX PRIME v1.9.8 — 💎 PRIME PLUS (own tab). Owner Nov 13 2026: "Test take profits" → "Which one is better do it and it should have it own tab".
+// Same Prime signal engine (TREND + REVERSION routes, same agents and gates) with the two changes that tested best on 2 years of OANDA data
+// (research/TP_TEST.md, MONTHLY_TEST.md):
+//   ① TREND signals also need the MONTHLY trend to agree (monthly closes vs EMA6 + its 2-month slope — same style as Prime's weekly rule)
+//   ② TP = 0.25 × stop and the whole trade closes there. SL locked (never moves). Time stop 24h trend / 120h reversion.
+// Own book (like the back-test): 1 open per market, max 8 open, a market rests for the day after a loss, max 5 per market per day.
+// Back-test (Mar 2025 → Nov 2026, 28 FX + XAU + XAG, spread + commission): 899 signals, 83.3% win, +30.0R, worst run −10.9R (year 1 +20.8R, year 2 +9.1R).
+// Main Prime signals are NOT changed. Never auto-trades. Alerts: owner only unless the owner picks "Everyone" (settings.plusPublic).
+module.exports = function makePlus({ S, load, save, getSettings, usdPt, emit, log }) {
+  const H = 3600e3, M5 = 300e3, D1 = 864e5, K = 0.25, MAXOPEN = 8, MAXDAY = 5;
+  const BT = { n: 899, win: 83.3, R: 30.0, dd: 10.9, y1: 20.8, y2: 9.1, from: '2025-03-08', to: '2026-11-13', markets: 30, base: { n: 1255, win: 93.7, R: -14.3 } };
+  const cfg = () => getSettings() || {};
+  const say = m => { try { log(m); } catch {} };
+  const ST = { list: [], why: {} };
+  try { const d = load('plus-sig.json', null); if (d && Array.isArray(d.list)) ST.list = d.list; } catch {}
+  let saveT = null; const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => { ST.list = ST.list.slice(-400); save('plus-sig.json', { v: 1, list: ST.list }); }, 400); };
+  const dayW = t => new Date(t + H).toISOString().slice(0, 10);   // WAT day
+  const ar = v => v === 1 ? '▲' : v === -1 ? '▼' : '–';
+  const nm = d => d === 1 ? 'BUY' : 'SELL';
+  function ema(v, n) { const k = 2 / (n + 1), o = new Array(v.length).fill(NaN); let e = null; for (let i = 0; i < v.length; i++) { e = e == null ? v[i] : v[i] * k + e * (1 - k); if (i >= n - 1) o[i] = e; } return o; }
+  function monthly(d1, T, n = 6) {
+    if (!Array.isArray(d1) || !d1.length) return 0;
+    const D = d1.filter((x, i) => (i + 1 < d1.length ? d1[i + 1].t : x.t + D1) <= T), M = []; let key = null;
+    for (const x of D) { const u = new Date(x.t + 6 * H), k = u.getUTCFullYear() * 12 + u.getUTCMonth(); if (k !== key) { M.push(x.c); key = k; } else M[M.length - 1] = x.c; }
+    const e = ema(M, n), m = M.length - 1; if (m < n + 2) return 0;
+    return M[m] > e[m] && e[m] > e[m - 2] ? 1 : M[m] < e[m] && e[m] < e[m - 2] ? -1 : 0;
+  }
+  function lotsFor(a, entry, dist) {
+    const riskUSD = (cfg().account || 5000) * (cfg().riskPct || 0.25) / 100, u = usdPt(a, entry), pts = dist / a.pt;
+    return { lots: u > 0 && pts > 0 ? Math.max(0.01, Math.floor(riskUSD / (pts * u) * 100) / 100) : null, riskUSD: Math.round(riskUSD * 100) / 100 };
+  }
+  // checklist for a Prime route r (same agents as fvgGate) + the Monthly agent for TREND
+  function checks(r, hist) {
+    const ag = (r.council && r.council.agents) || {}, risk = !!(ag.risk && ag.risk.pass), news = !!(ag.news && ag.news.pass), d = r.d;
+    const sp = isFinite(r.cost) ? (100 * r.cost).toFixed(1) + '%' : '—';
+    if (r.fam === 'REVERSION') return { m: null, ck: [['Reversion · 1H stretch ≥ 3 ATR from EMA50', 1], [`④ Risk Guardian · spread ${sp} of stop (max 3%)`, risk ? 1 : 0], ['④ News Shield', news ? 1 : 0]] };
+    const m = monthly(hist && hist.d1, r.t), h = r.htf || {}, mg = r.metals || {};
+    return { m, ck: [[`① Monthly ${ar(m)} (new)`, m === d ? 1 : 0], [`① Weekly ${ar(h.w)} Daily ${ar(h.d)}`, h.dir === d ? 1 : 0], ['② SMC 1H', mg.smc1 ? 1 : 0], ['② SMC 4H', mg.smc4 ? 1 : 0],
+      ['③ Session 08:00–17:00 WAT', mg.kz ? 1 : 0], [`④ Risk Guardian · spread ${sp} of stop (max 3%)`, risk ? 1 : 0], ['④ News Shield', news ? 1 : 0]] };
+  }
+  /** Called by the server for every Prime route candidate (before the main gate), once per closed bar. */
+  function onRoute(a, st, r, hist) {
+    if (!r || !a || !(r.d === 1 || r.d === -1) || !isFinite(r.entry) || !isFinite(r.sl)) return null;
+    const T = r.t, d = r.d, fam = r.fam || 'TREND', id = 'pl' + a.sym + T.toString(36);
+    if (ST.list.some(x => x.id === id)) return null;
+    const why = w => { ST.why[a.sym] = { t: T, w: `${nm(d)} ${fam} — ${w}` }; return null; };
+    const c = checks(r, hist), miss = c.ck.filter(x => !x[1]);
+    if (miss.length) return why(miss.map(x => x[0]).join(' · '));
+    const mine = ST.list.filter(x => x.sym === a.sym), day = dayW(T);
+    if (mine.some(x => x.status === 'OPEN')) return why('one Plus trade already open on this market');
+    if (ST.list.filter(x => x.status === 'OPEN').length >= MAXOPEN) return why('8 Plus trades already open (max)');
+    if (mine.some(x => x.status === 'SL' && x.closed && dayW(x.closed) === day)) return why('market rests for the day after a loss');
+    if (mine.filter(x => dayW(x.t) === day).length >= MAXDAY) return why('5 Plus signals on this market today (max)');
+    const entry = r.entry, sl = r.sl, dist = Math.abs(entry - sl); if (!(dist > 0)) return why('no stop distance');
+    const tp = entry + d * K * dist, lt = lotsFor(a, entry, dist), rd = v => +(+v).toFixed(a.dp);
+    const g = { id, sym: a.sym, fam, d, side: nm(d), t: T, entry: rd(entry), sl: rd(sl), tp: rd(tp), k: K, dist, costR: isFinite(r.cost) ? +r.cost.toFixed(4) : 0,
+      ts: T + (fam === 'REVERSION' ? 120 : 24) * H, lots: lt.lots, riskUSD: lt.riskUSD, dp: a.dp, status: 'OPEN', grade: r.grade, q: r.q, pq: r.pq ? r.pq.q : null, band: r.pq ? r.pq.band : null,
+      monthly: c.m, ck: c.ck, kind: r.fvg ? r.fvg.kind : null };
+    ST.list.push(g); persist(); ST.why[a.sym] = { t: T, w: 'signal' };
+    say(`PLUS ${g.side} ${a.sym} ${fam} @ ${g.entry} · SL ${g.sl} · TP ${g.tp} (0.25x)`);
+    try { emit('signal', g, a); } catch {}
+    return g;
+  }
+  function track(now) {
+    let ch = false;
+    for (const g of ST.list) {
+      if (g.status !== 'OPEN') continue; const st = S[g.sym], m5 = st && st.m5; if (!m5 || !m5.length) continue;
+      const close = (status, res, px, t) => { g.status = status; g.exitPx = px; g.closed = t; g.r = +(res - (g.costR || 0)).toFixed(2); g.usd = g.riskUSD != null ? Math.round(g.r * g.riskUSD * 100) / 100 : null; ch = true;
+        say(`PLUS ${g.sym} ${g.side} ${status} ${g.r >= 0 ? '+' : ''}${g.r}R`); try { emit('closed', g, st.a || { dp: g.dp, sym: g.sym }); } catch {} };
+      for (const b of m5) {
+        if (b.t < g.t || b.t + M5 > now || (g.lastB && b.t <= g.lastB)) continue; g.lastB = b.t; ch = true;
+        const hitSL = g.d === 1 ? b.l <= g.sl : b.h >= g.sl, hitTP = g.d === 1 ? b.h >= g.tp : b.l <= g.tp;
+        if (hitSL) { close('SL', -1, g.sl, b.t + M5); break; }            // same bar SL + TP counts as SL (like the back-test)
+        if (hitTP) { close('TP', g.k, g.tp, b.t + M5); break; }
+        if (b.t + M5 >= g.ts) { close('TIME', g.d * (b.c - g.entry) / g.dist, b.c, b.t + M5); break; }
+      }
+    }
+    if (ch) persist();
+  }
+  function tick(now = Date.now()) { try { track(now); } catch (e) { say('PLUS track ' + e.message); } }
+  function payload() {
+    const done = ST.list.filter(g => g.status !== 'OPEN'), w = done.filter(g => g.r > 0).length, today = dayW(Date.now());
+    return { k: K, monthly: 'EMA6', public: !!cfg().plusPublic, bt: BT, since: ST.list.length ? ST.list[0].t : null,
+      open: ST.list.filter(g => g.status === 'OPEN').reverse(), recent: done.slice(-40).reverse(),
+      stats: { n: ST.list.length, done: done.length, wins: w, winRate: done.length ? Math.round(w / done.length * 100) : null, netR: +done.reduce((t, g) => t + (g.r || 0), 0).toFixed(2),
+        usd: Math.round(done.reduce((t, g) => t + (g.usd || 0), 0) * 100) / 100, today: ST.list.filter(g => dayW(g.t) === today).length },
+      why: ST.why };
+  }
+  let started = false;
+  function start() { if (started) return; started = true; const go = () => { tick(); setTimeout(go, 60e3); }; setTimeout(go, 30e3); }
+  return { start, tick, onRoute, payload, monthly, checks, _st: ST, K };
+};

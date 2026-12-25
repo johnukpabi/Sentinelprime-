@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#05080d"/>
+<title>CRT DESK — Sentinel FX Prime</title>
+<style>
+:root{
+  --bg:#05080d; --bg2:#080d14; --panel:#0b1119; --panel2:#0e1620; --panel3:#0a0f16;
+  --line:#1b2836; --line2:#243447; --text:#e6eef5; --muted:#7d93a8; --muted2:#54687c;
+  --green:#00e5a0; --green2:#22c55e; --red:#ff4d5e; --red2:#ef4444; --cyan:#38bdf8; --amber:#f5b544;
+  --lime:#a3e635; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button{cursor:pointer}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#1e2f42;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+.app{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 60% -20%,rgba(0,229,160,.05),transparent 40%),var(--bg)}
+/* HEADER */
+.topbar{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c1420,#080d14);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#00e5a0,#0ea5e9);display:grid;place-items:center;color:#02120c;font-weight:900;font-size:15px;box-shadow:0 0 22px rgba(0,229,160,.25)}
+.logo b{font-size:13px;letter-spacing:.14em;white-space:nowrap}
+.logo span{display:block;font-size:8px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin-top:1px}
+.pair-chip{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);background:#0d1622;border-radius:9px;padding:6px 11px}
+.pair-chip .au{width:24px;height:24px;border-radius:7px;background:rgba(245,181,68,.14);color:var(--amber);display:grid;place-items:center;font-weight:800;font-size:10px}
+.pair-chip b{font-size:12px;letter-spacing:.06em}
+.pair-chip small{display:block;color:var(--muted);font-size:9px}
+.ticker{display:flex;align-items:center;gap:16px;margin-left:auto}
+.tick{text-align:right}
+.tick label{display:block;font-size:8px;letter-spacing:.14em;color:var(--muted2);font-weight:700;text-transform:uppercase}
+.tick b{font-family:var(--mono);font-size:14px;font-weight:700}
+.tick b.up{color:var(--green)} .tick b.down{color:var(--red)}
+.tick small{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:99px;padding:5px 10px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#cbd5e1;background:#0d1622;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.pill.live i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.clock{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.icon-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:#0d1622;color:#cbd5e1;display:grid;place-items:center}
+.icon-btn svg{width:16px;height:16px}
+/* MAIN GRID */
+.main{flex:1;display:grid;grid-template-columns:232px minmax(0,1fr) 348px;min-height:0}
+/* LEFT */
+.left{border-right:1px solid var(--line);background:var(--panel3);display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.nav{padding:10px 10px 6px}
+.nav-label{font-size:8px;letter-spacing:.2em;color:var(--muted2);font-weight:800;padding:8px 8px 6px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#9fb4c8;padding:9px 10px;border-radius:9px;text-align:left;font-size:12px;font-weight:600}
+.nav-item svg{width:16px;height:16px;flex:0 0 auto}
+.nav-item.active{background:rgba(0,229,160,.1);color:var(--green);box-shadow:inset 2px 0 var(--green)}
+.nav-item:hover{background:#101c2a;color:var(--text)}
+.nav-item .n{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--muted2)}
+.left-sec{padding:10px;border-top:1px solid var(--line)}
+.left-sec h4{margin:0 0 8px;font-size:8px;letter-spacing:.18em;color:var(--muted2);text-transform:uppercase}
+.level-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#0b131e}
+.level-row i{width:7px;height:7px;border-radius:2px;flex:0 0 auto}
+.level-row b{font-size:10px;letter-spacing:.06em}
+.level-row span{margin-left:auto;font-family:var(--mono);font-size:11px;color:#dbe7f3}
+.level-row small{display:block;color:var(--muted);font-size:8px}
+.watch-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:#9fb4c8;font-size:11px}
+.watch-row:hover{background:#101c2a}
+.watch-row b{color:var(--text);font-size:11px}
+.watch-row span{margin-left:auto;font-family:var(--mono);font-size:10px}
+.up{color:var(--green)} .down{color:var(--red)}
+.left-foot{margin-top:auto;padding:12px;border-top:1px solid var(--line);color:var(--muted2);font-size:9px;line-height:1.6}
+.left-foot b{color:var(--amber);letter-spacing:.1em;font-size:8px}
+/* CENTER */
+.center{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg2)}
+.chart-panel{flex:1.35;display:flex;flex-direction:column;min-height:0;border-bottom:1px solid var(--line)}
+.chart-head{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chart-head h2{margin:0;font-size:12px;letter-spacing:.04em}
+.chart-head .sub{color:var(--muted);font-size:10px}
+.tf-group{display:flex;gap:2px;background:#0a1018;border:1px solid var(--line2);border-radius:8px;padding:2px;margin-left:auto}
+.tf-group button{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:6px;font-size:11px;font-weight:800;font-family:var(--mono)}
+.tf-group button.active{background:#14324a;color:var(--cyan)}
+.chart-wrap{flex:1;position:relative;min-height:0;background:#04070b}
+#chart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;padding:7px 12px;border-top:1px solid var(--line);background:#070c13}
+.lg{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted)}
+.lg i{width:8px;height:8px;border-radius:2px}
+.lg b{font-family:var(--mono);color:var(--text);font-size:10px}
+/* BOTTOM BUILDER */
+.bottom{flex:0 0 292px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);min-height:0;background:var(--panel3)}
+.b-panel{padding:12px;border-right:1px solid var(--line);overflow-y:auto;min-width:0}
+.b-panel:last-child{border-right:0}
+.b-panel h3{margin:0 0 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.b-panel h3 span{color:var(--green);font-family:var(--mono)}
+.b-panel h3 .acts{margin-left:auto;display:flex;gap:6px}
+.btn{border:1px solid var(--line2);background:#101c2a;color:var(--text);border-radius:8px;padding:7px 11px;font-size:11px;font-weight:700}
+.btn:hover{border-color:#35506e;background:#14243a}
+.btn-green{background:var(--green);border-color:var(--green);color:#02120c}
+.btn-green:hover{background:#2bffbd;border-color:#2bffbd}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-sm{padding:5px 9px;font-size:10px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.f-row.c3{grid-template-columns:1fr 1fr 1fr}
+.field label{display:block;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:4px}
+.field input,.field select{width:100%;background:#070d15;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:8px 9px;font-family:var(--mono);font-size:12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,229,160,.08)}
+.field select{font-family:var(--sans);font-size:11px}
+.dir-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#070d15;border:1px solid var(--line2);border-radius:9px;padding:3px}
+.dir-switch button{border:0;border-radius:7px;padding:8px;background:transparent;color:var(--muted);font-weight:800;font-size:11px}
+.dir-switch button.active.long{background:rgba(0,229,160,.14);color:var(--green)}
+.dir-switch button.active.short{background:rgba(255,77,94,.14);color:var(--red)}
+.chk{display:flex;align-items:center;gap:7px;font-size:10px;color:#b8c9d9;padding:4px 0;cursor:pointer}
+.chk input{accent-color:var(--green);width:14px;height:14px}
+.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.targets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.t-tile{border:1px solid var(--line);border-radius:9px;padding:8px;background:#070d15}
+.t-tile label{font-size:8px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:800}
+.t-tile b{display:block;font-family:var(--mono);font-size:12px;margin-top:4px}
+.t-tile.eq b{color:var(--amber)} .t-tile.tp2 b{color:var(--cyan)} .t-tile.rr b{color:var(--green)}
+.risk-big{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(0,229,160,.25);background:rgba(0,229,160,.05);border-radius:10px;padding:10px;margin-bottom:8px}
+.risk-big b{font-family:var(--mono);font-size:18px;color:var(--green)}
+.risk-big small{color:var(--muted);font-size:9px}
+.lot{font-family:var(--mono);font-size:11px;border:1px solid rgba(0,229,160,.3);padding:5px 8px;border-radius:7px;color:#b8f5dd}
+.bar{height:5px;background:#14202e;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.warn{font-size:9px;color:var(--amber);min-height:22px;line-height:1.4}
+.j-row{display:flex;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:#070d15;font-size:10px}
+.j-row b{font-family:var(--mono);font-size:10px}
+.j-row span{color:var(--muted)}
+.j-row .tag{margin-left:auto}
+/* RIGHT */
+.right{border-left:1px solid var(--line);background:var(--panel3);display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.r-head{padding:12px;border-bottom:1px solid var(--line)}
+.r-head .k{font-size:8px;letter-spacing:.2em;color:var(--muted2);font-weight:800;text-transform:uppercase}
+.r-head h2{margin:4px 0 2px;font-size:15px}
+.r-head p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.decision{margin:12px;border:1px solid rgba(245,181,68,.35);background:rgba(245,181,68,.06);border-radius:12px;padding:12px}
+.decision.green{border-color:rgba(0,229,160,.4);background:rgba(0,229,160,.06)}
+.decision.red{border-color:rgba(255,77,94,.4);background:rgba(255,77,94,.06)}
+.decision .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.decision .st{font-weight:900;letter-spacing:.06em;font-size:11px;color:var(--amber)}
+.decision.green .st{color:var(--green)} .decision.red .st{color:var(--red)}
+.decision .cnt{font-family:var(--mono);font-size:11px}
+.decision p{color:#a9bccf;font-size:10px;line-height:1.55;margin:8px 0 0}
+.prog{height:5px;background:#1a2836;border-radius:99px;overflow:hidden;margin-top:10px}
+.prog span{display:block;height:100%;background:var(--amber);width:0;transition:width .25s}
+.prog span.done{background:var(--green)}
+.gates{padding:0 12px}
+.gates h4{margin:0 0 6px;font-size:9px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between}
+.gates h4 b{color:var(--green);font-family:var(--mono)}
+.gate{display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;margin-bottom:5px;background:#0a111b;color:#8fa6bb;font-size:11px}
+.gate .ic{width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:10px;flex:0 0 auto}
+.gate.ok{color:var(--text);border-color:rgba(0,229,160,.3)}
+.gate.ok .ic{color:var(--green);border-color:rgba(0,229,160,.5);background:rgba(0,229,160,.08)}
+.gate .gs{margin-left:auto;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);font-weight:800}
+.gate.ok .gs{color:var(--green)}
+.signal-card{margin:12px;border:1px solid var(--line2);border-radius:12px;padding:12px;background:linear-gradient(160deg,#0d1a26,#0a111b)}
+.signal-card h4{margin:0 0 8px;font-size:9px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.sig-big{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sig-big .dir{font-size:20px;font-weight:900;letter-spacing:.02em}
+.sig-big .dir.long{color:var(--green)} .sig-big .dir.short{color:var(--red)}
+.sig-big .conf{margin-left:auto;font-family:var(--mono);font-size:10px;border:1px solid var(--line2);padding:5px 8px;border-radius:7px}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sig-grid .t-tile b{font-size:11px}
+.r-actions{padding:0 12px 12px;display:flex;gap:8px}
+.r-actions .btn-green{flex:1;padding:11px}
+.r-note{padding:0 12px 14px;color:var(--muted2);font-size:9px;line-height:1.55}
+/* STATUS BAR */
+.statusbar{flex:0 0 28px;display:flex;align-items:center;gap:16px;padding:0 12px;border-top:1px solid var(--line);background:#070c13;font-size:9px;color:var(--muted2);font-family:var(--mono);overflow-x:auto;white-space:nowrap}
+.statusbar b{color:var(--green)}
+.toast{position:fixed;right:16px;bottom:40px;z-index:50;background:#0f1f16;border:1px solid rgba(0,229,160,.4);color:#d9fbe9;padding:11px 14px;border-radius:10px;font-size:11px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;max-width:340px}
+.toast.show{opacity:1;transform:none}
+/* MOBILE */
+@media(max-width:1100px){.main{grid-template-columns:200px minmax(0,1fr) 320px}}
+@media(max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh}
+  .main{display:flex;flex-direction:column}
+  .left{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .nav{display:flex;gap:4px;overflow-x:auto;width:100%;padding:8px}
+  .nav-label{display:none}
+  .nav-item{width:auto;flex:0 0 auto;padding:8px 10px}
+  .nav-item .n{display:none}
+  .left-sec{display:none}
+  .left-foot{display:none}
+  .center{min-height:0}
+  .chart-panel{flex:none;height:380px}
+  .bottom{flex:none;grid-template-columns:1fr;overflow:visible}
+  .b-panel{border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .right{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .ticker .tick:nth-child(2){display:none}
+  .clock{display:none}
+  .logo span{display:none}
+}
+/* APP: phone fit (header overflowed on phones) */
+@media(max-width:600px){
+  .topbar{gap:8px;padding:0 10px}
+  .logo{flex:0 0 auto}.logo-mark{flex:0 0 32px;width:32px}
+  .logo>div:last-child{display:none}
+  .pair-chip{padding:5px 8px;gap:7px}
+  .pair-chip small{display:none}
+  .ticker{gap:10px}
+  .tick b{font-size:13px}
+  .icon-btn{display:none}
+  .pill{padding:5px 8px}
+  .toast{left:12px;right:12px;max-width:none}
+}
+@media(max-width:440px){.pill{font-size:0;gap:0;padding:7px}.pill i{width:8px;height:8px}}
+@media(max-width:340px){.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark">C</div>
+      <div><b>CRT DESK</b><span>SIGNAL TERMINAL</span></div>
+    </div>
+    <div class="pair-chip">
+      <div class="au">Au</div>
+      <div><b>XAUUSD</b><small>Gold · Spot</small></div>
+    </div>
+    <div class="ticker">
+      <div class="tick"><label>Price</label><b class="up" id="tickPrice">4,055.060</b></div>
+      <div class="tick"><label>Change</label><b class="down">-5.270 (-0.13%)</b></div>
+      <div class="tick"><label>Spread</label><b id="tickSpread">0.28</b></div>
+      <span class="pill live"><i></i> Rule Engine</span>
+      <span class="clock" id="clock">— WAT</span>
+      <button class="icon-btn" title="Offline, local-only" aria-label="Offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0M12 19h.01" stroke-linecap="round"/><path d="m4 4 16 16"/></svg></button>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- LEFT -->
+    <aside class="left">
+      <nav class="nav">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.3"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Desk overview<span class="n">01</span></button>
+        <button class="nav-item" data-scroll="builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5h16M6 16l4-4 3 2.5 5-7" stroke-linecap="round"/></svg>Setup builder<span class="n">02</span></button>
+        <button class="nav-item" data-scroll="risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.3 20 6v5.4c0 4.7-3.2 7.9-8 9.5-4.8-1.6-8-4.8-8-9.5V6l8-2.7Z"/></svg>Risk planner<span class="n">03</span></button>
+        <button class="nav-item" data-scroll="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3.8h8l4 4v12.4H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/></svg>Journal<span class="n">04</span></button>
+      </nav>
+      <div class="left-sec">
+        <h4>CRT Levels · Live from inputs</h4>
+        <div class="level-row"><i style="background:var(--cyan)"></i><div><b>CRH</b><small>CRT High</small></div><span id="lvCrh">4,055.648</span></div>
+        <div class="level-row"><i style="background:var(--amber)"></i><div><b>50% EQ</b><small>Equilibrium</small></div><span id="lvEq">4,050.074</span></div>
+        <div class="level-row"><i style="background:var(--cyan)"></i><div><b>CRL</b><small>CRT Low</small></div><span id="lvCrl">4,044.500</span></div>
+        <div class="level-row"><i style="background:var(--green)"></i><div><b>M#1</b><small>Mitigation 1</small></div><span id="lvM1">4,045.836</span></div>
+        <div class="level-row"><i style="background:var(--red)"></i><div><b>SL REF</b><small>Beyond sweep</small></div><span id="lvSl">4,042.700</span></div>
+      </div>
+      <div class="left-sec">
+        <h4>Watchlist</h4>
+        <div class="watch-row"><b>XAUUSD</b><span class="down">4,055.06</span></div>
+        <div class="watch-row"><b>XAGUSD</b><span class="up">31.42</span></div>
+        <div class="watch-row"><b>GBPUSD</b><span>1.2718</span></div>
+        <div class="watch-row"><b>EURUSD</b><span class="up">1.0842</span></div>
+      </div>
+      <div class="left-foot"><b>MANUAL-FIRST MODE</b><br/>No broker feed. The desk only checks the rules you enter. Screenshot values are reference only.</div>
+    </aside>
+
+    <!-- CENTER -->
+    <section class="center">
+      <div class="chart-panel">
+        <div class="chart-head">
+          <h2>XAUUSD · CRT Replay</h2><span class="sub">CRH → sweep → reclaim · static reference, not live data</span>
+          <div class="tf-group" role="group" aria-label="Timeframe">
+            <button data-tf="1H">1H</button><button data-tf="5m" class="active">5m</button><button data-tf="1m">1m</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div class="chart-legend">
+          <span class="lg"><i style="background:var(--cyan)"></i>CRH <b id="lgCrh">4,055.648</b></span>
+          <span class="lg"><i style="background:var(--amber)"></i>50% <b id="lgEq">4,050.074</b></span>
+          <span class="lg"><i style="background:var(--cyan)"></i>CRL <b id="lgCrl">4,044.500</b></span>
+          <span class="lg"><i style="background:var(--green)"></i>M#1 <b id="lgM1">4,045.836</b></span>
+          <span class="lg"><i style="background:var(--red)"></i>SL <b id="lgSl">4,042.700</b></span>
+          <span class="lg"><i style="background:#dce5df"></i>Price <b>4,055.060</b></span>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <!-- BUILDER -->
+        <div class="b-panel" id="builder">
+          <h3><span>A</span> Setup Builder <span class="acts"><button class="btn btn-sm" id="loadReplay">↺ Screenshot values</button><button class="btn btn-sm btn-ghost" id="clearBtn">Clear</button></span></h3>
+          <div class="f-row">
+            <div class="field"><label>Planned side</label>
+              <div class="dir-switch"><button class="active long" data-side="long">↗ Long · TBS</button><button data-side="short">↘ Short · TS</button></div>
+            </div>
+            <div class="field"><label>Range anchor</label><select id="anchorTf"><option value="1H" selected>1H CRT</option><option value="4H">4H CRT</option></select></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label>CRT High (CRH)</label><input id="crh" type="number" step="0.001" value="4055.648"/></div>
+            <div class="field"><label>CRT Low (CRL)</label><input id="crl" type="number" step="0.001" value="4044.500"/></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label>Key level type</label><select id="keyType"><option value="">Not selected</option><option>Previous day high / low</option><option>Asian range high / low</option><option>HTF fair value gap</option><option>HTF order block</option><option>Other · document it</option></select></div>
+            <div class="field"><label>HTF bias</label><select id="bias"><option value="neutral" selected>Not aligned / unclear</option><option value="aligned">Aligned with plan</option><option value="counter">Counter-bias</option></select></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="keyAtEdge"/> Key level overlaps the swept edge</label>
+          <div class="f-row">
+            <div class="field"><label>Sweep result</label><select id="sweepState"><option value="none" selected>No confirmed sweep</option><option value="low">Low swept · close reclaimed</option><option value="high">High swept · close reclaimed</option><option value="break">Body close outside · breakout</option><option value="unclear">Ambiguous / not verified</option></select></div>
+            <div class="field"><label>LTF model</label><select id="ltfModel"><option value="TBS" selected>TBS · bullish</option><option value="TS">TS · bearish</option><option value="none">Not confirmed</option></select></div>
+          </div>
+          <div class="chk-grid">
+            <label class="chk"><input type="checkbox" id="displacement"/> Displacement present</label>
+            <label class="chk"><input type="checkbox" id="mss"/> MSS confirmed</label>
+            <label class="chk"><input type="checkbox" id="ltfConfirmed"/> TBS / TS verified</label>
+            <label class="chk"><input type="checkbox" id="dailyLimit"/> Daily limit intact</label>
+          </div>
+          <div class="f-row c3" style="margin-top:8px">
+            <div class="field"><label>Entry model</label><select id="entryModel"><option value="">Not chosen</option><option value="M#1" selected>M#1 · first</option><option value="M#2">M#2 · deeper</option></select></div>
+            <div class="field"><label>Planned entry</label><input id="entryPrice" type="number" step="0.001" value="4045.836"/></div>
+            <div class="field"><label>Stop beyond sweep</label><input id="stopPrice" type="number" step="0.001" value="4042.700"/></div>
+          </div>
+        </div>
+
+        <!-- RISK -->
+        <div class="b-panel" id="risk">
+          <h3><span>B</span> Risk & Targets</h3>
+          <div class="targets">
+            <div class="t-tile eq"><label>TP1 · 50% EQ</label><b id="tp1">4,050.074</b></div>
+            <div class="t-tile tp2"><label>TP2 · Opposite</label><b id="tp2">4,055.648</b></div>
+            <div class="t-tile rr"><label>R · TP1 / TP2</label><b id="rr">1.35 / 3.13</b></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label>Account equity (USD)</label><input id="equity" type="number" value="10000"/></div>
+            <div class="field"><label>Risk per idea (%)</label><input id="riskPct" type="number" step="0.1" value="0.5"/></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label>Units / lot (oz)</label><input id="units" type="number" value="100"/></div>
+            <div class="field"><label>Hard cap (%)</label><input id="cap" type="number" step="0.1" value="1"/></div>
+          </div>
+          <div class="risk-big"><div><small>Planned loss at stop</small><br/><b id="riskCash">$50.00</b></div><span class="lot" id="lotEst">≈ 0.15 lots*</span></div>
+          <div class="bar"><span id="riskBar"></span></div>
+          <div class="warn" id="riskWarn">Sizing assumes USD P&L. Verify contract specs with your broker.</div>
+          <div class="f-row">
+            <div class="field"><label>Session</label><select id="session"><option value="none" selected>Not verified</option><option value="london">London window</option><option value="newyork">New York window</option><option value="outside">Outside window</option></select></div>
+            <div class="field"><label>Spread now / max</label><div style="display:flex;gap:6px"><input id="spread" type="number" step="0.01" placeholder="now"/><input id="spreadMax" type="number" step="0.01" value="0.35"/></div></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="newsClear"/> No high-impact event in buffer</label>
+        </div>
+
+        <!-- JOURNAL -->
+        <div class="b-panel" id="journal">
+          <h3><span>C</span> Review Journal <span class="acts"><button class="btn btn-sm" id="exportBtn">Export CSV</button></span></h3>
+          <div class="field" style="margin-bottom:8px"><label>Review note (optional)</label><input id="jNote" type="text" maxlength="160" placeholder="What did you verify or miss?"/></div>
+          <button class="btn btn-green" id="logBtn" style="width:100%;margin-bottom:10px">＋ Log this review</button>
+          <div id="jList"><div class="j-row"><span>No reviews saved yet.</span></div></div>
+          <p style="color:var(--muted2);font-size:9px;line-height:1.5;margin:8px 0 0">Saved locally in this browser only. Kit: <a href="./crt-cheat-sheet.pdf" style="color:var(--cyan)">Checklist PDF</a> · <a href="./crt-practice-journal.xlsx" style="color:var(--cyan)">Journal XLSX</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT : SIGNAL ENGINE -->
+    <aside class="right">
+      <div class="r-head">
+        <div class="k">Signal Engine · Rule-Based</div>
+        <h2>CRT Gatekeeper</h2>
+        <p>Your 7 strict gates, checked in order. A full checklist = eligible for review — never a buy/sell call.</p>
+      </div>
+      <div class="decision" id="decision">
+        <div class="top"><span class="st" id="decStatus">WAIT · SWEEP REQUIRED</span><span class="cnt" id="decCount">0 / 7</span></div>
+        <p id="decCopy">Screenshot values are only a starting reference. Confirm each condition manually on your chart.</p>
+        <div class="prog"><span id="progFill"></span></div>
+      </div>
+      <div class="gates">
+        <h4>Strict checklist <b id="score">A+ 0/5</b></h4>
+        <div id="gateList">
+          <div class="gate" data-g="0"><span class="ic">1</span>HTF range defined<span class="gs">Pending</span></div>
+          <div class="gate" data-g="1"><span class="ic">2</span>Key level + bias align<span class="gs">Pending</span></div>
+          <div class="gate" data-g="2"><span class="ic">3</span>Correct-side sweep, close back in<span class="gs">Pending</span></div>
+          <div class="gate" data-g="3"><span class="ic">4</span>Displacement + MSS<span class="gs">Pending</span></div>
+          <div class="gate" data-g="4"><span class="ic">5</span>Matching LTF model (TBS/TS)<span class="gs">Pending</span></div>
+          <div class="gate" data-g="5"><span class="ic">6</span>M#1/M#2 plan + valid R<span class="gs">Pending</span></div>
+          <div class="gate" data-g="6"><span class="ic">7</span>Risk + session + news + spread<span class="gs">Pending</span></div>
+        </div>
+      </div>
+      <div class="signal-card">
+        <h4>Produced Signal · Manual Inputs</h4>
+        <div class="sig-big"><span class="dir long" id="sigDir">— NO SIGNAL —</span><span class="conf" id="sigConf">0/5 A+</span></div>
+        <div class="sig-grid">
+          <div class="t-tile"><label>Entry</label><b id="sigEntry">—</b></div>
+          <div class="t-tile"><label>Stop Loss</label><b id="sigStop">—</b></div>
+          <div class="t-tile eq"><label>TP1 · 50%</label><b id="sigTp1">—</b></div>
+          <div class="t-tile tp2"><label>TP2 · Opposite CRT</label><b id="sigTp2">—</b></div>
+        </div>
+        <p style="color:var(--muted);font-size:9px;line-height:1.5;margin:10px 0 0" id="sigNote">Complete all 7 gates to produce a candidate signal card. This desk has no live feed and places no orders.</p>
+      </div>
+      <div class="r-actions">
+        <button class="btn btn-green" id="preflight">▶ Run Preflight</button>
+        <button class="btn" id="toBuilder">Review</button>
+      </div>
+      <p class="r-note"><b style="color:var(--amber)">Not financial advice.</b> CRT labels are user-defined heuristics. Backtest, account for costs, and use independent risk controls. *Lot estimate is a formula preview only.</p>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span><b>●</b> LOCAL RULE ENGINE</span><span>CRT DESK 2.0 · APP FIT</span><span id="sbRange">RANGE 11.148</span><span id="sbEq">EQ 4,050.074</span><span>NO API · NO LIVE FEED</span><span style="margin-left:auto">EDUCATIONAL TOOL — NOT A SIGNAL SERVICE</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{ 'use strict';
+const $=id=>document.getElementById(id);
+const num=id=>{const v=$(id).value.trim(); if(v==='')return null; const n=Number(v); return Number.isFinite(n)?n:null};
+const chk=id=>$(id).checked;
+const fmt=(v,d=3)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const money=v=>Number.isFinite(v)?'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const side=()=>document.querySelector('[data-side].active')?.dataset.side||'long';
+let toastT; const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)};
+function clock(){try{const n=new Date();$('clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:false}).format(n)+' WAT · '+new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short'}).format(n)}catch(e){$('clock').textContent='WAT'}} clock(); setInterval(clock,30000);
+
+/* ---------- CHART (canvas, matches screenshot terminal look) ---------- */
+const sets={
+ '1H':{min:4032,max:4068,ticks:[4068,4064,4060,4056,4052,4048,4044,4040,4036,4032],labels:['23:00','02:00','05:00','08:00','11:00'],sweep:14,candles:[[4062,4064,4059,4061],[4061,4064,4058,4062],[4062,4063,4058,4060],[4060,4063,4049,4050],[4050,4052,4046,4048],[4048,4050,4044,4046],[4046,4048,4041,4042],[4042,4044,4036,4037],[4037,4038,4032.5,4033],[4033,4035,4032,4034],[4034,4047,4033.5,4045],[4045,4052.5,4044,4052],[4052,4055.4,4049,4054],[4054,4055.2,4044.8,4045.2],[4045.2,4047,4042.7,4046],[4046,4058.8,4044.4,4056.6],[4056.6,4059.2,4053.1,4054.9],[4054.9,4056,4053.8,4055.06]]},
+ '5m':{min:4042,max:4060,ticks:[4060,4058,4056,4054,4052,4050,4048,4046,4044,4042],labels:['06:00','06:35','07:10','07:45','08:20'],sweep:6,candles:[[4051.4,4055.4,4050.8,4053.7],[4053.7,4054.9,4051.4,4052.5],[4052.5,4053.1,4049,4050.1],[4050.1,4052.5,4048.6,4049.4],[4049.4,4050.2,4045.7,4046.8],[4046.8,4048.1,4044.4,4045],[4045,4046,4042.6,4043.2],[4043.2,4047.8,4042.9,4047.1],[4047.1,4049,4046.2,4048.3],[4048.3,4052.5,4047.4,4052.2],[4052.2,4054.9,4050.1,4054.5],[4054.5,4055.6,4049.5,4050],[4050,4051.2,4044.9,4045.6],[4045.6,4049.3,4045.2,4046.3],[4046.3,4057.8,4044.6,4057],[4057,4059.3,4053.3,4054.6],[4054.6,4055.5,4053.9,4055.06]]},
+ '1m':{min:4043,max:4059,ticks:[4058,4056,4054,4052,4050,4048,4046,4044],labels:['08:00','08:10','08:20','08:30','08:40'],sweep:5,candles:[[4050,4052,4049,4051],[4051,4053,4050,4052],[4052,4052.5,4048,4049],[4049,4050,4045,4046],[4046,4047,4043.5,4044],[4044,4048,4043.2,4047],[4047,4051,4046,4050],[4050,4054,4049,4053],[4053,4055,4051,4054],[4054,4056,4052,4053],[4053,4055.5,4052,4055.06]]}
+};
+let curTf='5m';
+function drawChart(){
+  const cv=$('chart'), dpr=window.devicePixelRatio||1;
+  const r=cv.parentElement.getBoundingClientRect();
+  const W=Math.max(320,r.width), H=Math.max(220,r.height);
+  cv.width=W*dpr; cv.height=H*dpr;
+  const ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  const d=sets[curTf]; const L=10,R=64,T=14,B=24,pw=W-L-R,ph=H-T-B;
+  const y=p=>T+((d.max-p)/(d.max-d.min))*ph;
+  ctx.fillStyle='#04070b'; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle='rgba(56,120,160,.10)'; ctx.lineWidth=1;
+  d.ticks.forEach(t=>{const yy=y(t); ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(L+pw,yy);ctx.stroke();
+    ctx.fillStyle='#5b7288'; ctx.font='9px ui-monospace,monospace'; ctx.textAlign='left'; ctx.fillText(t.toFixed(0),L+pw+8,yy+3);});
+  const crh=num('crh'),crl=num('crl'),entry=num('entryPrice'),stop=num('stopPrice');
+  const eq=(crh!==null&&crl!==null)?(crh+crl)/2:null;
+  // CRT band shading (teal like screenshot)
+  if(crh!==null&&crl!==null){
+    ctx.fillStyle='rgba(45,180,170,.10)'; ctx.fillRect(L,y(crh),pw,y(crl)-y(crh));
+    ctx.fillStyle='rgba(255,77,94,.07)'; ctx.fillRect(L,y(crl),pw,y(Math.max(d.min,stop??d.min))-y(crl));
+  }
+  const levels=[[crh,'#38bdf8','CRH'],[eq,'#f5b544','50%'],[crl,'#38bdf8','CRL'],[entry,'#00e5a0','M#1'],[stop,'#ff4d5e','SL'],[4055.060,'#dce5df','']];
+  levels.forEach(([p,c,lab])=>{ if(p===null||p===undefined)return; const yy=y(p); if(yy<T||yy>T+ph)return;
+    ctx.strokeStyle=c; ctx.setLineDash([6,4]); ctx.lineWidth=1.2; ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(L+pw,yy);ctx.stroke(); ctx.setLineDash([]);
+    if(lab){ctx.fillStyle=c; ctx.font='bold 8px Inter,sans-serif'; ctx.fillText(lab,L+6,yy-4);}
+    // price tag on axis
+    ctx.fillStyle=c; ctx.fillRect(L+pw+2,yy-8,58,16);
+    ctx.fillStyle='#04070b'; ctx.font='bold 9px ui-monospace,monospace'; ctx.fillText(fmt(p),L+pw+7,yy+3);
+  });
+  // candles
+  const step=pw/(d.candles.length+1), cw=Math.max(7,Math.min(16,step*.5));
+  d.candles.forEach((c,i)=>{const [o,h,l,cl]=c; const x=L+step*(i+1); const up=cl>=o; const col=up?'#00e5a0':'#ff4d5e';
+    ctx.strokeStyle=col; ctx.lineWidth=1.3; ctx.beginPath();ctx.moveTo(x,y(h));ctx.lineTo(x,y(l));ctx.stroke();
+    ctx.fillStyle=col; const by=Math.min(y(o),y(cl)), bh=Math.max(2,Math.abs(y(cl)-y(o)));
+    ctx.fillRect(x-cw/2,by,cw,bh);
+    if(i===d.sweep){ctx.fillStyle='#f5b544'; ctx.beginPath();ctx.arc(x,y(l),4,0,7);ctx.fill();
+      ctx.fillStyle='#f5b544'; ctx.font='bold 8px Inter,sans-serif'; ctx.fillText('SWEEP',x+8,Math.min(T+ph-4,y(l)+16));}
+  });
+  // time axis
+  ctx.fillStyle='#5b7288'; ctx.font='9px ui-monospace,monospace'; ctx.textAlign='center';
+  d.labels.forEach((lab,i)=>{const x=L+pw*i/(d.labels.length-1); ctx.fillText(lab,x,H-7)});
+  ctx.textAlign='left'; ctx.fillStyle='#54687c'; ctx.fillText('ILLUSTRATIVE '+curTf+' REPLAY · NOT LIVE',L,10);
+}
+
+/* ---------- EVALUATION / SIGNAL ---------- */
+function evaluate(){
+  const s=side(), crh=num('crh'),crl=num('crl'),entry=num('entryPrice'),stop=num('stopPrice');
+  const rangeOk=crh!==null&&crl!==null&&crh>crl;
+  const eq=rangeOk?(crh+crl)/2:null;
+  const keyOk=chk('keyAtEdge')&&$('keyType').value!=='';
+  const biasOk=$('bias').value==='aligned';
+  const sw=$('sweepState').value;
+  const sweepOk=s==='long'?sw==='low':sw==='high';
+  const sweepBreak=sw==='break';
+  const dispOk=chk('displacement')&&chk('mss');
+  const exp=s==='long'?'TBS':'TS';
+  const ltfOk=chk('ltfConfirmed')&&$('ltfModel').value===exp;
+  const em=$('entryModel').value; const emOk=em==='M#1'||em==='M#2';
+  const riskDist=(entry!==null&&stop!==null)?(s==='long'?entry-stop:stop-entry):null;
+  const tp1=eq, tp2=s==='long'?crh:crl;
+  const r1=(entry!==null&&tp1!==null)?(s==='long'?tp1-entry:entry-tp1):null;
+  const r2=(entry!==null&&tp2!==null)?(s==='long'?tp2-entry:entry-tp2):null;
+  const rr1=(riskDist>0&&r1!==null)?r1/riskDist:null, rr2=(riskDist>0&&r2!==null)?r2/riskDist:null;
+  const geoOk=rangeOk&&emOk&&riskDist>0&&r1>0&&r2>0&&rr1>=1&&rr2>=2.5;
+  const eqv=num('equity'),rp=num('riskPct'),cap=num('cap');
+  const riskOk=eqv>0&&rp>0&&cap>0&&rp<=cap;
+  const sessOk=$('session').value==='london'||$('session').value==='newyork';
+  const spr=num('spread'),sprMax=num('spreadMax');
+  const sprOk=spr!==null&&spr>=0&&sprMax!==null&&spr<=sprMax;
+  const gates=[rangeOk,keyOk&&biasOk,sweepOk,dispOk,ltfOk,geoOk,riskOk&&chk('dailyLimit')&&sessOk&&chk('newsClear')&&sprOk];
+  const score=[biasOk,keyOk,sweepOk,dispOk,sessOk&&chk('newsClear')&&sprOk].filter(Boolean).length;
+  const count=gates.filter(Boolean).length;
+  const ready=count===7&&score===5&&!sweepBreak;
+  return {s,crh,crl,entry,stop,eq,tp1,tp2,riskDist,rr1,rr2,rangeOk,sweepOk,sweepBreak,sw,gates,score,count,ready,exp};
+}
+function update(){
+  const e=evaluate();
+  document.querySelectorAll('.gate').forEach((g,i)=>{const ok=!!e.gates[i]; g.classList.toggle('ok',ok); g.querySelector('.ic').textContent=ok?'✓':String(i+1); g.querySelector('.gs').textContent=ok?'Clear':'Pending'});
+  $('decCount').textContent=e.count+' / 7'; $('score').textContent='A+ '+e.score+'/5';
+  $('progFill').style.width=(e.count/7*100)+'%'; $('progFill').classList.toggle('done',e.ready);
+  const box=$('decision'); let tone='',st='WATCH · '+e.s.toUpperCase()+' SETUP INCOMPLETE',copy='';
+  if(e.sweepBreak){tone='red';st='STAND DOWN · RANGE BREAK';copy='Body close outside the range is not a sweep. Reassess the range — do not force the reversal model.'}
+  else if(!e.rangeOk){st='NO SIGNAL · RANGE REQUIRED';copy='Enter a coherent HTF high above a low. Screenshot numbers are reference only.'}
+  else if(e.sw==='none'||e.sw==='unclear'){st='WAIT · SWEEP REQUIRED';copy='No setup qualified yet. Wait for a wick beyond the planned edge and a close back inside.'}
+  else if(!e.sweepOk){tone='red';st='STAND DOWN · SIDE MISMATCH';copy='The sweep does not match the planned direction. Re-check the chart or stand aside.'}
+  else if(e.ready){tone='green';st=e.s.toUpperCase()+' CANDIDATE · '+e.exp+' '+$('entryModel').value;copy='All gates pass. Rule-based candidate from manual inputs — verify candle, quote, spread, news and costs before deciding.'}
+  else{const p=[]; if(!$('bias').value==='aligned')p.push('aligned bias'); if(!(chk('keyAtEdge')&&$('keyType').value))p.push('key level'); if(!(chk('displacement')&&chk('mss')))p.push('displacement + MSS'); if(!(chk('ltfConfirmed')&&$('ltfModel').value===e.exp))p.push(e.exp+' confirmation'); if(!e.gates[5])p.push('M# plan + R'); if(!e.gates[6])p.push('risk/session/news/spread'); copy='Still missing: '+(p.join(', ')||'review manually')+'. No signal until 7/7 + 5/5.'}
+  box.className='decision '+tone; $('decStatus').textContent=st; $('decCopy').textContent=copy;
+  // levels + targets
+  $('lvCrh').textContent=fmt(e.crh); $('lvCrl').textContent=fmt(e.crl); $('lvEq').textContent=fmt(e.eq); $('lvM1').textContent=fmt(e.entry); $('lvSl').textContent=fmt(e.stop);
+  $('lgCrh').textContent=fmt(e.crh); $('lgCrl').textContent=fmt(e.crl); $('lgEq').textContent=fmt(e.eq); $('lgM1').textContent=fmt(e.entry); $('lgSl').textContent=fmt(e.stop);
+  $('tp1').textContent=fmt(e.tp1); $('tp2').textContent=fmt(e.tp2); $('rr').textContent=(e.rr1!==null&&e.rr2!==null)?e.rr1.toFixed(2)+' / '+e.rr2.toFixed(2):'— / —';
+  $('sbRange').textContent='RANGE '+(e.rangeOk?fmt(e.crh-e.crl):'—'); $('sbEq').textContent='EQ '+fmt(e.eq);
+  // signal card
+  const dir=$('sigDir');
+  if(e.ready){dir.textContent=(e.s==='long'?'↗ LONG · TBS':'↘ SHORT · TS'); dir.className='dir '+(e.s==='long'?'long':'short');
+    $('sigConf').textContent='A+ 5/5 · '+$('entryModel').value;
+    $('sigEntry').textContent=fmt(e.entry); $('sigStop').textContent=fmt(e.stop); $('sigTp1').textContent=fmt(e.tp1); $('sigTp2').textContent=fmt(e.tp2);
+    $('sigNote').textContent='Candidate produced from your manual inputs. Confirm on your broker chart before any decision. TP1 = 50% EQ, TP2 = opposite CRT.';
+  } else {dir.textContent='— NO SIGNAL —'; dir.className='dir'; $('sigConf').textContent=e.score+'/5 A+';
+    $('sigEntry').textContent=fmt(e.entry); $('sigStop').textContent=fmt(e.stop); $('sigTp1').textContent=fmt(e.tp1); $('sigTp2').textContent=fmt(e.tp2);
+    $('sigNote').textContent='Complete all 7 gates to produce a candidate signal card. This desk has no live feed and places no orders.';}
+  // risk
+  const eqv=num('equity'),rp=num('riskPct'),units=num('units'),cap=num('cap');
+  const can=eqv>0&&rp>0&&units>0&&e.riskDist>0;
+  if(can){const budget=eqv*rp/100; const lots=Math.floor(budget/(e.riskDist*units)*100)/100;
+    $('riskCash').textContent=money(budget); $('lotEst').textContent='≈ '+lots.toFixed(2)+' lots*';
+    $('riskBar').style.width=Math.min(100,rp/cap*100)+'%'; $('riskBar').style.background=rp>cap?'var(--red)':'var(--green)';
+    $('riskWarn').textContent=rp>cap?'Above hard cap — fails risk gate. Reduce risk or stand down.':'Stop distance '+fmt(e.riskDist)+' USD/oz · '+rp.toFixed(1)+'% of equity.';
+  } else {$('riskCash').textContent='—'; $('lotEst').textContent='— lots*'; $('riskBar').style.width='0%'; $('riskWarn').textContent='Enter valid entry, stop, equity and units to size.'}
+  if(num('spread')!==null)$('tickSpread').textContent=num('spread').toFixed(2);
+  drawChart();
+}
+/* journal */
+const KEY='crt-desk-app-journal-v2';
+const getJ=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}};
+const setJ=r=>{try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){toast('Local storage unavailable in this preview.')}};
+function renderJ(){const rows=getJ(); const el=$('jList'); el.innerHTML='';
+  if(!rows.length){el.innerHTML='<div class="j-row"><span>No reviews saved yet.</span></div>';return}
+  rows.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='j-row';
+    d.innerHTML='<b>'+r.date+'</b><span>'+r.side+' · '+r.checks+'</span><span class="tag" style="color:'+(r.ready?'var(--green)':'var(--amber)')+'">'+(r.ready?'READY':'WAIT')+'</span>';
+    d.title=r.note||''; el.appendChild(d);});}
+$('logBtn').addEventListener('click',()=>{const e=evaluate(); const n=new Date(); let dt; try{dt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(n)+' WAT'}catch(x){dt=n.toLocaleString()}
+  const rows=getJ(); rows.push({date:dt,side:e.s==='long'?'LONG TBS':'SHORT TS',checks:e.count+'/7 · '+e.score+'/5',ready:e.ready,note:$('jNote').value.trim()}); setJ(rows); $('jNote').value=''; renderJ(); toast(e.ready?'Review saved — still verify manually.':'Incomplete review saved as draft.')});
+$('exportBtn').addEventListener('click',()=>{const rows=getJ(); if(!rows.length)return toast('No journal rows to export.');
+  const q=v=>'"'+String(v??'').replaceAll('"','""')+'"'; const csv=['Date,Side,Checks,Ready,Note'].concat(rows.map(r=>[r.date,r.side,r.checks,r.ready?'READY':'WAIT',r.note].map(q).join(','))).join('\r\n');
+  if(window.CRTApp&&CRTApp.saveText){CRTApp.saveText('crt-review-journal.csv','text/csv',csv);return}
+  try{const P=window.parent;if(P&&P!==window&&P.SentinelApp){fetch('/crt/csv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv})}).then(r=>r.json()).then(j=>{if(!j.url)throw 0;const a=document.createElement('a');a.href=j.url;document.body.appendChild(a);a.click();a.remove();toast('Downloading CSV — check your Downloads.')}).catch(()=>toast('Could not export. Check your internet and try again.'));return}}catch(x){}
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='crt-review-journal.csv'; a.click(); URL.revokeObjectURL(a.href); toast('CSV exported.')});
+/* controls */
+document.querySelectorAll('[data-side]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-side]').forEach(x=>{x.classList.toggle('active',x===b)}); $('ltfModel').value=b.dataset.side==='long'?'TBS':'TS'; update()}));
+document.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b)); curTf=b.dataset.tf; drawChart()}));
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update); el.addEventListener('change',update)});
+$('loadReplay').addEventListener('click',()=>{$('crh').value='4055.648';$('crl').value='4044.500';$('entryPrice').value='4045.836';$('stopPrice').value='4042.700';$('entryModel').value='M#1';$('ltfModel').value='TBS';document.querySelector('[data-side="long"]').click();['keyAtEdge','displacement','mss','ltfConfirmed','dailyLimit','newsClear'].forEach(id=>$(id).checked=false);$('keyType').value='';$('bias').value='neutral';$('sweepState').value='none';$('session').value='none';$('spread').value='';update();toast('Screenshot values loaded. Gates remain unchecked.')});
+$('clearBtn').addEventListener('click',()=>{['crh','crl','entryPrice','stopPrice'].forEach(id=>$(id).value='');['keyAtEdge','displacement','mss','ltfConfirmed','dailyLimit','newsClear'].forEach(id=>$(id).checked=false);$('keyType').value='';$('bias').value='neutral';$('sweepState').value='none';$('ltfModel').value='none';$('entryModel').value='';$('session').value='none';$('spread').value='';update();toast('Setup cleared. Risk prefs kept.')});
+$('preflight').addEventListener('click',()=>{update(); const e=evaluate(); toast(e.ready?'Preflight complete — pause for independent review.':'Preflight: '+e.count+'/7 gates · '+e.score+'/5 A+ filters.')});
+$('toBuilder').addEventListener('click',()=>$('builder').scrollIntoView({behavior:'smooth',block:'start'}));
+document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===b)); const t=$(b.dataset.scroll); if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+document.querySelectorAll('a[href^="./crt-"]').forEach(a=>a.addEventListener('click',ev=>{if(window.CRTApp&&CRTApp.saveAsset){ev.preventDefault();CRTApp.saveAsset(a.getAttribute('href').slice(2))}}));
+window.CRTToast=toast;
+window.addEventListener('resize',drawChart);
+update(); renderJ();
+})();
+</script>
+</body>
+</html>

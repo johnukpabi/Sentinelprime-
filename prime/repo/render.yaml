@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sentinel-fx-prime
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: echo "no build step needed"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: OANDA_ENV
+        value: practice
+      - key: OANDA_API_TOKEN
+        sync: false

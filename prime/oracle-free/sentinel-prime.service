@@ -1,0 +1,21 @@
+[Unit]
+Description=Sentinel FX Prime 2.3.60
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+WorkingDirectory=/opt/sentinel-prime
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=HEAP_MB=360
+ExecStart=/usr/bin/node /opt/sentinel-prime/prime-loader.js
+Restart=always
+RestartSec=6
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

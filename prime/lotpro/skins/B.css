@@ -1,0 +1,17 @@
+#lotPro .lp-pan{border:2px solid transparent;border-radius:18px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px) padding-box,linear-gradient(180deg,#0b0b0b,#030303) padding-box,linear-gradient(135deg,#fff1b8,#c99a2b 30%,#3a2a08 55%,#f2c94c 80%,#fff1b8) border-box;box-shadow:0 0 0 1px #000,0 14px 40px rgba(0,0,0,.7),0 0 24px rgba(242,201,76,.15)}
+#lotPro .lp-acct input{border-radius:6px;border:0;border-bottom:2px solid #f2c94c;background:linear-gradient(180deg,#151515,#0a0a0a);font-size:22px!important;letter-spacing:.02em}
+#lotPro .lp-acct label{color:#c9a54a;letter-spacing:.2em;font-size:10px!important}
+#lotPro .lp-ana{gap:2px;background:linear-gradient(90deg,transparent,rgba(242,201,76,.35),transparent);padding:2px 0;border:0!important}
+#lotPro .lp-ana>div{border:0!important;background:#060606;padding:16px 8px!important;position:relative}
+#lotPro .lp-ana>div::before{content:'';position:absolute;left:30%;right:30%;top:0;height:2px;background:linear-gradient(90deg,transparent,#f2c94c,transparent)}
+#lotPro .lp-ana .k{font-size:10.5px!important;text-transform:uppercase;letter-spacing:.24em;color:#c9a54a;font-weight:800!important}
+#lotPro .lp-ana .big,#lotPro .lp-ana .mid{font-weight:900;letter-spacing:-.02em}
+#lotPro .lp-ana .gold{background:linear-gradient(100deg,#8a6414 0%,#ffe9a8 25%,#d4a12a 45%,#fff6cf 60%,#b8861f 80%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#lotPro .lp-ana .grn{color:#2bf07a!important;text-shadow:0 0 18px rgba(43,240,122,.55),0 0 2px #fff}
+#lotPro .lp-ana .red{color:#ff3b3b!important;text-shadow:0 0 18px rgba(255,59,59,.55),0 0 2px #fff}
+#lotPro .lp-ana>div:nth-child(3){background:radial-gradient(80% 90% at 50% 100%,rgba(43,240,122,.13),#060606 70%)}
+#lotPro .lp-ana>div:nth-child(4){background:radial-gradient(80% 90% at 50% 100%,rgba(255,59,59,.13),#060606 70%)}
+#lotPro .lp-ana .bal{background:linear-gradient(180deg,#ffffff,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lotPro .lp-chip,#lotPro .lp-kpi{border-radius:4px;border:0;border-left:3px solid #f2c94c;background:linear-gradient(90deg,#141414,#080808)}
+#lotPro .lp-chip i,#lotPro .lp-kpi i{letter-spacing:.18em;text-transform:uppercase;color:#c9a54a}
+#lotPro .lp-warn{border-radius:4px;border:0;border-left:3px solid #ffb02e;background:linear-gradient(90deg,#2a1a04,#0a0a0a)}

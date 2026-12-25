@@ -1,0 +1,4 @@
+Sentinel FX Prime — Wispbyte emergency recovery
+Release: 2.3.60
+Purpose: restore the complete current Prime desk over HTTPS while retaining the live host's existing data directory.
+This package contains no data directory and no secrets.

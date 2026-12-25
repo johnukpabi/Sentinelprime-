@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('assert');const M=require('./multitimeframe');const {higherTimeframeContext}=require('./engine');
+const make=(n,ms)=>Array.from({length:n},(_,i)=>{const o=100+i*.1,c=o+(i%2?.04:-.03);return{t:i*ms,o,h:Math.max(o,c)+.1,l:Math.min(o,c)-.1,c};});
+const lower=make(440,M.duration('H1')),higher=make(110,M.duration('H4'));
+const a=M.align(lower,higher,{lowerTimeframe:'H1',higherTimeframe:'H4'});
+assert.equal(a[2].higherIndex,null,'first H4 candle remains unavailable before its close');
+assert.equal(a[3].higherIndex,0,'H4 candle becomes available exactly at its close');
+assert.equal(a[82].higherIndex,19);assert.equal(a[83].higherIndex,20);assert(a[83].snapshot,'closed, warmed-up higher context must be supplied');
+assert.equal(a[83].higherClosedAt,84*M.duration('H1'));
+const before=JSON.stringify(a[83]);const extended=[...higher,{t:110*M.duration('H4'),o:1,h:999,l:.01,c:500}];const after=JSON.stringify(M.align(lower,extended,{lowerTimeframe:'H1',higherTimeframe:'H4'})[83]);assert.equal(after,before,'future higher candles cannot alter earlier lower-timeframe context');
+const hc=higherTimeframeContext(lower,'H1',[{timeframe:'H4',bars:higher}]);assert.equal(hc.length,1);assert.equal(hc[0].ready,true);assert.equal(hc[0].higherIndex,109);
+console.log('Eye of Ra closed higher-timeframe alignment: PASS');

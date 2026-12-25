@@ -1,0 +1,23 @@
+SENTINEL FX PRIME — START NOW
+
+The old Wispbyte screen is build 2.1.60. This recovery file starts the current 2.3.60 desk locally on Wispbyte and gives the Android app a secure HTTPS address.
+
+1. Open your existing Wispbyte Prime server — the one currently serving 78.154.103.39:11113.
+2. Go to Files. Upload sentinel-prime-recovery-2.3.60.js to the server root.
+   Leave the existing data folder alone. It contains the current members, access records and settings.
+3. In Startup, set the command exactly to:
+   node sentinel-prime-recovery-2.3.60.js
+   Save it, then Restart the server.
+4. In Console, wait for this single line:
+   HTTPS ADDRESS READY: https://something.trycloudflare.com
+5. Copy that full HTTPS address. In Sentinel FX Prime: Settings → Server address → paste it → Save → fully close and reopen Prime.
+
+Confirmation after launch:
+• Open the HTTPS address in Chrome and use /api/build at the end. It must show 2.3.60.
+• Only then tell people the desk is back.
+
+The immediate Cloudflare address is secure, so the Android app can reach it. It will change if Wispbyte or the tunnel restarts. For a fixed permanent address, add your existing Cloudflare named-tunnel token as CF_TUNNEL_TOKEN in Wispbyte before restarting; then use the HTTPS domain connected to that named tunnel.
+
+Package integrity:
+sentinel-prime-recovery-2.3.60.js
+SHA-256: e2d9d09353d8cfe60f48227e345e162d5fb1a8f6493525cfcd238ab1952ea619

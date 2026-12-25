@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Sentinel FX Prime · Confirm your email</title><link rel="icon" href="/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#eee;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(900px 500px at 50% -10%,rgba(212,175,55,.16),transparent 60%),#000}
+.c{width:100%;max-width:400px;border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:26px 22px;background:linear-gradient(180deg,rgba(212,175,55,.08),rgba(255,255,255,.02));box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lg{font:800 13px Inter,system-ui;letter-spacing:3px;color:#d4af37;text-align:center}
+h1{margin:14px 0 6px;text-align:center;font:800 22px Inter,system-ui;letter-spacing:1.5px;color:#fff}
+.st{display:flex;gap:6px;justify-content:center;margin:12px 0 16px}.st i{width:34px;height:5px;border-radius:3px;background:#d4af37}.st i.o{background:rgba(255,255,255,.15)}
+p{margin:0 0 14px;text-align:center;color:#bdb8a6;font-size:14px;line-height:1.55}p b{color:#f6dc8a;word-break:break-all}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#0b0b0b;color:#fff;font:800 26px Inter,system-ui;letter-spacing:10px;text-align:center;outline:none}
+input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;font:800 15px Inter,system-ui;cursor:pointer}
+#ok{background:linear-gradient(135deg,#f6dc8a,#d4af37);color:#1a1300}#re{background:rgba(255,255,255,.07);color:#f6dc8a;border:1px solid rgba(212,175,55,.35)}
+#out{background:none;color:#8c887a;font-weight:600;font-size:13px;margin-top:6px}
+#m{min-height:20px;margin-top:12px;text-align:center;font-size:13.5px;color:#ff8a8a}#m.g{color:#7be3a4}
+.n{margin-top:10px;font-size:12px;color:#8c887a;text-align:center;line-height:1.5}
+</style></head><body><div class="c">
+<div class="lg">SENTINEL FX PRIME</div>
+<h1>CONFIRM YOUR EMAIL</h1>
+<div class="st"><i></i><i></i><i class="o"></i></div>
+<p>Step 2 of 3 · We sent a 6-digit code to<br><b id="em">your email</b></p>
+<input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
+<button id="ok">Confirm email</button>
+<button id="re">Send a new code</button>
+<div id="m"></div>
+<div class="n">Can't find it? Check Spam / Promotions. The code works for 15 minutes.</div>
+<button id="out">Log out · use another email</button>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},m=$('m');
+function say(t,g){m.textContent=t;m.className=g?'g':''}
+function post(u,b){return fetch(u,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong — try again');return j})})}
+fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(j&&j.email)$('em').textContent=j.email;if(j&&(j.owner||!j.needVer))location.replace('/')}).catch(function(){});
+$('cd').addEventListener('input',function(e){e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+$('cd').addEventListener('keydown',function(e){if(e.key==='Enter')$('ok').click()});
+$('ok').onclick=function(){var c=$('cd').value.trim();if(!/^\d{6}$/.test(c))return say('Enter the 6-digit code from your email');say('Checking…',true);
+post('/api/account/verify',{code:c}).then(function(){say('✅ Email confirmed! Opening Prime…',true);setTimeout(function(){location.replace('/')},800)}).catch(function(e){say(e.message)})};
+$('re').onclick=function(){say('Sending…',true);post('/api/account/verify',{op:'send'}).then(function(r){say(r.skip?'Done':'📨 New code sent to '+(r.sent||'your email'),true)}).catch(function(e){say(e.message)})};
+$('out').onclick=function(){fetch('/api/me/logout',{method:'POST',credentials:'same-origin'}).finally(function(){location.replace('/')})};
+setTimeout(function(){try{$('cd').focus()}catch(e){}},300);
+})();
+</script></body></html>

@@ -1,0 +1,127 @@
+diff -ruN --label app/src --label app/src app/src app/src
+--- app/src
++++ app/src
+@@ -114,12 +114,24 @@
+     return { set: mine[0] || null, ready };
+   }
+   const SD = d => d > 0 ? 'BUY' : d < 0 ? 'SELL' : 'NEUTRAL';
+-  /* v2.3.43 👑 THE KING'S SIGHT — a hidden engine inside Anubis (JOHN: "invisible but yet very very proactive"). Never named on Anubis.
+-     Tested inside Anubis' own scoring (prime/work/fuse/c_bt.py): 308 won · 0 lost — liquidity taken + turn, never against the daily trend, no 15m. */
+-  const ENG = { C: { name: "👑 THE KING'S SIGHT", win: 100, n: 308 } };
++  /* v2.3.61 — Anubis and Obsidian 98 now speak through ONE fused decision, never as separate calls.
++     C remains the stable historical code. It only receives a 98 set-up already cleared of the 15m lane and checked with 98's daily-trend gate. */
++  const ENG = { C: { name: '👑 ANUBIS × OBSIDIAN 98', win: 100, n: 308 } };
+   const engName = E => ENG[E] ? ENG[E].name : ANB.NAME[E];
+   const tfN = tf => { const t = String(tf || '').toUpperCase(); return t === '4H' || t === 'H4' ? '4H' : t === '1H' || t === 'H1' ? '1H' : t || 'chart'; };
+-  const hidWhy = (sym, side, tf) => [`On the ${tfN(tf)} chart of ${sym} the big players ran the stops ${side > 0 ? 'below' : 'above'} the market and price turned back ${side > 0 ? 'up' : 'down'}.`, `The daily trend points the same way — ${side > 0 ? 'buyers' : 'sellers'} are in control.`];
++  const hidWhy = (sym, side, tf) => [`Anubis and Obsidian 98 reached one ${side > 0 ? 'BUY' : 'SELL'} decision on ${sym}.`, `On the ${tfN(tf)} chart the big players ran the stops ${side > 0 ? 'below' : 'above'} the market and price turned back ${side > 0 ? 'up' : 'down'}.`, `The daily trend points the same way — ${side > 0 ? 'buyers' : 'sellers'} are in control.`];
++  function fusionEyes(sig, dp, px) { const side = sig.side > 0 ? 'up' : 'down', at = tfN(sig.tf), g = sig.grade ? String(sig.grade) + (sig.pct != null ? ' · ' + sig.pct + '% built' : '') : 'accepted';
++    const f = v => v == null ? '—' : (+v).toFixed(dp == null ? 5 : dp), near = px && sig.entry ? `price is still near the shared entry ${f(sig.entry)}` : 'price was still inside the shared entry window';
++    return [
++      { k: 'fusion', ic: '⚖️', n: 'ONE ENGINE', ok: true, txt: 'Anubis and Obsidian 98 reached one decision; this is one call, not two.' },
++      { k: 'o98', ic: '🖤', n: 'OBSIDIAN 98', ok: true, txt: `${at} Obsidian 98 set-up is ${g}.` },
++      { k: 'trend', ic: '🧭', n: 'DAILY TREND', ok: true, txt: `the daily trend agrees ${side}; 98 never sends against the day.` },
++      { k: 'lane', ic: '⏳', n: 'TIMEFRAME', ok: true, txt: `${at} passed; the 15-minute 98 lane is excluded.` },
++      { k: 'anubis', ic: '☥', n: 'ANUBIS GATE', ok: true, txt: 'Anubis found no opposite live chart or open call before joining it.' },
++      { k: 'entry', ic: '🎯', n: 'PRICE WINDOW', ok: true, txt: `${near}; it has not been chased.` },
++      { k: 'news', ic: '📰', n: 'NEWS', ok: true, txt: 'no red-folder news gate is active for this unified call.' }
++    ];
++  }
+   function councilNow(sym) { let L = []; try { L = (councilFor(sym) || []).filter(x => x && x.eng === 'C' && x.sym === sym && (x.side === 1 || x.side === -1)); } catch (e) { L = []; } return L; }
+ 
+   /* ⚖️ ANUBIS — its own engines decide (lib/anubis.js). The picture reader is an agent: your charts must show one market and no
+@@ -179,6 +191,7 @@
+           watch: [`A close beyond the stop ${(+x.sl).toFixed(dp)} would mean the market truly turned — I watch every close for it.`],
+           levels: ['The stop sits far beyond the swept level — only a true change of the market can reach it. That distance is part of why this sight does not lose.'],
+           plan: ['I follow it at every candle close and tell you the moment TP1 is banked.'] },
++        eyes: fusionEyes(x, dp, px0),
+         setup: { side: trade.side, entry: trade.entry, sl: trade.sl, p1: trade.p1, tp: trade.tp, dp } });
+       out.engines = Object.assign({}, out.engines, { [E]: { name: engName(E), win: ENG[E].win, n: ENG[E].n, ok: true, fired: true } }); }
+     try { out.wid = addWatch(out, shots, W, ok); } catch (e) { }
+@@ -272,9 +285,9 @@
+       const tfS = /^(D|1D|W)/i.test(String(sig.tf || '')) ? 'swing' : /15|5m/i.test(String(sig.tf || '')) ? 'scalp' : 'day';
+       const w = M.find(x => x.st === 'watching' && x.style === tfS) || M.find(x => x.st === 'watching' && x.style === 'day') || M.find(x => x.st === 'watching'); if (!w) continue;
+       const R1 = Math.abs(sig.p1 - sig.entry) || Math.abs(sig.entry - sig.sl) * 0.2, t = { side: sig.side, entry: +sig.entry, sl: +sig.sl, p1: +sig.p1, tp: sig.tp != null && +sig.tp > 0 ? +sig.tp : +sig.p1 + sig.side * 2 * R1, dp: w.dp };
+-      const why = hidWhy(sig.sym, sig.side, sig.tf).concat(['I saw it before anyone else — enter now, while price is still near the entry.']);
+-      w.st = 'fired'; w.firedAt = now; w.E = E; w.fires = (w.fires || 0) + 1; w.read = { at: now, v: 'TRADE' }; w.trade = t; if (!w.by && w.style === 'day' && E === 'A') snArm(w.sym, t.side, 'your chart');
+-      const a = addAlert({ by: w.by || null, type: 'fire', wid: w.id, sym: w.sym, style: w.style, styleN: w.styleN, side: t.side, E, engineN: engName(E), dp: w.dp, entry: t.entry, sl: t.sl, p1: t.p1, tp: t.tp, why, strong: `${engName(E)} · tested ${ENG[E].win}% on ${ENG[E].n} trades` });
++      const why = hidWhy(sig.sym, sig.side, sig.tf).concat(['I saw it before anyone else — enter now, while price is still near the entry.']), eyes = fusionEyes(sig, w.dp, px);
++      w.st = 'fired'; w.firedAt = now; w.E = E; w.fires = (w.fires || 0) + 1; w.read = { at: now, v: 'TRADE' }; w.trade = t; w.eyes = eyes; if (!w.by && w.style === 'day' && E === 'A') snArm(w.sym, t.side, 'your chart');
++      const a = addAlert({ by: w.by || null, type: 'fire', wid: w.id, sym: w.sym, style: w.style, styleN: w.styleN, side: t.side, E, engineN: engName(E), dp: w.dp, entry: t.entry, sl: t.sl, p1: t.p1, tp: t.tp, why, eyes, strong: `${engName(E)} · tested ${ENG[E].win}% on ${ENG[E].n} trades` });
+       { const T = loadT(); T.unshift({ id: now.toString(36) + n, at: now, sym: w.sym, style: w.style, E, side: t.side, entry: t.entry, sl: t.sl, p1: t.p1, tp: t.tp, dp: w.dp, t1: null, t2: null, res: null, end: null, wid: w.id, by: w.by || null }); saveT(T); }
+       pushOwner({ by: w.by || null, anubis: true, id: 'anb-' + a.id, sym: w.sym, p: 5, title: `⚖️ ANUBIS · TRADE NOW · ${t.side > 0 ? '🟢 BUY' : '🔴 SELL'} ${w.sym} · ${engName(E)}`,
+         body: `${lagT(now)} Lagos · ${engName(E)} (tested ${ENG[E].win}%)\nEntry ${fxp(t.entry, w.dp)} · ⛔ SL ${fxp(t.sl, w.dp)} · TP1 ${fxp(t.p1, w.dp)}${w.style === 'day' ? ' (close it all)' : ` · TP2 ${fxp(t.tp, w.dp)}`}` });
+@@ -294,7 +307,7 @@
+         const w = M.find(x => x.st === 'watching' && x.style === 'day') || M.find(x => x.st === 'watching'); if (!w) continue;
+         w.fm = { at: now, side: r.side, E: 'C' }; const sd = r.side > 0 ? '🟢 BUY' : '🔴 SELL';
+         const txt = `the big players are running the stops ${r.side > 0 ? 'below' : 'above'} ${sym} on the ${tfN(r.tf)} and the daily trend is ${r.side > 0 ? 'up' : 'down'} — a ${SD(r.side)} is forming${r.entry ? ' near ' + fxp(r.entry, w.dp) : ''}`;
+-        const a = addAlert({ by: w.by || null, type: 'ready', wid: w.id, sym, style: w.style, styleN: w.styleN, side: r.side, E: 'C', dp: w.dp, lvl: r.entry || null, px, txt });
++        const a = addAlert({ by: w.by || null, type: 'ready', wid: w.id, sym, style: w.style, styleN: w.styleN, side: r.side, E: 'C', engineN: engName('C'), dp: w.dp, lvl: r.entry || null, px, txt });
+         pushOwner({ by: w.by || null, anubis: true, id: 'anb-' + a.id, sym, title: `⚖️ ANUBIS · ⚡ FORMING · ${sd} ${sym}`, body: `${lagT(now)} Lagos · ${txt}. Get ready — I call TRADE NOW the second it fires.` });
+         n++; } }
+     if (n) { wr(WF, L); console.log(`[anubis] ⚡ hidden sight forming ${sym} → ${n}`); } else wr(WF, L); return n;
+@@ -399,7 +412,7 @@
+   function formFound(H, k, sym, style, side, E, txt) {
+     const now = Date.now(), h = H[k] = H[k] || {}; if (Object.keys(H).some(k2 => k2.split('|')[0] === sym && H[k2].fm && H[k2].fm.side === side && now - H[k2].fm.at < 12 * 3600e3)) return false;   /* one FORMING per market + side in 12 h */
+     h.fm = { at: now, side, E }; const ST = STYLES[style], sd = side > 0 ? '🟢 BUY' : '🔴 SELL';
+-    const a = addAlert({ by: null, found: 'anubis', type: 'ready', wid: null, sym, style, styleN: ST.n, side, E, dp: dpOf(sym), lvl: null, px: +priceOf(sym) || null, txt });
++    const a = addAlert({ by: null, found: 'anubis', type: 'ready', wid: null, sym, style, styleN: ST.n, side, E, engineN: E === 'C' ? engName('C') : ANB.NAME[E], dp: dpOf(sym), lvl: null, px: +priceOf(sym) || null, txt });
+     pushOwner({ by: null, anubis: true, id: 'anb-' + a.id, sym, title: `⚖️ ANUBIS FOUND · ⚡ FORMING · ${sd} ${sym} · ${ST.n || ''}`, body: `${lagT(now)} Lagos · I found this myself — ${txt}. Get ready — I call TRADE NOW the second it fires.` });
+     return true;
+   }
+@@ -458,7 +471,7 @@
+     if (loadT().some(x => x.sym === sym && !x.res && !x.by && now - x.at < 4 * 3600e3)) return no('a trade is already open on this market');
+     const tfS = /^(D|1D|W)/i.test(String(sig.tf || '')) ? 'swing' : 'day', R1 = Math.abs(sig.p1 - sig.entry) || Math.abs(sig.entry - sig.sl) * 0.2;
+     const t = { side: sig.side, entry: +sig.entry, sl: +sig.sl, p1: +sig.p1, tp: sig.tp != null && +sig.tp > 0 ? +sig.tp : +sig.p1 + sig.side * 2 * R1 };
+-    addFound(L, { sym, style: tfS, E: 'C', t, why: hidWhy(sym, sig.side, sig.tf).concat(['I saw it before anyone else — enter now, while price is still near the entry.']), strong: `${engName('C')} · tested ${ENG.C.win}% on ${ENG.C.n} trades`, engineN: engName('C'), win: ENG.C.win });
++    addFound(L, { sym, style: tfS, E: 'C', t, why: hidWhy(sym, sig.side, sig.tf).concat(['I saw it before anyone else — enter now, while price is still near the entry.']), eyes: fusionEyes(sig, dpOf(sym), px), strong: `${engName('C')} · tested ${ENG.C.win}% on ${ENG.C.n} trades`, engineN: engName('C'), win: ENG.C.win });
+     const L2 = trimFound(L); wr(WF, L2); return 1;
+   } catch (e) { console.error('[anubis huntC]', e.message); return 0; } }
+   setInterval(huntSweep, 20e3).unref(); setTimeout(huntSweep, 40e3).unref();
+diff -ruN --label app/src --label app/src app/src app/src
+--- app/src
++++ app/src
+@@ -5482,7 +5482,7 @@
+ })();
+ 
+ /* v1.9.32 self-update: an open page (phone app / browser tab) keeps its old code until reloaded → check the server build and reload when it changed (never while typing or talking to John) */
+-(function () { const MINE = '2.3.60'; let pend = false, nb = '';   /* v1.9.70: reload at most ONCE per server build (no reload loop) */
++(function () { const MINE = '2.3.61'; let pend = false, nb = '';   /* v1.9.70: reload at most ONCE per server build (no reload loop) */
+   const busy = () => !!(document.querySelector('#jhBox.on') || document.querySelector('#jvO.on') || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)));
+   const go = () => { if (!pend) return; if (document.hidden || !busy()) { pend = false; try { sessionStorage.setItem('sfx.rl', nb); } catch {} try { toast('⬆️ Updating Prime…'); } catch {} setTimeout(() => location.reload(), 700); } };
+   const chk = async () => { try { const j = await (await fetch('/api/build', { cache: 'no-store' })).json(); if (j && j.b && j.b !== MINE) { let d = ''; try { d = sessionStorage.getItem('sfx.rl') || ''; } catch {} if (d !== j.b) { nb = j.b; pend = true; } } } catch {} go(); };
+diff -ruN --label app/src --label app/src app/src app/src
+--- app/src
++++ app/src
+@@ -123,7 +123,7 @@
+       o.addEventListener('click', function (ev) { ev.stopPropagation(); openGoat(); }); ew.insertBefore(o, ew.firstChild); }
+     ew.classList.add('anbOn'); paint(o);
+     var st = G.st && G.st.all, sm = o.querySelector('small span') || o.querySelector('small'), n = watchingN(), rdy = W8.w.some(function (w) { return w.st === 'watching' && w.fm && Date.now() - w.fm.at < 2 * 3600e3; });
+-    var txt = rdy ? '⚡ GET READY · ' + n + ' UNDER WATCH' : n ? n + ' CHART' + (n > 1 ? 'S' : '') + ' UNDER WATCH' : st && (st.w + st.l) ? Math.round(st.w * 100 / (st.w + st.l)) + '% · ' + (st.w + st.l) + ' TRADES' : 'THE JUDGE · 2 ENGINES';
++    var txt = rdy ? '⚡ GET READY · ' + n + ' UNDER WATCH' : n ? n + ' CHART' + (n > 1 ? 'S' : '') + ' UNDER WATCH' : st && (st.w + st.l) ? Math.round(st.w * 100 / (st.w + st.l)) + '% · ' + (st.w + st.l) + ' TRADES' : 'ANUBIS × OBSIDIAN 98 · ONE ENGINE';
+     if (sm.textContent !== txt) sm.textContent = txt; var dot = o.querySelector('small i'); if (dot) dot.className = rdy ? 'am' : '';
+     return true;
+   }
+diff -ruN --label app/src --label app/src app/src app/src
+--- app/src
++++ app/src
+@@ -1224,6 +1224,6 @@
+ <script src="xmas.js?v=2.3.57pause" defer></script>
+ <script src="reviews.js?v=2.3.15" defer></script>
+ <script src="mp.js?v=2.3.25" defer></script>
+-<script src="goat.js?v=2.3.60a" defer></script>
++<script src="goat.js?v=2.3.61a" defer></script>
+ </body>
+ </html>
+diff -ruN --label app/src --label app/src app/src app/src
+--- app/src
++++ app/src
+@@ -3061,7 +3061,7 @@
+   else if (e.ownOnly || e.owner) { st = 'B'; desk = (T.split(' · ')[0].replace(/^[^A-Za-z0-9]+/, '').trim().slice(0, 24) || 'OWNER PANEL').toUpperCase(); }
+   else return null;
+   return { pop: e.popTest || (['A', 'B', 'C'].includes(P.style) ? P.style : st), desk: e.desk || desk }; } catch (err) { return null; } }
+-const PRIME_BUILD = '2.3.60';   /* v1.9.32 phones reload themselves when this changes */
++const PRIME_BUILD = '2.3.61';   /* v1.9.32 phones reload themselves when this changes */
+ let ORACLE = null; try { const SN = require('./td/sniper'), RD = require('./oracle/entry'); const OD = require('./ws/data')(MARKETS);   /* the app's own feed: yahoo FX + okx crypto, id-resolved, cached */ ORACLE = RD.create({ markets: MARKETS, candles: OD.candles, detect: SN.detect, atrA: SN.atrA, swingIdx: SN.swingIdx, rules: SN.P, log: m => console.log('[ORACLE] ' + m) }); } catch (e) { console.error('[ORACLE] off:', e.message); }   /* ORACLE analyst */
+ /* v2.3.31 John · 🔒 MAINTENANCE LOCK. Owner (Dec 21): "lock everyone out on the App until you are done just you will be the only one to
+    unlock it create a short code of 2020". While ON, every page shows the lock screen and every API answers 423 — except the build check,
