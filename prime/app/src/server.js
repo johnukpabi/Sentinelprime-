@@ -3096,9 +3096,10 @@ let ORACLE = null; try { const SN = require('./td/sniper'), RD = require('./orac
    The server engines, 98 desks, auto-trading and alerts keep running underneath. */
 const MLOCK = (() => {
   const FILE = path.join(DATA, 'mlock.json'), CODE = '2020', CK = 'sfx_mlk', fails = new Map();
-  let st = { on: true, since: Date.now(), toks: [] }; try { st = Object.assign(st, JSON.parse(fs.readFileSync(FILE, 'utf8'))); } catch (e) { }
+  let st = { on: false, since: Date.now(), toks: [] }; let _mlHad = false; try { st = Object.assign(st, JSON.parse(fs.readFileSync(FILE, 'utf8'))); _mlHad = true; } catch (e) { } /* v2.3.63 remove Upgrading lock on fresh hosts (owner order Dec26, Railway go-live): the Dec21 forced-lock migrations below now run only on an existing install with a prior mlock.json; a fresh server starts OPEN */
   const save = () => { try { fs.writeFileSync(FILE, JSON.stringify(st)); } catch (e) { } };
   /* v2.3.38 ⏳ John Dec 21: "make a countdown of the app opening by 1.30pm" — the lock lifts by itself at 13:30 Lagos */
+  if (_mlHad) {
   if (!st.openSet2112b) { st.openSet2112 = 1; st.openSet2112b = 1; st.on = true; st.openAt = Date.UTC(2026, 11, 21, 13, 0); }
   if (!st.openSet2112c) { st.openSet2112c = 1; st.on = true; st.openAt = Date.UTC(2026, 11, 21, 13, 30); }
   if (!st.openSet2112d) { st.openSet2112d = 1; st.on = true; st.openAt = Date.UTC(2026, 11, 21, 15, 0); }   /* John: "Just make the countdown 4pm" */   /* John: "shift the time to 2.30pm" */   /* John: "Extend the time to 2pm" */
@@ -3107,6 +3108,7 @@ const MLOCK = (() => {
   /* v2.3.50 🔒 John Dec 21: "lock the viewer just tell them anything until we are done" — viewers locked, the owner's own phone walks through.
      The old 2020 code no longer opens it (subscribers know it); every phone opened before is closed again. Only the owner password opens another phone. */
   if (!st.lockV2112) { st.lockV2112 = 1; st.on = true; st.openAt = null; st.toks = []; st.ownOnly = true; }
+  } else { st.openSet2112 = 1; st.openSet2112b = 1; st.openSet2112c = 1; st.openSet2112d = 1; st.openSet2112e = 1; st.openSet2112f = 1; st.lockV2112 = 1; }
   const opened = () => { if (st.on && st.openAt && Date.now() >= st.openAt) { st.on = false; st.since = Date.now(); st.openAt = null; save(); console.log('[MLOCK] ⏳ countdown reached — the app is OPEN'); } };
   setInterval(opened, 5e3).unref();
   save();
