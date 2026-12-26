@@ -53,7 +53,7 @@ async function main() {
       if (bar.complete && bar.t >= cursor - tfMs) bars.push(bar);
     }
     const lastT = +page[page.length - 1][0];
-    if (lastT >= endTarget || page.length < 1500) break;
+    if (lastT >= endTarget) break;
     cursor = lastT + tfMs;
     console.log(`  fetched ${bars.length}/${want} ...`);
   }
