@@ -68,6 +68,17 @@ function create({ dataDir, onChange = () => {} }) {
   let saveT = null;
   const saveNow = () => { try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(FILE, JSON.stringify(D), { mode: 0o600 }); } catch (e) { console.error('members save', e.message); } };
   const save = soon => { if (soon) { clearTimeout(saveT); saveT = setTimeout(saveNow, 30e3); saveT.unref?.(); } else { clearTimeout(saveT); saveNow(); } onChange(); };
+  // Permanent Assistant seed (owner order): Railway env ASSISTANT_CODE survives redeploys,
+  // unlike members.json which resets to the committed snapshot. The value lives only in
+  // Railway Variables + the assistant brain box - never in the repo (repo is public).
+  // A paused (off) member is respected; deleting it resurrects on next boot by design.
+  try {
+    const seedCode = String(process.env.ASSISTANT_CODE || '').trim();
+    if (seedCode.length >= 8 && !Object.values(D.list).some(x => norm(x.code) === norm(seedCode))) {
+      D.list.massistantseed1 = { id: 'massistantseed1', code: seedCode, name: '\u{1F441} Assistant', created: Date.now(), exp: null, feats: FEATS.map(f => f.k), did: 'arenacheckrail1', boundAt: Date.now(), phone: 'Arena assistant check', endpoints: [] };
+      saveNow();
+    }
+  } catch (e) { console.error('assistant seed', e.message); }
   const byCode = c => { const n = norm(c); return Object.values(D.list).find(m => norm(m.code) === n) || null; };
   const expired = m => m.exp && Date.now() > m.exp;
   const valid = (m, did) => !!m && !m.off && !expired(m) && !!m.did && m.did === did;
