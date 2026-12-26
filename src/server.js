@@ -58,7 +58,8 @@ const PRIME_LITE = process.env.PRIME_LITE === '1' || (process.env.PRIME_LITE !==
 const FOLDERS_OFF = ['SP', 'LIQ', 'FVGX', 'OB', 'AIL', 'OF', 'PLUS'];
 for (const k of FOLDERS_OFF) { const v = process.env[k + '_OFF']; if (v == null || v === '') process.env[k + '_OFF'] = '1'; else if (v === '0') delete process.env[k + '_OFF']; }
 /* v2.1.48: X90 ALL+ off on the free 256 MB plan (owner's v2.0.26 note + a measured ~45 MB first scan). X90E_OFF=0 overrides. */
-if (PLANMB < 400 && process.env.X90E_OFF == null) process.env.X90E_OFF = '1';   /* v2.2.07b: the enforced plan, not the 256 MB guess */   /* v2.1.50: only off on a box this small */
+if (PLANMB < 400 && process.env.X90E_OFF == null) process.env.X90E_OFF = '1';
+if (PRIME_LITE && process.env.X90E_OFF !== '0') process.env.X90E_OFF = '1'; /* v2.3.62 CPU lockout fix (lockout 2026-12-26 07:58): PLANMB is guessed from /proc/meminfo on the shared Wispbyte host and can exceed 400, defeating the auto-off above, so X90E still started (heaviest desk, 32-market first scan) and the box was stopped 4x in 24h. On the free LITE host X90E stays folded unless the owner explicitly sets X90E_OFF=0 */   /* v2.2.07b: the enforced plan, not the 256 MB guess */   /* v2.1.50: only off on a box this small */
 /* v2.1.49: Top-Down is off by default on the free plan for the same reason — it loads 32 markets (4H+1H+15m) in one
    go and measured 227 -> 241 MB in a single minute. TD_OFF=0 brings it back on a bigger plan. It is analysis only, never trades. */
 if (KNOWNMB < 400 && process.env.TD_OFF == null) process.env.TD_OFF = '0';   /* v2.2.86 owner: the TOP-DOWN table must run — v2.1.50 switched it off on this plan and the Sniper X90 page froze on09 Dec; td/desk.js is slimmed (fewer bars · gc) to fit */
@@ -2470,7 +2471,7 @@ function x90Notify(k, s) { try { const a = BY[s.sym], dp = a ? a.dp : (s.dp || 5
     if (k === 'pending' || k === 'cancel') Push.sendOwner({ tag: 'dart', go: 'x90', p: 3, id: 'x90-' + s.id + '-' + k, sym: s.sym, title: k === 'pending' ? `⏳ X90 · ${L} · ${side} LIMIT ${s.sym} @ ${f(s.entry)}` : `🗑 X90 · ${s.sym} LIMIT removed`, body: k === 'pending' ? `⛔ SL ${f(s.sl)} · ✂️ ½ at ${f(s.p1)} · 🎯 ${f(s.tp)} · waits 5 days\n${s.why}` : (s.why2 || '') }, owner.endpoints || [], owner.topic).catch(() => {});
   } catch (e) { console.error('[X90E notify]', e.message); } }
 const X90E_LANES = (() => { try { return require('./x90e/desk').LANES; } catch (e) { return {}; } })();
-let X90E = null; try { if (!process.env.X90E_OFF) { X90E = require('./x90e/desk').create({ dataDir: DATA, markets: MARKETS, data: (() => { try { return require('./ws/data')(MARKETS); } catch (e) { return null; } })(), notify: x90Notify, log: m => console.log(m) }); /* v2.1.47 JOHN — THE BOOT HERD. On this free box every desk waits ~10 min so the boot is cheap, and then X90 ALL+,
+let X90E = null; try { if (process.env.X90E_OFF !== '1') { X90E = require('./x90e/desk').create({ dataDir: DATA, markets: MARKETS, data: (() => { try { return require('./ws/data')(MARKETS); } catch (e) { return null; } })(), notify: x90Notify, log: m => console.log(m) }); /* v2.1.47 JOHN — THE BOOT HERD. On this free box every desk waits ~10 min so the boot is cheap, and then X90 ALL+,
        Top-Down and Wall Street all load 32 markets in the SAME minute: measured live rss 211 -> 217 -> 226 -> 242 in 4 min,
        which was the hand-over that kept restarting the app. They are now spread 3 minutes apart, X90 first, so each load
        finishes before the next begins. */
