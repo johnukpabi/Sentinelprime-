@@ -262,4 +262,5 @@ function main() {
   console.log(`report written: ${OUT}`);
 }
 
-main();
+if (require.main === module) main();
+module.exports = { decide, evaluate, extractRows, loadDataset, PLANS, GRID, DEMO_COST, PURGE, REPLAY_CAP };

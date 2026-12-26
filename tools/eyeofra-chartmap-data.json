@@ -1,0 +1,772 @@
+{
+  "generatedAt": "2026-12-26T09:42:40.625Z",
+  "tool": "tools/eyeofra-chartmap.js",
+  "liveDeploymentAllowed": false,
+  "candidates": [
+    {
+      "id": "EOR-6574852B1D9AE8EB50BC",
+      "symbol": "USOIL",
+      "tf": "1D",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": true,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "reportTrain": {
+        "finals": 23,
+        "wins": 23,
+        "losses": 0,
+        "open": 0,
+        "closed": 23,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1006,
+          "DOUBLE": 0.0762,
+          "TRIPLE": 0.0517
+        },
+        "totalNetR_BASE": 2.3134
+      },
+      "reportTest": {
+        "finals": 14,
+        "wins": 13,
+        "losses": 0,
+        "open": 1,
+        "closed": 13,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1008,
+          "DOUBLE": 0.0766,
+          "TRIPLE": 0.0524
+        },
+        "totalNetR_BASE": 1.3103
+      },
+      "regenerated": {
+        "finals": 14,
+        "wins": 13,
+        "losses": 0,
+        "open": 1,
+        "skips": 0,
+        "closed": 13
+      },
+      "match": true,
+      "trades": [
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2415,
+          "t": 1660017600000,
+          "date": "2022-08-09",
+          "side": "sell",
+          "entry": 90.5,
+          "stop": 109.98554878029915,
+          "targets": [
+            88.0643064024626
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1016,
+            "DOUBLE": 0.0781,
+            "TRIPLE": 0.0547
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "77ecb4a9d3d8e27d4e9ab0222e8a1490b90c79c0624535ef864c4f531b480758"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2465,
+          "t": 1666152000000,
+          "date": "2022-10-19",
+          "side": "buy",
+          "entry": 85.55000305175781,
+          "stop": 70.09643755564629,
+          "targets": [
+            87.48169873877175
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1014,
+            "DOUBLE": 0.0778,
+            "TRIPLE": 0.0542
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "0252c3a6a8c8fe5d0263d7585a9670ed46b5520769f7f94cbcb6bfe60252c275"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2510,
+          "t": 1671685200000,
+          "date": "2022-12-22",
+          "side": "sell",
+          "entry": 77.48999786376953,
+          "stop": 90.95105292767063,
+          "targets": [
+            75.8073659807819
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1013,
+            "DOUBLE": 0.0777,
+            "TRIPLE": 0.054
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "baa89c3026f0bfecf32af2eff5e75ac86b464095361212a6d52935d487bada8c"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2575,
+          "t": 1680062400000,
+          "date": "2023-03-29",
+          "side": "sell",
+          "entry": 72.97000122070312,
+          "stop": 84.97204228429968,
+          "targets": [
+            71.46974608775356
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1013,
+            "DOUBLE": 0.0776,
+            "TRIPLE": 0.0539
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "5477dd344ddcbd9f2cbdd537a5dfca7b086cc8535c8dc54ee0e8d6cf3685e57c"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2660,
+          "t": 1690862400000,
+          "date": "2023-08-01",
+          "side": "sell",
+          "entry": 81.37000274658203,
+          "stop": 89.29358103343105,
+          "targets": [
+            80.37955546072591
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1004,
+            "DOUBLE": 0.0759,
+            "TRIPLE": 0.0513
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "a385ff6cc9e7839e5a547fff96bb8c6cd25cdbbc72f32c9f710f6ddcc952cff2"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2780,
+          "t": 1705986000000,
+          "date": "2024-01-23",
+          "side": "sell",
+          "entry": 74.37000274658203,
+          "stop": 84.47404191884455,
+          "targets": [
+            73.10699785004921
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.101,
+            "DOUBLE": 0.0771,
+            "TRIPLE": 0.0531
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "b9bbd45adf7004fddab52993cb9d63e3e52ce9fd003d74624d7cb8316b7f78b6"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2830,
+          "t": 1712203200000,
+          "date": "2024-04-04",
+          "side": "buy",
+          "entry": 86.58999633789062,
+          "stop": 79.33642684959749,
+          "targets": [
+            87.49669252392727
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1001,
+            "DOUBLE": 0.0752,
+            "TRIPLE": 0.0503
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "41324e14ae353359572e47d651fbf60f855e79a2c771789f52ef4ada9cc85ad7"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 2890,
+          "t": 1719806400000,
+          "date": "2024-07-01",
+          "side": "buy",
+          "entry": 83.37999725341797,
+          "stop": 76.33148135764682,
+          "targets": [
+            84.26106174038937
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1001,
+            "DOUBLE": 0.0753,
+            "TRIPLE": 0.0504
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "ed19ad94318dfa3fc8a7ae9b974ea88196d182bdca88b50599f840f84009538c"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3040,
+          "t": 1738645200000,
+          "date": "2025-02-04",
+          "side": "sell",
+          "entry": 72.69999694824219,
+          "stop": 80.95724585708552,
+          "targets": [
+            71.66784083463676
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1007,
+            "DOUBLE": 0.0765,
+            "TRIPLE": 0.0522
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "74195df515ae44a8d72a30945658b8861709a7a90a7f28cc42aab06792d24a5b"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3055,
+          "t": 1740546000000,
+          "date": "2025-02-26",
+          "side": "sell",
+          "entry": 68.62000274658203,
+          "stop": 75.73521988244039,
+          "targets": [
+            67.73060060459974
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1006,
+            "DOUBLE": 0.0761,
+            "TRIPLE": 0.0517
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "c2476ae07803ea2e44e47546cc524cc946ec65150dd0c23ca9f8a61ac0c80e40"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3185,
+          "t": 1756785600000,
+          "date": "2025-09-02",
+          "side": "buy",
+          "entry": 65.58999633789062,
+          "stop": 59.22875353002423,
+          "targets": [
+            66.38515168887392
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1004,
+            "DOUBLE": 0.0759,
+            "TRIPLE": 0.0513
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "7a674d31db56344db1dc67fa03efa4683bf3c2cb40c9b7ed459eda1ed4f2f9a3"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3195,
+          "t": 1757995200000,
+          "date": "2025-09-16",
+          "side": "buy",
+          "entry": 64.5199966430664,
+          "stop": 58.02428429872833,
+          "targets": [
+            65.33196068610866
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1005,
+            "DOUBLE": 0.076,
+            "TRIPLE": 0.0515
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "2b7c2682a5bafb5510012b261f6309b95a84d7f635e064c5956bb85ef4f8f828"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3245,
+          "t": 1764046800000,
+          "date": "2025-11-25",
+          "side": "sell",
+          "entry": 57.95000076293945,
+          "stop": 64.45353441602967,
+          "targets": [
+            57.13705905630318
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1007,
+            "DOUBLE": 0.0764,
+            "TRIPLE": 0.0522
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "5a991941e90c1ebe48587dc06349636f9a52d3b6485374012a887c6c1422d408"
+        },
+        {
+          "candidateId": "EOR-6574852B1D9AE8EB50BC",
+          "index": 3490,
+          "t": 1794891600000,
+          "date": "2026-11-17",
+          "side": "buy",
+          "entry": 86.01000213623047,
+          "stop": 68.76512381054089,
+          "targets": [
+            88.16561192694166
+          ],
+          "outcome": "OPEN",
+          "grossR": null,
+          "netR": {},
+          "targetHits": [],
+          "planSeal": "0f700db6cf6425160646a15a192e809dc5e11174b19efcb46186a04f54810c74"
+        }
+      ]
+    },
+    {
+      "id": "EOR-343A6E4872776F3F4DDF",
+      "symbol": "USOIL",
+      "tf": "1D",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": false,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "reportTrain": {
+        "finals": 23,
+        "wins": 23,
+        "losses": 0,
+        "open": 0,
+        "closed": 23,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1006,
+          "DOUBLE": 0.0762,
+          "TRIPLE": 0.0517
+        },
+        "totalNetR_BASE": 2.3134
+      },
+      "reportTest": {
+        "finals": 15,
+        "wins": 14,
+        "losses": 0,
+        "open": 1,
+        "closed": 14,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1008,
+          "DOUBLE": 0.0766,
+          "TRIPLE": 0.0524
+        },
+        "totalNetR_BASE": 1.411
+      },
+      "regenerated": {
+        "finals": 15,
+        "wins": 14,
+        "losses": 0,
+        "open": 1,
+        "skips": 0,
+        "closed": 14
+      },
+      "match": true,
+      "trades": [
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2190,
+          "t": 1631764800000,
+          "date": "2021-09-16",
+          "side": "buy",
+          "entry": 72.61000061035156,
+          "stop": 64.6172377247505,
+          "targets": [
+            73.6090959710517
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1007,
+            "DOUBLE": 0.0764,
+            "TRIPLE": 0.052
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "98405485697e0bb7b65fff7310d8a5527682b765e68599ee63d3e218929ec2d8"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2415,
+          "t": 1660017600000,
+          "date": "2022-08-09",
+          "side": "sell",
+          "entry": 90.5,
+          "stop": 109.98554878029915,
+          "targets": [
+            88.0643064024626
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1016,
+            "DOUBLE": 0.0781,
+            "TRIPLE": 0.0547
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "77ecb4a9d3d8e27d4e9ab0222e8a1490b90c79c0624535ef864c4f531b480758"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2465,
+          "t": 1666152000000,
+          "date": "2022-10-19",
+          "side": "buy",
+          "entry": 85.55000305175781,
+          "stop": 70.09643755564629,
+          "targets": [
+            87.48169873877175
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1014,
+            "DOUBLE": 0.0778,
+            "TRIPLE": 0.0542
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "0252c3a6a8c8fe5d0263d7585a9670ed46b5520769f7f94cbcb6bfe60252c275"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2510,
+          "t": 1671685200000,
+          "date": "2022-12-22",
+          "side": "sell",
+          "entry": 77.48999786376953,
+          "stop": 90.95105292767063,
+          "targets": [
+            75.8073659807819
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1013,
+            "DOUBLE": 0.0777,
+            "TRIPLE": 0.054
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "baa89c3026f0bfecf32af2eff5e75ac86b464095361212a6d52935d487bada8c"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2575,
+          "t": 1680062400000,
+          "date": "2023-03-29",
+          "side": "sell",
+          "entry": 72.97000122070312,
+          "stop": 84.97204228429968,
+          "targets": [
+            71.46974608775356
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1013,
+            "DOUBLE": 0.0776,
+            "TRIPLE": 0.0539
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "5477dd344ddcbd9f2cbdd537a5dfca7b086cc8535c8dc54ee0e8d6cf3685e57c"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2660,
+          "t": 1690862400000,
+          "date": "2023-08-01",
+          "side": "sell",
+          "entry": 81.37000274658203,
+          "stop": 89.29358103343105,
+          "targets": [
+            80.37955546072591
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1004,
+            "DOUBLE": 0.0759,
+            "TRIPLE": 0.0513
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "a385ff6cc9e7839e5a547fff96bb8c6cd25cdbbc72f32c9f710f6ddcc952cff2"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2780,
+          "t": 1705986000000,
+          "date": "2024-01-23",
+          "side": "sell",
+          "entry": 74.37000274658203,
+          "stop": 84.47404191884455,
+          "targets": [
+            73.10699785004921
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.101,
+            "DOUBLE": 0.0771,
+            "TRIPLE": 0.0531
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "b9bbd45adf7004fddab52993cb9d63e3e52ce9fd003d74624d7cb8316b7f78b6"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2830,
+          "t": 1712203200000,
+          "date": "2024-04-04",
+          "side": "buy",
+          "entry": 86.58999633789062,
+          "stop": 79.33642684959749,
+          "targets": [
+            87.49669252392727
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1001,
+            "DOUBLE": 0.0752,
+            "TRIPLE": 0.0503
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "41324e14ae353359572e47d651fbf60f855e79a2c771789f52ef4ada9cc85ad7"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 2890,
+          "t": 1719806400000,
+          "date": "2024-07-01",
+          "side": "buy",
+          "entry": 83.37999725341797,
+          "stop": 76.33148135764682,
+          "targets": [
+            84.26106174038937
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1001,
+            "DOUBLE": 0.0753,
+            "TRIPLE": 0.0504
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "ed19ad94318dfa3fc8a7ae9b974ea88196d182bdca88b50599f840f84009538c"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3040,
+          "t": 1738645200000,
+          "date": "2025-02-04",
+          "side": "sell",
+          "entry": 72.69999694824219,
+          "stop": 80.95724585708552,
+          "targets": [
+            71.66784083463676
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1007,
+            "DOUBLE": 0.0765,
+            "TRIPLE": 0.0522
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "74195df515ae44a8d72a30945658b8861709a7a90a7f28cc42aab06792d24a5b"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3055,
+          "t": 1740546000000,
+          "date": "2025-02-26",
+          "side": "sell",
+          "entry": 68.62000274658203,
+          "stop": 75.73521988244039,
+          "targets": [
+            67.73060060459974
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1006,
+            "DOUBLE": 0.0761,
+            "TRIPLE": 0.0517
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "c2476ae07803ea2e44e47546cc524cc946ec65150dd0c23ca9f8a61ac0c80e40"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3185,
+          "t": 1756785600000,
+          "date": "2025-09-02",
+          "side": "buy",
+          "entry": 65.58999633789062,
+          "stop": 59.22875353002423,
+          "targets": [
+            66.38515168887392
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1004,
+            "DOUBLE": 0.0759,
+            "TRIPLE": 0.0513
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "7a674d31db56344db1dc67fa03efa4683bf3c2cb40c9b7ed459eda1ed4f2f9a3"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3195,
+          "t": 1757995200000,
+          "date": "2025-09-16",
+          "side": "buy",
+          "entry": 64.5199966430664,
+          "stop": 58.02428429872833,
+          "targets": [
+            65.33196068610866
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1005,
+            "DOUBLE": 0.076,
+            "TRIPLE": 0.0515
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "2b7c2682a5bafb5510012b261f6309b95a84d7f635e064c5956bb85ef4f8f828"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3245,
+          "t": 1764046800000,
+          "date": "2025-11-25",
+          "side": "sell",
+          "entry": 57.95000076293945,
+          "stop": 64.45353441602967,
+          "targets": [
+            57.13705905630318
+          ],
+          "outcome": "WIN",
+          "grossR": 0.125,
+          "netR": {
+            "BASE": 0.1007,
+            "DOUBLE": 0.0764,
+            "TRIPLE": 0.0522
+          },
+          "targetHits": [
+            0
+          ],
+          "planSeal": "5a991941e90c1ebe48587dc06349636f9a52d3b6485374012a887c6c1422d408"
+        },
+        {
+          "candidateId": "EOR-343A6E4872776F3F4DDF",
+          "index": 3490,
+          "t": 1794891600000,
+          "date": "2026-11-17",
+          "side": "buy",
+          "entry": 86.01000213623047,
+          "stop": 68.76512381054089,
+          "targets": [
+            88.16561192694166
+          ],
+          "outcome": "OPEN",
+          "grossR": null,
+          "netR": {},
+          "targetHits": [],
+          "planSeal": "0f700db6cf6425160646a15a192e809dc5e11174b19efcb46186a04f54810c74"
+        }
+      ]
+    }
+  ]
+}
