@@ -504,7 +504,7 @@ function acceptOwnerEnroll(req, res, url) { const tok = String(url.searchParams.
   const now = Date.now(), a = pruneOwnerEnroll(now), hit = a.find(x => x.h === oenrollHash(tok)); if (!hit) { send(res, 410, { error: 'This owner-device link expired or has already been used. Make a new one on an enrolled owner device.' }); return true; }
   owner.enrollTokens = a; saveDev(); res.writeHead(302, { Location: '/?owner-device=1', 'Cache-Control': 'no-store', 'Set-Cookie': oenrollCk(tok) }); res.end(); return true;
 }
-function redeemOwnerEnroll(req, did) { did = ownDid(did); const tok = cookieOf(req, OENROLL); if (!did || !tok) return false;
+function redeemOwnerEnroll(req, did) { did = ownDid(did); if (!did) return false; if (!owner.odevSet) { const known0 = new Set(owner.mainDids || []); if (!known0.has(did) && known0.size >= 8) return false; known0.add(did); owner.mainDids = [...known0]; owner.odevSet = 1; saveDev(); return true; } /* v2.3.64 fresh-server first-device bootstrap (owner order Dec26, Railway domain migration): callers reach redeem only after ownerOk(password) passed, and odevSet=0 means no device has ever enrolled on THIS install — enroll once instead of deadlocking a migrated domain behind an enroll link only the old server can mint */ const tok = cookieOf(req, OENROLL); if (!tok) return false;
   const now = Date.now(), a = pruneOwnerEnroll(now), hit = a.find(x => x.h === oenrollHash(tok)); if (!hit) return false;
   const known = new Set(owner.mainDids || []); if (!known.has(did) && known.size >= 8) return false;
   known.add(did); owner.mainDids = [...known]; owner.odevSet = 1; owner.enrollTokens = a.filter(x => x !== hit); saveDev(); return true;
