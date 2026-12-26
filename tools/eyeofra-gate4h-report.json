@@ -1,0 +1,751 @@
+{
+  "tool": "tools/eyeofra-gate4h.js",
+  "generatedAt": "2026-12-26T10:54:18.827Z",
+  "liveDeploymentAllowed": false,
+  "method": "frozen hunt100 candidate rules replayed every-bar (no checkpoint sampling) on TRUE OANDA NY-aligned 4H (2015->now, practice fetch, token use-and-delete). Selection data was Yahoo-daily/Binance — out-of-sample across datasets, not a fresh frozen split. Full-run + last-35%-by-time slice reported. POLICY: winRate>=0.98, closed>=40, years>=4, expTRIPLE>0.",
+  "policy": {
+    "minTrades": 40,
+    "minYears": 4,
+    "minOosWinRate": 0.98,
+    "version": "EYE_OF_RA_RESEARCH_GATE_v1",
+    "requiredUniverseLanes": [
+      "forex",
+      "metals",
+      "energy",
+      "indices",
+      "crypto"
+    ],
+    "requiredCosts": [
+      "base",
+      "double",
+      "triple"
+    ],
+    "minTradesPerPrimaryResult": 40,
+    "minOosExpectancyR": 0,
+    "maxProbabilityOfBacktestOverfitting": 0.05,
+    "maxSpaConsistentPValue": 0.05,
+    "requiredReplayAssertions": [
+      "closed_candle_only",
+      "next_decision_availability",
+      "no_future_feature_change",
+      "higher_timeframe_close_alignment",
+      "spread_commission_slippage",
+      "conservative_same_bar_stop_first",
+      "locked_plan_non_repaint",
+      "lifecycle_state_replay"
+    ]
+  },
+  "results": [
+    {
+      "id": "EOR-3822B903642167D964E1",
+      "symbol": "USOIL",
+      "tf": "4H",
+      "source": "oanda-WTICO_USD",
+      "file": "WTICOUSD-4H.json",
+      "bars": 18511,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": true,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt1",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 1
+      },
+      "full": {
+        "finals": 888,
+        "closed": 888,
+        "wins": 689,
+        "losses": 199,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.7759,
+        "expectancyNetR": {
+          "BASE": -0.057,
+          "DOUBLE": -0.084,
+          "TRIPLE": -0.1109
+        }
+      },
+      "sliceLast35": {
+        "finals": 344,
+        "closed": 344,
+        "wins": 271,
+        "losses": 73,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.7878,
+        "expectancyNetR": {
+          "BASE": -0.0422,
+          "DOUBLE": -0.0691,
+          "TRIPLE": -0.096
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 14,
+        "wins": 10,
+        "losses": 3,
+        "open": 1,
+        "closed": 13,
+        "winRate": 0.7692,
+        "expectancyNetR": {
+          "BASE": -0.0627,
+          "DOUBLE": -0.0869,
+          "TRIPLE": -0.1111
+        },
+        "totalNetR_BASE": -0.8147
+      }
+    },
+    {
+      "id": "EOR-E4F439E6A0EE35497E43",
+      "symbol": "USOIL",
+      "tf": "4H",
+      "source": "oanda-WTICO_USD",
+      "file": "WTICOUSD-4H.json",
+      "bars": 18511,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": false,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt1",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 1
+      },
+      "full": {
+        "finals": 889,
+        "closed": 889,
+        "wins": 690,
+        "losses": 199,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.7762,
+        "expectancyNetR": {
+          "BASE": -0.0567,
+          "DOUBLE": -0.0836,
+          "TRIPLE": -0.1106
+        }
+      },
+      "sliceLast35": {
+        "finals": 344,
+        "closed": 344,
+        "wins": 271,
+        "losses": 73,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.7878,
+        "expectancyNetR": {
+          "BASE": -0.0422,
+          "DOUBLE": -0.0691,
+          "TRIPLE": -0.096
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 15,
+        "wins": 11,
+        "losses": 3,
+        "open": 1,
+        "closed": 14,
+        "winRate": 0.7857,
+        "expectancyNetR": {
+          "BASE": -0.0421,
+          "DOUBLE": -0.0663,
+          "TRIPLE": -0.0905
+        },
+        "totalNetR_BASE": -0.589
+      }
+    },
+    {
+      "id": "EOR-13E717F052EA1BCC4D79",
+      "symbol": "NEARUSDT",
+      "tf": "4H",
+      "source": "binance-spot",
+      "file": "NEARUSDT-4H.json",
+      "bars": 13583,
+      "years": 6.2,
+      "from": "2020-10-14",
+      "to": "2026-12-25",
+      "params": {
+        "trend": true,
+        "zoneMax": null,
+        "momentum": true,
+        "dispMin": 0.75,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 1512,
+        "closed": 1510,
+        "wins": 1369,
+        "losses": 141,
+        "open": 2,
+        "skips": 0,
+        "winRate": 0.9066,
+        "expectancyNetR": {
+          "BASE": -0.0041,
+          "DOUBLE": -0.0281,
+          "TRIPLE": -0.0522
+        }
+      },
+      "sliceLast35": {
+        "finals": 556,
+        "closed": 554,
+        "wins": 495,
+        "losses": 59,
+        "open": 2,
+        "skips": 0,
+        "winRate": 0.8935,
+        "expectancyNetR": {
+          "BASE": -0.019,
+          "DOUBLE": -0.0432,
+          "TRIPLE": -0.0674
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 26,
+        "wins": 20,
+        "losses": 6,
+        "open": 0,
+        "closed": 26,
+        "winRate": 0.7692,
+        "expectancyNetR": {
+          "BASE": -0.1589,
+          "DOUBLE": -0.1831,
+          "TRIPLE": -0.2073
+        },
+        "totalNetR_BASE": -4.1303
+      }
+    },
+    {
+      "id": "EOR-7DD6173DC49B2596D899",
+      "symbol": "NEARUSDT",
+      "tf": "4H",
+      "source": "binance-spot",
+      "file": "NEARUSDT-4H.json",
+      "bars": 13583,
+      "years": 6.2,
+      "from": "2020-10-14",
+      "to": "2026-12-25",
+      "params": {
+        "trend": true,
+        "zoneMax": null,
+        "momentum": false,
+        "dispMin": 0.75,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 1512,
+        "closed": 1510,
+        "wins": 1369,
+        "losses": 141,
+        "open": 2,
+        "skips": 0,
+        "winRate": 0.9066,
+        "expectancyNetR": {
+          "BASE": -0.0041,
+          "DOUBLE": -0.0281,
+          "TRIPLE": -0.0522
+        }
+      },
+      "sliceLast35": {
+        "finals": 556,
+        "closed": 554,
+        "wins": 495,
+        "losses": 59,
+        "open": 2,
+        "skips": 0,
+        "winRate": 0.8935,
+        "expectancyNetR": {
+          "BASE": -0.019,
+          "DOUBLE": -0.0432,
+          "TRIPLE": -0.0674
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 26,
+        "wins": 20,
+        "losses": 6,
+        "open": 0,
+        "closed": 26,
+        "winRate": 0.7692,
+        "expectancyNetR": {
+          "BASE": -0.1589,
+          "DOUBLE": -0.1831,
+          "TRIPLE": -0.2073
+        },
+        "totalNetR_BASE": -4.1303
+      }
+    },
+    {
+      "id": "EOR-6574852B1D9AE8EB50BC",
+      "symbol": "USOIL",
+      "tf": "4H",
+      "source": "oanda-WTICO_USD",
+      "file": "WTICOUSD-4H.json",
+      "bars": 18511,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": true,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 888,
+        "closed": 888,
+        "wins": 768,
+        "losses": 120,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.8649,
+        "expectancyNetR": {
+          "BASE": -0.0539,
+          "DOUBLE": -0.0809,
+          "TRIPLE": -0.1078
+        }
+      },
+      "sliceLast35": {
+        "finals": 344,
+        "closed": 344,
+        "wins": 306,
+        "losses": 38,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.8895,
+        "expectancyNetR": {
+          "BASE": -0.0262,
+          "DOUBLE": -0.0531,
+          "TRIPLE": -0.08
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 14,
+        "wins": 13,
+        "losses": 0,
+        "open": 1,
+        "closed": 13,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1008,
+          "DOUBLE": 0.0766,
+          "TRIPLE": 0.0524
+        },
+        "totalNetR_BASE": 1.3103
+      }
+    },
+    {
+      "id": "EOR-343A6E4872776F3F4DDF",
+      "symbol": "USOIL",
+      "tf": "4H",
+      "source": "oanda-WTICO_USD",
+      "file": "WTICOUSD-4H.json",
+      "bars": 18511,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": false,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 889,
+        "closed": 889,
+        "wins": 769,
+        "losses": 120,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.865,
+        "expectancyNetR": {
+          "BASE": -0.0538,
+          "DOUBLE": -0.0807,
+          "TRIPLE": -0.1076
+        }
+      },
+      "sliceLast35": {
+        "finals": 344,
+        "closed": 344,
+        "wins": 306,
+        "losses": 38,
+        "open": 0,
+        "skips": 0,
+        "winRate": 0.8895,
+        "expectancyNetR": {
+          "BASE": -0.0262,
+          "DOUBLE": -0.0531,
+          "TRIPLE": -0.08
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 15,
+        "wins": 14,
+        "losses": 0,
+        "open": 1,
+        "closed": 14,
+        "winRate": 1,
+        "expectancyNetR": {
+          "BASE": 0.1008,
+          "DOUBLE": 0.0766,
+          "TRIPLE": 0.0524
+        },
+        "totalNetR_BASE": 1.411
+      }
+    },
+    {
+      "id": "EOR-E45527FBDE76283CE00F",
+      "symbol": "NZDCAD",
+      "tf": "4H",
+      "source": "oanda-NZD_CAD",
+      "file": "NZDCAD-4H.json",
+      "bars": 18656,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": true,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 948,
+        "closed": 947,
+        "wins": 833,
+        "losses": 114,
+        "open": 1,
+        "skips": 0,
+        "winRate": 0.8796,
+        "expectancyNetR": {
+          "BASE": -0.0497,
+          "DOUBLE": -0.089,
+          "TRIPLE": -0.1282
+        }
+      },
+      "sliceLast35": {
+        "finals": 330,
+        "closed": 329,
+        "wins": 291,
+        "losses": 38,
+        "open": 1,
+        "skips": 0,
+        "winRate": 0.8845,
+        "expectancyNetR": {
+          "BASE": -0.0452,
+          "DOUBLE": -0.0855,
+          "TRIPLE": -0.1258
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 15,
+        "wins": 12,
+        "losses": 3,
+        "open": 0,
+        "closed": 15,
+        "winRate": 0.8,
+        "expectancyNetR": {
+          "BASE": -0.1291,
+          "DOUBLE": -0.1581,
+          "TRIPLE": -0.1872
+        },
+        "totalNetR_BASE": -1.936
+      }
+    },
+    {
+      "id": "EOR-8E883400A97BDE7C6A69",
+      "symbol": "NZDCAD",
+      "tf": "4H",
+      "source": "oanda-NZD_CAD",
+      "file": "NZDCAD-4H.json",
+      "bars": 18656,
+      "years": 11.98,
+      "from": "2015-01-01",
+      "to": "2026-12-24",
+      "params": {
+        "trend": false,
+        "zoneMax": 1,
+        "momentum": false,
+        "dispMin": 0,
+        "accept20": false,
+        "plan": "stop4_tgt0.5",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 0.5
+      },
+      "full": {
+        "finals": 961,
+        "closed": 960,
+        "wins": 843,
+        "losses": 117,
+        "open": 1,
+        "skips": 0,
+        "winRate": 0.8781,
+        "expectancyNetR": {
+          "BASE": -0.0514,
+          "DOUBLE": -0.0907,
+          "TRIPLE": -0.13
+        }
+      },
+      "sliceLast35": {
+        "finals": 338,
+        "closed": 337,
+        "wins": 297,
+        "losses": 40,
+        "open": 1,
+        "skips": 0,
+        "winRate": 0.8813,
+        "expectancyNetR": {
+          "BASE": -0.0489,
+          "DOUBLE": -0.0892,
+          "TRIPLE": -0.1295
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 15,
+        "wins": 12,
+        "losses": 3,
+        "open": 0,
+        "closed": 15,
+        "winRate": 0.8,
+        "expectancyNetR": {
+          "BASE": -0.1291,
+          "DOUBLE": -0.1581,
+          "TRIPLE": -0.1872
+        },
+        "totalNetR_BASE": -1.936
+      }
+    },
+    {
+      "id": "EOR-89DA7D102E94DE5D885A",
+      "symbol": "NEARUSDT",
+      "tf": "4H",
+      "source": "binance-spot",
+      "file": "NEARUSDT-4H.json",
+      "bars": 13583,
+      "years": 6.2,
+      "from": "2020-10-14",
+      "to": "2026-12-25",
+      "params": {
+        "trend": true,
+        "zoneMax": null,
+        "momentum": true,
+        "dispMin": 0.75,
+        "accept20": false,
+        "plan": "stop4_tgt1",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 1
+      },
+      "full": {
+        "finals": 1512,
+        "closed": 1508,
+        "wins": 1244,
+        "losses": 264,
+        "open": 4,
+        "skips": 0,
+        "winRate": 0.8249,
+        "expectancyNetR": {
+          "BASE": 0.0071,
+          "DOUBLE": -0.0169,
+          "TRIPLE": -0.041
+        }
+      },
+      "sliceLast35": {
+        "finals": 556,
+        "closed": 552,
+        "wins": 448,
+        "losses": 104,
+        "open": 4,
+        "skips": 0,
+        "winRate": 0.8116,
+        "expectancyNetR": {
+          "BASE": -0.0097,
+          "DOUBLE": -0.0339,
+          "TRIPLE": -0.058
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 26,
+        "wins": 20,
+        "losses": 6,
+        "open": 0,
+        "closed": 26,
+        "winRate": 0.7692,
+        "expectancyNetR": {
+          "BASE": -0.0627,
+          "DOUBLE": -0.0869,
+          "TRIPLE": -0.1112
+        },
+        "totalNetR_BASE": -1.6303
+      }
+    },
+    {
+      "id": "EOR-835B5724A556AA448C4B",
+      "symbol": "NEARUSDT",
+      "tf": "4H",
+      "source": "binance-spot",
+      "file": "NEARUSDT-4H.json",
+      "bars": 13583,
+      "years": 6.2,
+      "from": "2020-10-14",
+      "to": "2026-12-25",
+      "params": {
+        "trend": true,
+        "zoneMax": null,
+        "momentum": false,
+        "dispMin": 0.75,
+        "accept20": false,
+        "plan": "stop4_tgt1",
+        "stopMult": 4,
+        "kind": "single",
+        "mult": 1
+      },
+      "full": {
+        "finals": 1512,
+        "closed": 1508,
+        "wins": 1244,
+        "losses": 264,
+        "open": 4,
+        "skips": 0,
+        "winRate": 0.8249,
+        "expectancyNetR": {
+          "BASE": 0.0071,
+          "DOUBLE": -0.0169,
+          "TRIPLE": -0.041
+        }
+      },
+      "sliceLast35": {
+        "finals": 556,
+        "closed": 552,
+        "wins": 448,
+        "losses": 104,
+        "open": 4,
+        "skips": 0,
+        "winRate": 0.8116,
+        "expectancyNetR": {
+          "BASE": -0.0097,
+          "DOUBLE": -0.0339,
+          "TRIPLE": -0.058
+        }
+      },
+      "checks": {
+        "fullWin98": false,
+        "fullTrades40": true,
+        "years4": true,
+        "fullTriplePos": false
+      },
+      "verdict": "FAIL",
+      "hunt100Test": {
+        "finals": 26,
+        "wins": 20,
+        "losses": 6,
+        "open": 0,
+        "closed": 26,
+        "winRate": 0.7692,
+        "expectancyNetR": {
+          "BASE": -0.0627,
+          "DOUBLE": -0.0869,
+          "TRIPLE": -0.1112
+        },
+        "totalNetR_BASE": -1.6303
+      }
+    }
+  ],
+  "passed": []
+}

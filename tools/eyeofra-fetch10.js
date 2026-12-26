@@ -117,7 +117,7 @@ async function oandaFull(id) {
   const out = [];
   let cursor = from;
   for (;;) {
-    const j = await getJson(`${host}/v3/instruments/${id}/candles?granularity=H4&price=M&from=${encodeURIComponent(cursor)}`, H);
+    const j = await getJson(`${host}/v3/instruments/${id}/candles?granularity=H4&price=M&count=5000&from=${encodeURIComponent(cursor)}`, H);
     const candles = (j && j.candles) || [];
     if (!candles.length) break;
     for (const c of candles) if (c.complete) out.push({ t: Date.parse(c.time), o: +c.mid.o, h: +c.mid.h, l: +c.mid.l, c: +c.mid.c, complete: true });
