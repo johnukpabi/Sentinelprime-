@@ -1,6 +1,6 @@
 // SENTINEL FX PRIME by Greg Ballerz (GB_FX) — 4-agent signal desk server (28 forex pairs + gold + silver, OANDA).
 const http = require('http'), fs = require('fs'), path = require('path');
-try { const _otf = path.join(__dirname, 'data', 'oanda-token.txt'); if (fs.existsSync(_otf)) { const _ot = fs.readFileSync(_otf, 'utf8').trim(); if (_ot) process.env.OANDA_API_TOKEN = _ot; } } catch (_e) {} /* v2.2.89 OANDA token file override: the panel-env token returned HTTP 401 on Dec19 (OBSIDIAN98 dead + Top-Down down to BTC/ETH only); data/oanda-token.txt (owner's fresh practice token) wins over env */
+try { const _otf = path.join(__dirname, 'data', 'oanda-token.txt'); if (fs.existsSync(_otf)) { const _ot = fs.readFileSync(_otf, 'utf8').trim(); if (_ot) { process.env.OANDA_API_TOKEN = _ot; if (!process.env.OANDA_ENV) process.env.OANDA_ENV = 'practice'; } } } catch (_e) {} /* v2.2.89 OANDA token file override: the panel-env token returned HTTP 401 on Dec19 (OBSIDIAN98 dead + Top-Down down to BTC/ETH only); data/oanda-token.txt (owner's fresh practice token) wins over env; token file is the practice token, so it defaults OANDA_ENV=practice when unset */
 /* v2.0.82 Alwaysdata fix: the launcher's 120 MB heap was too small, so the app re-launched itself with a roomier one.
    v2.1.40 tried to size that heap from the box (cgroup) — but this host has NO cgroup and NO ulimit: it reports the
    shared machine's memory (128,664 MB), so the heap came out at the 224 MB ceiling and the child died near 200 MB,
