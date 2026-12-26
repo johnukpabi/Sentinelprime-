@@ -1,0 +1,19 @@
+# Sentinel Prime — Render Blueprint (free web service, no credit card).
+# Deploys from GitHub main on every push (autoDeploy). Plan stays FREE:
+# sleeps after 15 idle minutes, wakes ~1 min on next visit; 750 free
+# instance-hours/workspace/month. Secrets (OANDA token) are set in the
+# Render dashboard Environment tab — never in this file, never in git.
+services:
+  - type: web
+    name: sentinel-prime
+    runtime: node
+    plan: free
+    buildCommand: node --check src/server.js
+    startCommand: node --max-old-space-size=320 src/server.js
+    healthCheckPath: /
+    envVars:
+      - key: PRIME_LITE
+        value: "1"
+      - key: X90E_OFF
+        value: "1"
+      # Set manually in dashboard: OANDA_API_TOKEN, OANDA_ENV=practice

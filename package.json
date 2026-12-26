@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-prime",
+  "version": "2.3.60",
+  "private": true,
+  "description": "Sentinel FX Prime — Node server (zero dependencies, builtins only)",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
