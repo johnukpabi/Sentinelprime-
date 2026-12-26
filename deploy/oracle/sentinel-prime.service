@@ -1,0 +1,20 @@
+[Unit]
+Description=Sentinel FX Prime (Oracle Always Free VM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/sentinel-prime
+Environment=PORT=3000
+Environment=IP=0.0.0.0
+Environment=PRIME_LITE=1
+Environment=X90E_OFF=1
+EnvironmentFile=-/home/ubuntu/sentinel-prime/.env
+ExecStart=/usr/bin/node --max-old-space-size=512 src/server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
