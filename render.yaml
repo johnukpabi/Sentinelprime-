@@ -12,8 +12,11 @@ services:
     startCommand: node --max-old-space-size=320 src/server.js
     healthCheckPath: /
     envVars:
+      - key: PRIME_STAY_ON_RENDER
+        value: "1"
       - key: PRIME_LITE
         value: "1"
       - key: X90E_OFF
         value: "1"
+      # PRIME_STAY_ON_RENDER=1 disables the retired "moved" page branch (src/server.js: RENDER env -> moved page only).
       # Set manually in dashboard: OANDA_API_TOKEN, OANDA_ENV=practice
