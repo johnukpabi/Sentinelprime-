@@ -30,10 +30,20 @@ for (const s of REPORT.symbols) for (const r of s.results || []) {
   if (r.mode === 'conf' && r.closed >= 20 && r.expTRIPLE != null && r.expTRIPLE > 0) confEdge++;
 }
 
+let club = [], clubTotal = 0, club20plus = 0, candidatesTested = 0;
+try {
+  const hp = JSON.parse(fs.readFileSync(path.join(TOOLS, 'eyeofra-huntpattern-report.json'), 'utf8'));
+  clubTotal = (hp.hundredPercentClub || []).length;
+  club20plus = hp.club20plus || 0;
+  candidatesTested = hp.candidatesTested || 0;
+  club = (hp.hundredPercentClub || []).slice(0, 8).map((c) => ({ symbol: c.symbol, tf: c.tf, pattern: c.pattern, mode: c.mode, planR: c.planR, testClosed: c.testClosed, testExpTRIPLE: c.testExpTRIPLE, trainWin: c.trainWin }));
+} catch (e) { /* 100% hunt sheet not baked yet — the Eye page hides the club card */ }
+
 const data = {
   tool: 'tools/eyeofra-ui-data.js',
   generatedAt: REPORT.generatedAt,
   liveDeploymentAllowed: false,
+  club, clubTotal, club20plus, candidatesTested,
   symbolsTested: REPORT.symbols.length,
   confEdgeCombos: confEdge,
   candidate: {

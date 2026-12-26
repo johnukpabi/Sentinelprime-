@@ -199,6 +199,10 @@
       var ex = r.expTRIPLE == null ? '—' : (r.expTRIPLE >= 0 ? '+' : '') + r.expTRIPLE.toFixed(3) + 'R';
       return '<div class="' + (i === 0 ? 'best' : '') + '"><i>' + (IC[r.pattern] || '👁️') + '</i><b>' + esc(pretty(r.pattern)) + ' · ' + esc(r.mode.toUpperCase()) + '</b><em>' + win + '</em><small>EXPECTANCY ' + ex + ' TRIPLE COST · n=' + r.closed + '</small><span>' + esc(r.sym) + ' ' + esc(r.tf) + ' · candle-by-candle, sealed 1R plans</span></div>';
     }).join('') + '</div>';
+    if (D.club && D.club.length) h += '<div class="gt-card"><div class="hd">🏆 THE 100.00% CLUB · FROZEN TEST</div><div class="sub">' + D.clubTotal + ' combos at 100.00% win on untouched test data (' + D.candidatesTested + ' tried, ' + D.club20plus + ' with 20+ test trades) · biggest test samples · research only — the strict gate still decides live trading.</div><div class="eye-ck">' + D.club.slice(0, 6).map(function (c) {
+      var ex2 = c.testExpTRIPLE == null ? '—' : (c.testExpTRIPLE >= 0 ? '+' : '') + (+c.testExpTRIPLE).toFixed(3) + 'R';
+      return '<div><b>' + esc(c.symbol) + ' ' + esc(c.tf) + ' · ' + esc(pretty(c.pattern)) + ' ' + esc(String(c.mode).toUpperCase()) + ' ' + c.planR + 'R</b><span class="ok">' + c.testClosed + '/' + c.testClosed + ' test · exp TRIPLE ' + ex2 + '</span></div>';
+    }).join('') + '</div></div>';
     h += '<div class="gt-card"><div class="hd">🏆 THE FROZEN 100% RULE — EVERY-BAR TRUTH</div><div class="sub">USOIL 1D · zone-distance rule frozen from the 40-year hunt (13/13 = 100% on its purged test split). Replayed on EVERY bar candle-by-candle over the whole history:</div>' +
       '<div class="eye-ck"><div><b>All-history sequential</b><span>151 trades · 140 won · 11 lost</span></div>' +
       '<div><b>Win rate</b><span class="ok">92.7%</span></div>' +
