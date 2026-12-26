@@ -1,0 +1,752 @@
+{
+  "BTCUSDT": {
+    "appSym": "BTCUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 20491,
+    "years": 9.36,
+    "from": "2017-08-17",
+    "to": "2026-12-25",
+    "file": "BTCUSDT-4H.json"
+  },
+  "ETHUSDT": {
+    "appSym": "ETHUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 20491,
+    "years": 9.36,
+    "from": "2017-08-17",
+    "to": "2026-12-25",
+    "file": "ETHUSDT-4H.json"
+  },
+  "SOLUSDT": {
+    "appSym": "SOLUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 13967,
+    "years": 6.37,
+    "from": "2020-08-11",
+    "to": "2026-12-25",
+    "file": "SOLUSDT-4H.json"
+  },
+  "XRPUSDT": {
+    "appSym": "XRPUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 18937,
+    "years": 8.64,
+    "from": "2018-05-04",
+    "to": "2026-12-25",
+    "file": "XRPUSDT-4H.json"
+  },
+  "BNBUSDT": {
+    "appSym": "BNBUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 20006,
+    "years": 9.14,
+    "from": "2017-11-06",
+    "to": "2026-12-25",
+    "file": "BNBUSDT-4H.json"
+  },
+  "ADAUSDT": {
+    "appSym": "ADAUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 19040,
+    "years": 8.69,
+    "from": "2018-04-17",
+    "to": "2026-12-25",
+    "file": "ADAUSDT-4H.json"
+  },
+  "LTCUSDT": {
+    "appSym": "LTCUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 19784,
+    "years": 9.03,
+    "from": "2017-12-13",
+    "to": "2026-12-25",
+    "file": "LTCUSDT-4H.json"
+  },
+  "BCHUSDT": {
+    "appSym": "BCHUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 15507,
+    "years": 7.08,
+    "from": "2019-11-28",
+    "to": "2026-12-25",
+    "file": "BCHUSDT-4H.json"
+  },
+  "TRXUSDT": {
+    "appSym": "TRXUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 18709,
+    "years": 8.54,
+    "from": "2018-06-11",
+    "to": "2026-12-25",
+    "file": "TRXUSDT-4H.json"
+  },
+  "ETCUSDT": {
+    "appSym": "ETCUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 18705,
+    "years": 8.54,
+    "from": "2018-06-12",
+    "to": "2026-12-25",
+    "file": "ETCUSDT-4H.json"
+  },
+  "XLMUSDT": {
+    "appSym": "XLMUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 18775,
+    "years": 8.57,
+    "from": "2018-05-31",
+    "to": "2026-12-25",
+    "file": "XLMUSDT-4H.json"
+  },
+  "LINKUSDT": {
+    "appSym": "LINKUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 17399,
+    "years": 7.94,
+    "from": "2019-01-16",
+    "to": "2026-12-25",
+    "file": "LINKUSDT-4H.json"
+  },
+  "DOGEUSDT": {
+    "appSym": "DOGEUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 16381,
+    "years": 7.48,
+    "from": "2019-07-05",
+    "to": "2026-12-25",
+    "file": "DOGEUSDT-4H.json"
+  },
+  "ATOMUSDT": {
+    "appSym": "ATOMUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 16783,
+    "years": 7.66,
+    "from": "2019-04-29",
+    "to": "2026-12-25",
+    "file": "ATOMUSDT-4H.json"
+  },
+  "DOTUSDT": {
+    "appSym": "DOTUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 13921,
+    "years": 6.35,
+    "from": "2020-08-18",
+    "to": "2026-12-25",
+    "file": "DOTUSDT-4H.json"
+  },
+  "AVAXUSDT": {
+    "appSym": "AVAXUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 13715,
+    "years": 6.26,
+    "from": "2020-09-22",
+    "to": "2026-12-25",
+    "file": "AVAXUSDT-4H.json"
+  },
+  "UNIUSDT": {
+    "appSym": "UNIUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 13746,
+    "years": 6.27,
+    "from": "2020-09-17",
+    "to": "2026-12-25",
+    "file": "UNIUSDT-4H.json"
+  },
+  "NEARUSDT": {
+    "appSym": "NEARUSD",
+    "timeframe": "4H",
+    "source": "binance-spot",
+    "bars": 13583,
+    "years": 6.2,
+    "from": "2020-10-14",
+    "to": "2026-12-25",
+    "file": "NEARUSDT-4H.json"
+  },
+  "EURUSD": {
+    "appSym": "EURUSD",
+    "timeframe": "1D",
+    "source": "yahoo-EURUSD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURUSD-1D.json"
+  },
+  "GBPUSD": {
+    "appSym": "GBPUSD",
+    "timeframe": "1D",
+    "source": "yahoo-GBPUSD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPUSD-1D.json"
+  },
+  "USDJPY": {
+    "appSym": "USDJPY",
+    "timeframe": "1D",
+    "source": "yahoo-USDJPY=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDJPY-1D.json"
+  },
+  "AUDUSD": {
+    "appSym": "AUDUSD",
+    "timeframe": "1D",
+    "source": "yahoo-AUDUSD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "AUDUSD-1D.json"
+  },
+  "USDCAD": {
+    "appSym": "USDCAD",
+    "timeframe": "1D",
+    "source": "yahoo-USDCAD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDCAD-1D.json"
+  },
+  "USDCHF": {
+    "appSym": "USDCHF",
+    "timeframe": "1D",
+    "source": "yahoo-USDCHF=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDCHF-1D.json"
+  },
+  "NZDUSD": {
+    "appSym": "NZDUSD",
+    "timeframe": "1D",
+    "source": "yahoo-NZDUSD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "NZDUSD-1D.json"
+  },
+  "EURGBP": {
+    "appSym": "EURGBP",
+    "timeframe": "1D",
+    "source": "yahoo-EURGBP=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURGBP-1D.json"
+  },
+  "EURJPY": {
+    "appSym": "EURJPY",
+    "timeframe": "1D",
+    "source": "yahoo-EURJPY=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURJPY-1D.json"
+  },
+  "GBPJPY": {
+    "appSym": "GBPJPY",
+    "timeframe": "1D",
+    "source": "yahoo-GBPJPY=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPJPY-1D.json"
+  },
+  "AUDJPY": {
+    "appSym": "AUDJPY",
+    "timeframe": "1D",
+    "source": "yahoo-AUDJPY=X",
+    "bars": 3642,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "AUDJPY-1D.json"
+  },
+  "CADJPY": {
+    "appSym": "CADJPY",
+    "timeframe": "1D",
+    "source": "yahoo-CADJPY=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "CADJPY-1D.json"
+  },
+  "CHFJPY": {
+    "appSym": "CHFJPY",
+    "timeframe": "1D",
+    "source": "yahoo-CHFJPY=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "CHFJPY-1D.json"
+  },
+  "NZDJPY": {
+    "appSym": "NZDJPY",
+    "timeframe": "1D",
+    "source": "yahoo-NZDJPY=X",
+    "bars": 3640,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "NZDJPY-1D.json"
+  },
+  "EURAUD": {
+    "appSym": "EURAUD",
+    "timeframe": "1D",
+    "source": "yahoo-EURAUD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURAUD-1D.json"
+  },
+  "EURCAD": {
+    "appSym": "EURCAD",
+    "timeframe": "1D",
+    "source": "yahoo-EURCAD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURCAD-1D.json"
+  },
+  "EURCHF": {
+    "appSym": "EURCHF",
+    "timeframe": "1D",
+    "source": "yahoo-EURCHF=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURCHF-1D.json"
+  },
+  "GBPCAD": {
+    "appSym": "GBPCAD",
+    "timeframe": "1D",
+    "source": "yahoo-GBPCAD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPCAD-1D.json"
+  },
+  "GBPCHF": {
+    "appSym": "GBPCHF",
+    "timeframe": "1D",
+    "source": "yahoo-GBPCHF=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPCHF-1D.json"
+  },
+  "AUDCAD": {
+    "appSym": "AUDCAD",
+    "timeframe": "1D",
+    "source": "yahoo-AUDCAD=X",
+    "bars": 3643,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "AUDCAD-1D.json"
+  },
+  "AUDCHF": {
+    "appSym": "AUDCHF",
+    "timeframe": "1D",
+    "source": "yahoo-AUDCHF=X",
+    "bars": 3643,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "AUDCHF-1D.json"
+  },
+  "AUDNZD": {
+    "appSym": "AUDNZD",
+    "timeframe": "1D",
+    "source": "yahoo-AUDNZD=X",
+    "bars": 3642,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "AUDNZD-1D.json"
+  },
+  "NZDCAD": {
+    "appSym": "NZDCAD",
+    "timeframe": "1D",
+    "source": "yahoo-NZDCAD=X",
+    "bars": 3640,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "NZDCAD-1D.json"
+  },
+  "NZDCHF": {
+    "appSym": "NZDCHF",
+    "timeframe": "1D",
+    "source": "yahoo-NZDCHF=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "NZDCHF-1D.json"
+  },
+  "CADCHF": {
+    "appSym": "CADCHF",
+    "timeframe": "1D",
+    "source": "yahoo-CADCHF=X",
+    "bars": 3642,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "CADCHF-1D.json"
+  },
+  "USDSGD": {
+    "appSym": "USDSGD",
+    "timeframe": "1D",
+    "source": "yahoo-USDSGD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDSGD-1D.json"
+  },
+  "XAUUSD": {
+    "appSym": "XAUUSD",
+    "timeframe": "1D",
+    "source": "yahoo-GC=F",
+    "bars": 3517,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "XAUUSD-1D.json"
+  },
+  "XAGUSD": {
+    "appSym": "XAGUSD",
+    "timeframe": "1D",
+    "source": "yahoo-SI=F",
+    "bars": 3516,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "XAGUSD-1D.json"
+  },
+  "USOIL": {
+    "appSym": "USOIL",
+    "timeframe": "1D",
+    "source": "yahoo-CL=F",
+    "bars": 3517,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "USOIL-1D.json"
+  },
+  "UKOIL": {
+    "appSym": "UKOIL",
+    "timeframe": "1D",
+    "source": "yahoo-BZ=F",
+    "bars": 3507,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "UKOIL-1D.json"
+  },
+  "EURNZD": {
+    "appSym": "EURNZD",
+    "timeframe": "1D",
+    "source": "yahoo-EURNZD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURNZD-1D.json"
+  },
+  "GBPAUD": {
+    "appSym": "GBPAUD",
+    "timeframe": "1D",
+    "source": "yahoo-GBPAUD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPAUD-1D.json"
+  },
+  "GBPNZD": {
+    "appSym": "GBPNZD",
+    "timeframe": "1D",
+    "source": "yahoo-GBPNZD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPNZD-1D.json"
+  },
+  "EURSGD": {
+    "appSym": "EURSGD",
+    "timeframe": "1D",
+    "source": "yahoo-EURSGD=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURSGD-1D.json"
+  },
+  "USDNOK": {
+    "appSym": "USDNOK",
+    "timeframe": "1D",
+    "source": "yahoo-USDNOK=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDNOK-1D.json"
+  },
+  "USDSEK": {
+    "appSym": "USDSEK",
+    "timeframe": "1D",
+    "source": "yahoo-USDSEK=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDSEK-1D.json"
+  },
+  "EURNOK": {
+    "appSym": "EURNOK",
+    "timeframe": "1D",
+    "source": "yahoo-EURNOK=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURNOK-1D.json"
+  },
+  "EURSEK": {
+    "appSym": "EURSEK",
+    "timeframe": "1D",
+    "source": "yahoo-EURSEK=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURSEK-1D.json"
+  },
+  "EURPLN": {
+    "appSym": "EURPLN",
+    "timeframe": "1D",
+    "source": "yahoo-EURPLN=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "EURPLN-1D.json"
+  },
+  "USDZAR": {
+    "appSym": "USDZAR",
+    "timeframe": "1D",
+    "source": "yahoo-USDZAR=X",
+    "bars": 3638,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDZAR-1D.json"
+  },
+  "USDMXN": {
+    "appSym": "USDMXN",
+    "timeframe": "1D",
+    "source": "yahoo-USDMXN=X",
+    "bars": 3642,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDMXN-1D.json"
+  },
+  "US30": {
+    "appSym": "US30",
+    "timeframe": "1D",
+    "source": "yahoo-^DJI",
+    "bars": 3517,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "US30-1D.json"
+  },
+  "NAS100": {
+    "appSym": "NAS100",
+    "timeframe": "1D",
+    "source": "yahoo-^NDX",
+    "bars": 3517,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "NAS100-1D.json"
+  },
+  "SPX500": {
+    "appSym": "SPX500",
+    "timeframe": "1D",
+    "source": "yahoo-^GSPC",
+    "bars": 3517,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "SPX500-1D.json"
+  },
+  "GER40": {
+    "appSym": "GER40",
+    "timeframe": "1D",
+    "source": "yahoo-^GDAXI",
+    "bars": 3545,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-23",
+    "file": "GER40-1D.json"
+  },
+  "UK100": {
+    "appSym": "UK100",
+    "timeframe": "1D",
+    "source": "yahoo-^FTSE",
+    "bars": 3534,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "UK100-1D.json"
+  },
+  "JP225": {
+    "appSym": "JP225",
+    "timeframe": "1D",
+    "source": "yahoo-^N225",
+    "bars": 3416,
+    "years": 13.97,
+    "from": "2013-01-04",
+    "to": "2026-12-25",
+    "file": "JP225-1D.json"
+  },
+  "XPTUSD": {
+    "appSym": "XPTUSD",
+    "timeframe": "1D",
+    "source": "yahoo-PL=F",
+    "bars": 3515,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "XPTUSD-1D.json"
+  },
+  "XPDUSD": {
+    "appSym": "XPDUSD",
+    "timeframe": "1D",
+    "source": "yahoo-PA=F",
+    "bars": 3514,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "XPDUSD-1D.json"
+  },
+  "XCUUSD": {
+    "appSym": "XCUUSD",
+    "timeframe": "1D",
+    "source": "yahoo-HG=F",
+    "bars": 3517,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "XCUUSD-1D.json"
+  },
+  "NATGAS": {
+    "appSym": "NATGAS",
+    "timeframe": "1D",
+    "source": "yahoo-NG=F",
+    "bars": 3518,
+    "years": 13.98,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "NATGAS-1D.json"
+  },
+  "USDTRY": {
+    "appSym": "USDTRY",
+    "timeframe": "1D",
+    "source": "yahoo-USDTRY=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDTRY-1D.json"
+  },
+  "USDHKD": {
+    "appSym": "USDHKD",
+    "timeframe": "1D",
+    "source": "yahoo-USDHKD=X",
+    "bars": 3639,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "USDHKD-1D.json"
+  },
+  "GBPSEK": {
+    "appSym": "GBPSEK",
+    "timeframe": "1D",
+    "source": "yahoo-GBPSEK=X",
+    "bars": 3641,
+    "years": 13.98,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "GBPSEK-1D.json"
+  },
+  "RUSSELL2000": {
+    "appSym": "RUSSELL2000",
+    "timeframe": "1D",
+    "source": "yahoo-^RUT",
+    "bars": 3517,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "RUSSELL2000-1D.json"
+  },
+  "HANGSENG": {
+    "appSym": "HANGSENG",
+    "timeframe": "1D",
+    "source": "yahoo-^HSI",
+    "bars": 3440,
+    "years": 13.97,
+    "from": "2013-01-02",
+    "to": "2026-12-24",
+    "file": "HANGSENG-1D.json"
+  },
+  "ASX200": {
+    "appSym": "ASX200",
+    "timeframe": "1D",
+    "source": "yahoo-^AXJO",
+    "bars": 3539,
+    "years": 13.97,
+    "from": "2013-01-01",
+    "to": "2026-12-24",
+    "file": "ASX200-1D.json"
+  }
+}
