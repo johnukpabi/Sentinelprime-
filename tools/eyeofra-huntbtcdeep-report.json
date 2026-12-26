@@ -1,0 +1,4143 @@
+{
+  "tool": "tools/eyeofra-huntbtcdeep.js",
+  "generatedAt": "2026-12-26T19:24:42.039Z",
+  "liveDeploymentAllowed": false,
+  "method": "BTC DEEP hunt (advanced2 detectors: VWAP-reversion, CVD divergence, Ichimoku cloud breakout, squeeze breakout, Donchian breakout; cross-family consensus2/3 same-bar voting across pattern/new-family/advanced sources; confSession killzone stack 07-10+13-17 UTC): research-based advanced detectors (src/lib/eyeofra/advanced.js: ICT BOS/CHoCH, order-block mitigation, equal-liquidity raids, Wyckoff springs/upthrusts, double tops/bottoms, head & shoulders, triangle breakouts, hidden RSI divergence, OBV divergence, volume-climax reversals) + 12 core patterns + harmonics/divergence/liquidity/FVG, modes incl new confLoc (premium/discount), confSqueeze (BB/KC squeeze release), confER (Kaufman efficiency>=0.3), confVol (no climax exhaustion), confTrend/confRange, x plan 0.5R/1R, on BTCUSDT Binance WITH volume 1H/4H + aggregated 1D (2017->now). Validations: frozen 65/35 + 50/50 + 4-era WF pooled, purge 50, shared bounded-slice replay cache. Perfect = WF-pooled 100% by pooled n; Top-1 verified delta = best WF-pooled win at n>=20 expTRIPLE>0. Candidates tested = 3082. Gate unchanged.",
+  "candidatesTested": 3082,
+  "symbol": "BTCUSDT",
+  "timeframes": [
+    "1H",
+    "4H",
+    "1D"
+  ],
+  "datasets": [
+    {
+      "tf": "1H",
+      "bars": 81918,
+      "from": "2017-08-17",
+      "to": "2026-12-26",
+      "patEvents": 32700,
+      "newEvents": 26316,
+      "advEvents": 12098,
+      "adv2Events": 19661,
+      "cons2": 16615,
+      "cons3": 1996
+    },
+    {
+      "tf": "4H",
+      "bars": 20495,
+      "from": "2017-08-17",
+      "to": "2026-12-26",
+      "patEvents": 7827,
+      "newEvents": 6707,
+      "advEvents": 2985,
+      "adv2Events": 5269,
+      "cons2": 4245,
+      "cons3": 448
+    },
+    {
+      "tf": "1D",
+      "bars": 3419,
+      "from": "2017-08-17",
+      "to": "2026-12-26",
+      "patEvents": 1269,
+      "newEvents": 1250,
+      "advEvents": 484,
+      "adv2Events": 898,
+      "cons2": 768,
+      "cons3": 71
+    }
+  ],
+  "championWF": {
+    "tf": "4H",
+    "kind": "fvgTouchBearish",
+    "family": "fvg",
+    "mode": "confSession",
+    "planR": 0.5,
+    "train65Win": 0.64,
+    "train65Closed": 25,
+    "test65Closed": 10,
+    "test65Win": 0.9,
+    "test65ExpTRIPLE": 0.1362,
+    "test50Closed": 16,
+    "test50Win": 0.8125,
+    "test50ExpTRIPLE": -0.022,
+    "wfClosed": 20,
+    "wfWin": 0.85,
+    "wfExpTRIPLE": 0.0703,
+    "wfExpBASE": 0.2068,
+    "wfFolds": [
+      {
+        "win": 1,
+        "n": 8,
+        "expTRIPLE": 0.3479
+      },
+      {
+        "win": 0.3333,
+        "n": 3,
+        "expTRIPLE": -0.9179
+      },
+      {
+        "win": 0.6667,
+        "n": 3,
+        "expTRIPLE": -0.1937
+      },
+      {
+        "win": 1,
+        "n": 6,
+        "expTRIPLE": 0.3264
+      }
+    ],
+    "split65At": "2023-09-18"
+  },
+  "championWFMinN": 20,
+  "championPerfect": {
+    "tf": "1D",
+    "kind": "fvgTouchBullish",
+    "family": "fvg",
+    "mode": "conf",
+    "planR": 0.5,
+    "train65Win": 0.9091,
+    "train65Closed": 11,
+    "test65Closed": 7,
+    "test65Win": 1,
+    "test65ExpTRIPLE": 0.3048,
+    "test50Closed": 8,
+    "test50Win": 1,
+    "test50ExpTRIPLE": 0.2956,
+    "wfClosed": 9,
+    "wfWin": 1,
+    "wfExpTRIPLE": 0.3337,
+    "wfExpBASE": 0.4446,
+    "wfFolds": [
+      {
+        "win": 1,
+        "n": 4,
+        "expTRIPLE": 0.37
+      },
+      {
+        "win": 1,
+        "n": 1,
+        "expTRIPLE": 0.2309
+      },
+      {
+        "win": 1,
+        "n": 2,
+        "expTRIPLE": 0.2924
+      },
+      {
+        "win": 1,
+        "n": 2,
+        "expTRIPLE": 0.3537
+      }
+    ],
+    "split65At": "2023-09-17"
+  },
+  "perfectWF": [
+    {
+      "tf": "1D",
+      "kind": "fvgTouchBullish",
+      "family": "fvg",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.9091,
+      "train65Closed": 11,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.3048,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2956,
+      "wfClosed": 9,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3337,
+      "wfExpBASE": 0.4446,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.37
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2309
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2924
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3537
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "bosBearish",
+      "family": "ict",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.875,
+      "train65Closed": 8,
+      "test65Closed": 4,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.306,
+      "test50Closed": 6,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2963,
+      "wfClosed": 9,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2995,
+      "wfExpBASE": 0.4332,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.306
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2768
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.303
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3091
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confStoch",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confVol",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confWide",
+      "planR": 0.5,
+      "train65Win": null,
+      "train65Closed": 0,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4018,
+      "test50Closed": 7,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.4018,
+      "wfClosed": 7,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.4018,
+      "wfExpBASE": 0.4673,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.3916
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.8333,
+      "train65Closed": 12,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.3998,
+      "wfClosed": 7,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3998,
+      "wfExpBASE": 0.4666,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3963
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confStoch",
+      "planR": 0.5,
+      "train65Win": 0.8333,
+      "train65Closed": 12,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.3998,
+      "wfClosed": 7,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3998,
+      "wfExpBASE": 0.4666,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3963
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 0.9091,
+      "train65Closed": 11,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.3998,
+      "wfClosed": 7,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3998,
+      "wfExpBASE": 0.4666,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3963
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "springBullish",
+      "family": "wyckoff",
+      "mode": "confTrend",
+      "planR": 1,
+      "train65Win": 0.6667,
+      "train65Closed": 3,
+      "test65Closed": 4,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7406,
+      "test50Closed": 5,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.7394,
+      "wfClosed": 6,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.7521,
+      "wfExpBASE": 0.9174,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.8157
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.7445
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.7318
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "bosBullish",
+      "family": "ict",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.7143,
+      "train65Closed": 7,
+      "test65Closed": 5,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.382,
+      "test50Closed": 6,
+      "test50Win": 0.8333,
+      "test50ExpTRIPLE": 0.1256,
+      "wfClosed": 6,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3759,
+      "wfExpBASE": 0.4586,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3321
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.3893
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4234
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1H",
+      "kind": "triangleBreakBullish",
+      "family": "geom",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.3333,
+      "train65Closed": 6,
+      "test65Closed": 4,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2825,
+      "test50Closed": 6,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2877,
+      "wfClosed": 6,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2877,
+      "wfExpBASE": 0.4292,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2981
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.2825
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "springBullish",
+      "family": "wyckoff",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 3,
+      "test65Closed": 4,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2406,
+      "test50Closed": 5,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2394,
+      "wfClosed": 6,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2521,
+      "wfExpBASE": 0.4174,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3157
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.2445
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2318
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "doubleBottomBullish",
+      "family": "geom",
+      "mode": "confRange",
+      "planR": 1,
+      "train65Win": 0.75,
+      "train65Closed": 4,
+      "test65Closed": 3,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7502,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.7721,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.7568,
+      "wfExpBASE": 0.9189,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.6952
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.8378
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7475
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.7516
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 1,
+      "train65Win": 0.3333,
+      "train65Closed": 9,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7396,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.6838,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.7473,
+      "wfExpBASE": 0.9158,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7855
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.8001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.6847
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confST",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 6,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 2,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.4177,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.4069,
+      "wfExpBASE": 0.469,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.4035
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confAll",
+      "planR": 0.5,
+      "train65Win": 0.8,
+      "train65Closed": 5,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 2,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.4177,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.4069,
+      "wfExpBASE": 0.469,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.4035
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confVol",
+      "planR": 0.5,
+      "train65Win": 0.8,
+      "train65Closed": 10,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4205,
+      "test50Closed": 3,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.3948,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3949,
+      "wfExpBASE": 0.465,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.3885
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4205
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "raidEqualHighsBearish",
+      "family": "ict",
+      "mode": "confLoc",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 3,
+      "test65Closed": 3,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.389,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.3876,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3655,
+      "wfExpBASE": 0.4552,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2773
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3847
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3906
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "fvgTouchBullish",
+      "family": "fvg",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 4,
+      "test65Closed": 1,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.3489,
+      "test50Closed": 2,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2899,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3402,
+      "wfExpBASE": 0.4467,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.3738
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2309
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3489
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1H",
+      "kind": "bosBearish",
+      "family": "ict",
+      "mode": "confSqueeze",
+      "planR": 0.5,
+      "train65Win": 0.6,
+      "train65Closed": 5,
+      "test65Closed": 4,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2686,
+      "test50Closed": 5,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2267,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2697,
+      "wfExpBASE": 0.4232,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2296
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3064
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3276
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2554
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "doubleBottomBullish",
+      "family": "geom",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.75,
+      "train65Closed": 4,
+      "test65Closed": 3,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2502,
+      "test50Closed": 4,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2721,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2568,
+      "wfExpBASE": 0.4189,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.1952
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3378
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2475
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2516
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 0.4444,
+      "train65Closed": 9,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2396,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.1838,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2473,
+      "wfExpBASE": 0.4158,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2855
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.1847
+        }
+      ],
+      "split65At": "2023-09-17"
+    }
+  ],
+  "club65": [
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confStoch",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confVol",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 1,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.398,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.398,
+      "wfClosed": 8,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.398,
+      "wfExpBASE": 0.466,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3882
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.8333,
+      "train65Closed": 12,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.1784,
+      "test50Closed": 9,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.178,
+      "wfClosed": 13,
+      "wfWin": 0.8462,
+      "wfExpTRIPLE": -0.0799,
+      "wfExpBASE": 0.1529,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 4,
+          "expTRIPLE": -0.6601
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.1548
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.2058
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.157
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confSlope",
+      "planR": 0.5,
+      "train65Win": 0.4,
+      "train65Closed": 10,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2258,
+      "test50Closed": 10,
+      "test50Win": 0.9,
+      "test50ExpTRIPLE": 0.0349,
+      "wfClosed": 7,
+      "wfWin": 0.7143,
+      "wfExpTRIPLE": -0.1992,
+      "wfExpBASE": -0.0188,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.5182
+        },
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.4755
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.1559
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confSlope",
+      "planR": 1,
+      "train65Win": 0.3,
+      "train65Closed": 10,
+      "test65Closed": 8,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7258,
+      "test50Closed": 10,
+      "test50Win": 0.9,
+      "test50ExpTRIPLE": 0.4849,
+      "wfClosed": 7,
+      "wfWin": 0.7143,
+      "wfExpTRIPLE": 0.158,
+      "wfExpBASE": 0.3384,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.2682
+        },
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.2255
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.6559
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "confWide",
+      "planR": 0.5,
+      "train65Win": null,
+      "train65Closed": 0,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4018,
+      "test50Closed": 7,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.4018,
+      "wfClosed": 7,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.4018,
+      "wfExpBASE": 0.4673,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4273
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.3916
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confLoc",
+      "planR": 0.5,
+      "train65Win": 0.6364,
+      "train65Closed": 11,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.0053,
+      "test50Closed": 10,
+      "test50Win": 0.9,
+      "test50ExpTRIPLE": -0.107,
+      "wfClosed": 13,
+      "wfWin": 0.7692,
+      "wfExpTRIPLE": -0.2739,
+      "wfExpBASE": 0.0113,
+      "wfFolds": [
+        {
+          "win": 0.3333,
+          "n": 3,
+          "expTRIPLE": -0.8302
+        },
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": -0.369
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.032
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": -0.0614
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 0.4444,
+      "train65Closed": 9,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2396,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.1838,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.2473,
+      "wfExpBASE": 0.4158,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2855
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.1847
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 1,
+      "train65Win": 0.3333,
+      "train65Closed": 9,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7396,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.6838,
+      "wfClosed": 5,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.7473,
+      "wfExpBASE": 0.9158,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7855
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.8001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7814
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.6847
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "fvgTouchBullish",
+      "family": "fvg",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.9091,
+      "train65Closed": 11,
+      "test65Closed": 7,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.3048,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2956,
+      "wfClosed": 9,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3337,
+      "wfExpBASE": 0.4446,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.37
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2309
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2924
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3537
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confAll",
+      "planR": 0.5,
+      "train65Win": 0.6,
+      "train65Closed": 10,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.1664,
+      "test50Closed": 7,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.1465,
+      "wfClosed": 9,
+      "wfWin": 0.8889,
+      "wfExpTRIPLE": -0.0347,
+      "wfExpBASE": 0.2106,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.6689
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.0272
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.0974
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.2354
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "ichiBreakBearish",
+      "family": "geom",
+      "mode": "confLoc",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 18,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2691,
+      "test50Closed": 12,
+      "test50Win": 0.75,
+      "test50ExpTRIPLE": -0.1061,
+      "wfClosed": 13,
+      "wfWin": 0.7692,
+      "wfExpTRIPLE": -0.0816,
+      "wfExpBASE": 0.0754,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": -0.2327
+        },
+        {
+          "win": 0.5,
+          "n": 4,
+          "expTRIPLE": -0.4945
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.1879
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.2854
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "ichiBreakBearish",
+      "family": "geom",
+      "mode": "confLoc",
+      "planR": 1,
+      "train65Win": 0.5556,
+      "train65Closed": 18,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7691,
+      "test50Closed": 12,
+      "test50Win": 0.6667,
+      "test50ExpTRIPLE": 0.1023,
+      "wfClosed": 13,
+      "wfWin": 0.6923,
+      "wfExpTRIPLE": 0.1492,
+      "wfExpBASE": 0.3061,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": 0.1007
+        },
+        {
+          "win": 0.25,
+          "n": 4,
+          "expTRIPLE": -0.7445
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.6879
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.7854
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "ichiBreakBearish",
+      "family": "geom",
+      "mode": "confSqueeze",
+      "planR": 0.5,
+      "train65Win": 0.75,
+      "train65Closed": 20,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2389,
+      "test50Closed": 12,
+      "test50Win": 0.75,
+      "test50ExpTRIPLE": -0.1368,
+      "wfClosed": 16,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": -0.1462,
+      "wfExpBASE": 0.0346,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.2915
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.3479
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.0262
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.3654
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.9,
+      "train65Closed": 10,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.4332,
+      "test50Closed": 10,
+      "test50Win": 0.9,
+      "test50ExpTRIPLE": 0.2877,
+      "wfClosed": 8,
+      "wfWin": 0.875,
+      "wfExpTRIPLE": 0.2516,
+      "wfExpBASE": 0.2922,
+      "wfFolds": [
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": 0.1437
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.4166
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4608
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confHTF",
+      "planR": 0.5,
+      "train65Win": 0.4286,
+      "train65Closed": 7,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2492,
+      "test50Closed": 6,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2492,
+      "wfClosed": 4,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": -0.1137,
+      "wfExpBASE": 0.0454,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.5182
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2814
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersBottom",
+      "family": "pattern",
+      "mode": "confHTF",
+      "planR": 1,
+      "train65Win": 0.4286,
+      "train65Closed": 7,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.7492,
+      "test50Closed": 6,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.7492,
+      "wfClosed": 4,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": 0.2613,
+      "wfExpBASE": 0.4204,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.2682
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.8001
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.7814
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "fvgTouchBullish",
+      "family": "fvg",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 2,
+      "test65Closed": 6,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.2975,
+      "test50Closed": 6,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2975,
+      "wfClosed": 4,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3255,
+      "wfExpBASE": 0.4418,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3585
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.236
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3537
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confSqueeze",
+      "planR": 0.5,
+      "train65Win": 0.6364,
+      "train65Closed": 11,
+      "test65Closed": 5,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.1915,
+      "test50Closed": 5,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.1915,
+      "wfClosed": 8,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": -0.2038,
+      "wfExpBASE": 0.0154,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 4,
+          "expTRIPLE": -0.5826
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.1449
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2551
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.1552
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hiddenDivBullish",
+      "family": "divergence",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.5,
+      "train65Closed": 12,
+      "test65Closed": 5,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.3076,
+      "test50Closed": 9,
+      "test50Win": 0.6667,
+      "test50ExpTRIPLE": -0.2262,
+      "wfClosed": 9,
+      "wfWin": 0.6667,
+      "wfExpTRIPLE": -0.2395,
+      "wfExpBASE": -0.0798,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.5377
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.3296
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.3289
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2391
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "tweezersTop",
+      "family": "pattern",
+      "mode": "confStoch",
+      "planR": 0.5,
+      "train65Win": 0.7143,
+      "train65Closed": 21,
+      "test65Closed": 5,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.1743,
+      "test50Closed": 8,
+      "test50Win": 1,
+      "test50ExpTRIPLE": 0.2005,
+      "wfClosed": 10,
+      "wfWin": 0.9,
+      "wfExpTRIPLE": 0.0927,
+      "wfExpBASE": 0.2642,
+      "wfFolds": [
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.0923
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.2443
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.1417
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2796
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1D",
+      "kind": "bosBullish",
+      "family": "ict",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.7143,
+      "train65Closed": 7,
+      "test65Closed": 5,
+      "test65Win": 1,
+      "test65ExpTRIPLE": 0.382,
+      "test50Closed": 6,
+      "test50Win": 0.8333,
+      "test50ExpTRIPLE": 0.1256,
+      "wfClosed": 6,
+      "wfWin": 1,
+      "wfExpTRIPLE": 0.3759,
+      "wfExpBASE": 0.4586,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3321
+        },
+        {
+          "win": null,
+          "n": 0,
+          "expTRIPLE": null
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.3893
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.4234
+        }
+      ],
+      "split65At": "2023-09-17"
+    }
+  ],
+  "club50": [],
+  "wfLeaderboardTop20": [
+    {
+      "tf": "4H",
+      "kind": "fvgTouchBearish",
+      "family": "fvg",
+      "mode": "confSession",
+      "planR": 0.5,
+      "train65Win": 0.64,
+      "train65Closed": 25,
+      "test65Closed": 10,
+      "test65Win": 0.9,
+      "test65ExpTRIPLE": 0.1362,
+      "test50Closed": 16,
+      "test50Win": 0.8125,
+      "test50ExpTRIPLE": -0.022,
+      "wfClosed": 20,
+      "wfWin": 0.85,
+      "wfExpTRIPLE": 0.0703,
+      "wfExpBASE": 0.2068,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 8,
+          "expTRIPLE": 0.3479
+        },
+        {
+          "win": 0.3333,
+          "n": 3,
+          "expTRIPLE": -0.9179
+        },
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": -0.1937
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3264
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "springBullish",
+      "family": "wyckoff",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.6923,
+      "train65Closed": 13,
+      "test65Closed": 12,
+      "test65Win": 0.8333,
+      "test65ExpTRIPLE": 0.0162,
+      "test50Closed": 17,
+      "test50Win": 0.8235,
+      "test50ExpTRIPLE": 0.0108,
+      "wfClosed": 20,
+      "wfWin": 0.85,
+      "wfExpTRIPLE": 0.0578,
+      "wfExpBASE": 0.2026,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.3284
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.0246
+        },
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.0911
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.01
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "chochBullish",
+      "family": "ict",
+      "mode": "confSqueeze",
+      "planR": 0.5,
+      "train65Win": 0.7895,
+      "train65Closed": 19,
+      "test65Closed": 12,
+      "test65Win": 0.75,
+      "test65ExpTRIPLE": -0.0712,
+      "test50Closed": 16,
+      "test50Win": 0.8125,
+      "test50ExpTRIPLE": 0.013,
+      "wfClosed": 22,
+      "wfWin": 0.8182,
+      "wfExpTRIPLE": 0.0402,
+      "wfExpBASE": 0.1649,
+      "wfFolds": [
+        {
+          "win": 0.8889,
+          "n": 9,
+          "expTRIPLE": 0.1696
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.2929
+        },
+        {
+          "win": 0.625,
+          "n": 8,
+          "expTRIPLE": -0.2579
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.2782
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "squeezeBreakBearish",
+      "family": "volume",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.7407,
+      "train65Closed": 54,
+      "test65Closed": 11,
+      "test65Win": 0.8182,
+      "test65ExpTRIPLE": 0.1187,
+      "test50Closed": 21,
+      "test50Win": 0.7143,
+      "test50ExpTRIPLE": -0.0238,
+      "wfClosed": 31,
+      "wfWin": 0.8065,
+      "wfExpTRIPLE": 0.1143,
+      "wfExpBASE": 0.1779,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 16,
+          "expTRIPLE": 0.4077
+        },
+        {
+          "win": 0.2,
+          "n": 5,
+          "expTRIPLE": -0.7864
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.0981
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.3852
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "fvgFormBullish",
+      "family": "fvg",
+      "mode": "confLoc",
+      "planR": 0.5,
+      "train65Win": 0.7778,
+      "train65Closed": 18,
+      "test65Closed": 12,
+      "test65Win": 0.8333,
+      "test65ExpTRIPLE": 0.0566,
+      "test50Closed": 17,
+      "test50Win": 0.8235,
+      "test50ExpTRIPLE": 0.0548,
+      "wfClosed": 20,
+      "wfWin": 0.8,
+      "wfExpTRIPLE": 0.0224,
+      "wfExpBASE": 0.1408,
+      "wfFolds": [
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.0306
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": 0.023
+        },
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.0177
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.0752
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "bullishEngulfing",
+      "family": "pattern",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.6818,
+      "train65Closed": 22,
+      "test65Closed": 12,
+      "test65Win": 0.8333,
+      "test65ExpTRIPLE": 0.0643,
+      "test50Closed": 17,
+      "test50Win": 0.7647,
+      "test50ExpTRIPLE": -0.0509,
+      "wfClosed": 20,
+      "wfWin": 0.8,
+      "wfExpTRIPLE": 0.0019,
+      "wfExpBASE": 0.134,
+      "wfFolds": [
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.0597
+        },
+        {
+          "win": 0.7778,
+          "n": 9,
+          "expTRIPLE": -0.0454
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.0732
+        },
+        {
+          "win": 1,
+          "n": 1,
+          "expTRIPLE": 0.2453
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 1,
+      "train65Closed": 15,
+      "test65Closed": 19,
+      "test65Win": 0.7368,
+      "test65ExpTRIPLE": 0.0094,
+      "test50Closed": 20,
+      "test50Win": 0.75,
+      "test50ExpTRIPLE": 0.0307,
+      "wfClosed": 24,
+      "wfWin": 0.7917,
+      "wfExpTRIPLE": 0.0964,
+      "wfExpBASE": 0.1571,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.4272
+        },
+        {
+          "win": 0,
+          "n": 1,
+          "expTRIPLE": -1.134
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.1675
+        },
+        {
+          "win": 0.75,
+          "n": 12,
+          "expTRIPLE": 0.0256
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "fvgFormBullish",
+      "family": "fvg",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.7368,
+      "train65Closed": 38,
+      "test65Closed": 22,
+      "test65Win": 0.7273,
+      "test65ExpTRIPLE": -0.058,
+      "test50Closed": 27,
+      "test50Win": 0.6667,
+      "test50ExpTRIPLE": -0.1381,
+      "wfClosed": 24,
+      "wfWin": 0.7917,
+      "wfExpTRIPLE": 0.0481,
+      "wfExpBASE": 0.141,
+      "wfFolds": [
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.108
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.437
+        },
+        {
+          "win": 0.6,
+          "n": 10,
+          "expTRIPLE": -0.2473
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.3507
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1H",
+      "kind": "upthrustBearish",
+      "family": "wyckoff",
+      "mode": "confTrend",
+      "planR": 1,
+      "train65Win": 0.5417,
+      "train65Closed": 24,
+      "test65Closed": 15,
+      "test65Win": 0.8,
+      "test65ExpTRIPLE": 0.2475,
+      "test50Closed": 20,
+      "test50Win": 0.75,
+      "test50ExpTRIPLE": 0.1557,
+      "wfClosed": 23,
+      "wfWin": 0.7826,
+      "wfExpTRIPLE": 0.2222,
+      "wfExpBASE": 0.4509,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.0304
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": 0.2772
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.354
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.2363
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "triangleBreakBullish",
+      "family": "geom",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.6585,
+      "train65Closed": 41,
+      "test65Closed": 26,
+      "test65Win": 0.7692,
+      "test65ExpTRIPLE": -0.0186,
+      "test50Closed": 36,
+      "test50Win": 0.7778,
+      "test50ExpTRIPLE": -0.0051,
+      "wfClosed": 41,
+      "wfWin": 0.7805,
+      "wfExpTRIPLE": 0.0062,
+      "wfExpBASE": 0.1159,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.1127
+        },
+        {
+          "win": 0.9231,
+          "n": 13,
+          "expTRIPLE": 0.1995
+        },
+        {
+          "win": 0.6,
+          "n": 10,
+          "expTRIPLE": -0.2633
+        },
+        {
+          "win": 0.8333,
+          "n": 12,
+          "expTRIPLE": 0.081
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "donchianBreakBearish",
+      "family": "geom",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.6607,
+      "train65Closed": 56,
+      "test65Closed": 28,
+      "test65Win": 0.6429,
+      "test65ExpTRIPLE": -0.1617,
+      "test50Closed": 40,
+      "test50Win": 0.65,
+      "test50ExpTRIPLE": -0.1521,
+      "wfClosed": 46,
+      "wfWin": 0.7609,
+      "wfExpTRIPLE": 0.0164,
+      "wfExpBASE": 0.0997,
+      "wfFolds": [
+        {
+          "win": 0.8125,
+          "n": 16,
+          "expTRIPLE": 0.1019
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.1508
+        },
+        {
+          "win": 0.5,
+          "n": 8,
+          "expTRIPLE": -0.3662
+        },
+        {
+          "win": 0.875,
+          "n": 16,
+          "expTRIPLE": 0.185
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "springBullish",
+      "family": "wyckoff",
+      "mode": "conf",
+      "planR": 1,
+      "train65Win": 0.5385,
+      "train65Closed": 13,
+      "test65Closed": 12,
+      "test65Win": 0.8333,
+      "test65ExpTRIPLE": 0.4329,
+      "test50Closed": 17,
+      "test50Win": 0.7647,
+      "test50ExpTRIPLE": 0.3049,
+      "wfClosed": 20,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": 0.2828,
+      "wfExpBASE": 0.4276,
+      "wfFolds": [
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": 0.3284
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.108
+        },
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": 0.2839
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.4266
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "score2",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 21,
+      "test65Closed": 11,
+      "test65Win": 0.8182,
+      "test65ExpTRIPLE": 0.1156,
+      "test50Closed": 15,
+      "test50Win": 0.8,
+      "test50ExpTRIPLE": 0.0882,
+      "wfClosed": 20,
+      "wfWin": 0.75,
+      "wfExpTRIPLE": 0.017,
+      "wfExpBASE": 0.089,
+      "wfFolds": [
+        {
+          "win": 0.75,
+          "n": 8,
+          "expTRIPLE": 0.0244
+        },
+        {
+          "win": 0.5,
+          "n": 2,
+          "expTRIPLE": -0.4254
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.1813
+        },
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": -0.0913
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "ichiBreakBearish",
+      "family": "geom",
+      "mode": "confSession",
+      "planR": 1,
+      "train65Win": 0.5319,
+      "train65Closed": 47,
+      "test65Closed": 21,
+      "test65Win": 0.7143,
+      "test65ExpTRIPLE": 0.1557,
+      "test50Closed": 35,
+      "test50Win": 0.7714,
+      "test50ExpTRIPLE": 0.2648,
+      "wfClosed": 43,
+      "wfWin": 0.7209,
+      "wfExpTRIPLE": 0.1598,
+      "wfExpBASE": 0.3479,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 15,
+          "expTRIPLE": 0.0413
+        },
+        {
+          "win": 0.8,
+          "n": 10,
+          "expTRIPLE": 0.3129
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.4789
+        },
+        {
+          "win": 0.6364,
+          "n": 11,
+          "expTRIPLE": -0.0207
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "bosBullish",
+      "family": "ict",
+      "mode": "confRange",
+      "planR": 1,
+      "train65Win": 0.625,
+      "train65Closed": 32,
+      "test65Closed": 23,
+      "test65Win": 0.6957,
+      "test65ExpTRIPLE": 0.1549,
+      "test50Closed": 29,
+      "test50Win": 0.6897,
+      "test50ExpTRIPLE": 0.1485,
+      "wfClosed": 32,
+      "wfWin": 0.7188,
+      "wfExpTRIPLE": 0.2048,
+      "wfExpBASE": 0.3599,
+      "wfFolds": [
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.4819
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.0301
+        },
+        {
+          "win": 0.75,
+          "n": 12,
+          "expTRIPLE": 0.2738
+        },
+        {
+          "win": 0.625,
+          "n": 8,
+          "expTRIPLE": 0.0056
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "threeBlackCrows",
+      "family": "pattern",
+      "mode": "raw",
+      "planR": 1,
+      "train65Win": 0.7273,
+      "train65Closed": 11,
+      "test65Closed": 18,
+      "test65Win": 0.6667,
+      "test65ExpTRIPLE": 0.2378,
+      "test50Closed": 18,
+      "test50Win": 0.6667,
+      "test50ExpTRIPLE": 0.2378,
+      "wfClosed": 21,
+      "wfWin": 0.7143,
+      "wfExpTRIPLE": 0.3364,
+      "wfExpBASE": 0.3979,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.9281
+        },
+        {
+          "win": 0,
+          "n": 1,
+          "expTRIPLE": -1.134
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": 0.5216
+        },
+        {
+          "win": 0.6667,
+          "n": 12,
+          "expTRIPLE": 0.2339
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "squeezeBreakBearish",
+      "family": "volume",
+      "mode": "raw",
+      "planR": 1,
+      "train65Win": 0.5625,
+      "train65Closed": 48,
+      "test65Closed": 8,
+      "test65Win": 0.625,
+      "test65ExpTRIPLE": 0.1323,
+      "test50Closed": 14,
+      "test50Win": 0.4286,
+      "test50ExpTRIPLE": -0.2473,
+      "wfClosed": 24,
+      "wfWin": 0.7083,
+      "wfExpTRIPLE": 0.3159,
+      "wfExpBASE": 0.3831,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 12,
+          "expTRIPLE": 0.9006
+        },
+        {
+          "win": 0,
+          "n": 5,
+          "expTRIPLE": -1.0864
+        },
+        {
+          "win": 0.3333,
+          "n": 3,
+          "expTRIPLE": -0.4451
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.8852
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1H",
+      "kind": "donchianBreakBullish",
+      "family": "geom",
+      "mode": "confRange",
+      "planR": 1,
+      "train65Win": 0.5714,
+      "train65Closed": 21,
+      "test65Closed": 25,
+      "test65Win": 0.68,
+      "test65ExpTRIPLE": 0.1159,
+      "test50Closed": 26,
+      "test50Win": 0.6923,
+      "test50ExpTRIPLE": 0.1426,
+      "wfClosed": 28,
+      "wfWin": 0.6786,
+      "wfExpTRIPLE": 0.1216,
+      "wfExpBASE": 0.2786,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": 0.1687
+        },
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.6357
+        },
+        {
+          "win": 0.6429,
+          "n": 14,
+          "expTRIPLE": 0.0571
+        },
+        {
+          "win": 0.6667,
+          "n": 9,
+          "expTRIPLE": 0.0918
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confER",
+      "planR": 1,
+      "train65Win": 0.6522,
+      "train65Closed": 46,
+      "test65Closed": 20,
+      "test65Win": 0.65,
+      "test65ExpTRIPLE": -0.0428,
+      "test50Closed": 26,
+      "test50Win": 0.7308,
+      "test50ExpTRIPLE": 0.1332,
+      "wfClosed": 28,
+      "wfWin": 0.6786,
+      "wfExpTRIPLE": 0.0299,
+      "wfExpBASE": 0.2481,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.0103
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.6731
+        },
+        {
+          "win": 0.5833,
+          "n": 12,
+          "expTRIPLE": -0.1763
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.0331
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "morningStar",
+      "family": "pattern",
+      "mode": "confTrend",
+      "planR": 1,
+      "train65Win": 0.5652,
+      "train65Closed": 46,
+      "test65Closed": 25,
+      "test65Win": 0.72,
+      "test65ExpTRIPLE": 0.1887,
+      "test50Closed": 34,
+      "test50Win": 0.6765,
+      "test50ExpTRIPLE": 0.0986,
+      "wfClosed": 39,
+      "wfWin": 0.6667,
+      "wfExpTRIPLE": 0.0895,
+      "wfExpBASE": 0.2521,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.1416
+        },
+        {
+          "win": 0.5714,
+          "n": 14,
+          "expTRIPLE": -0.11
+        },
+        {
+          "win": 0.7273,
+          "n": 11,
+          "expTRIPLE": 0.1919
+        },
+        {
+          "win": 0.75,
+          "n": 8,
+          "expTRIPLE": 0.2587
+        }
+      ],
+      "split65At": "2023-09-18"
+    }
+  ],
+  "top25": [
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confStoch",
+      "planR": 0.5,
+      "train65Win": 0.5652,
+      "train65Closed": 23,
+      "test65Closed": 15,
+      "test65Win": 0.9333,
+      "test65ExpTRIPLE": 0.0335,
+      "test50Closed": 19,
+      "test50Win": 0.8947,
+      "test50ExpTRIPLE": -0.0146,
+      "wfClosed": 24,
+      "wfWin": 0.8333,
+      "wfExpTRIPLE": -0.1099,
+      "wfExpBASE": 0.13,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 6,
+          "expTRIPLE": -0.6027
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": -0.1075
+        },
+        {
+          "win": 1,
+          "n": 8,
+          "expTRIPLE": 0.1166
+        },
+        {
+          "win": 1,
+          "n": 5,
+          "expTRIPLE": 0.1166
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1D",
+      "kind": "bullishEngulfing",
+      "family": "pattern",
+      "mode": "confAll",
+      "planR": 0.5,
+      "train65Win": 0.625,
+      "train65Closed": 24,
+      "test65Closed": 16,
+      "test65Win": 0.875,
+      "test65ExpTRIPLE": 0.1242,
+      "test50Closed": 22,
+      "test50Win": 0.7727,
+      "test50ExpTRIPLE": -0.041,
+      "wfClosed": 27,
+      "wfWin": 0.7778,
+      "wfExpTRIPLE": -0.0411,
+      "wfExpBASE": 0.0974,
+      "wfFolds": [
+        {
+          "win": 0.7143,
+          "n": 7,
+          "expTRIPLE": -0.1676
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.3179
+        },
+        {
+          "win": 0.8182,
+          "n": 11,
+          "expTRIPLE": 0.0408
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.3013
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "1H",
+      "kind": "upthrustBearish",
+      "family": "wyckoff",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.7083,
+      "train65Closed": 24,
+      "test65Closed": 16,
+      "test65Win": 0.875,
+      "test65ExpTRIPLE": -0.0246,
+      "test50Closed": 21,
+      "test50Win": 0.8571,
+      "test50ExpTRIPLE": -0.0472,
+      "wfClosed": 24,
+      "wfWin": 0.875,
+      "wfExpTRIPLE": -0.0206,
+      "wfExpBASE": 0.2015,
+      "wfFolds": [
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": -0.0529
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": -0.1228
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.1874
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": -0.0981
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "vwapRevBullish",
+      "family": "volume",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.6452,
+      "train65Closed": 31,
+      "test65Closed": 15,
+      "test65Win": 0.8667,
+      "test65ExpTRIPLE": 0.0918,
+      "test50Closed": 25,
+      "test50Win": 0.84,
+      "test50ExpTRIPLE": 0.0488,
+      "wfClosed": 31,
+      "wfWin": 0.7742,
+      "wfExpTRIPLE": -0.0459,
+      "wfExpBASE": 0.0922,
+      "wfFolds": [
+        {
+          "win": 0.6364,
+          "n": 11,
+          "expTRIPLE": -0.2503
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": -0.0095
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.323
+        },
+        {
+          "win": 0.8333,
+          "n": 12,
+          "expTRIPLE": 0.034
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "ichiBreakBearish",
+      "family": "geom",
+      "mode": "confSession",
+      "planR": 0.5,
+      "train65Win": 0.75,
+      "train65Closed": 48,
+      "test65Closed": 21,
+      "test65Win": 0.8571,
+      "test65ExpTRIPLE": 0.0128,
+      "test50Closed": 36,
+      "test50Win": 0.8611,
+      "test50ExpTRIPLE": 0.019,
+      "wfClosed": 44,
+      "wfWin": 0.7955,
+      "wfExpTRIPLE": -0.0844,
+      "wfExpBASE": 0.1007,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 15,
+          "expTRIPLE": -0.292
+        },
+        {
+          "win": 0.9091,
+          "n": 11,
+          "expTRIPLE": 0.0948
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.0503
+        },
+        {
+          "win": 0.8182,
+          "n": 11,
+          "expTRIPLE": -0.0662
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confST",
+      "planR": 0.5,
+      "train65Win": 0.6,
+      "train65Closed": 40,
+      "test65Closed": 24,
+      "test65Win": 0.8333,
+      "test65ExpTRIPLE": -0.0936,
+      "test50Closed": 31,
+      "test50Win": 0.8065,
+      "test50ExpTRIPLE": -0.146,
+      "wfClosed": 40,
+      "wfWin": 0.725,
+      "wfExpTRIPLE": -0.2709,
+      "wfExpBASE": -0.032,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 10,
+          "expTRIPLE": -0.6051
+        },
+        {
+          "win": 0.7273,
+          "n": 11,
+          "expTRIPLE": -0.2819
+        },
+        {
+          "win": 0.9231,
+          "n": 13,
+          "expTRIPLE": 0.0405
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.3684
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hiddenDivBullish",
+      "family": "divergence",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.7241,
+      "train65Closed": 29,
+      "test65Closed": 23,
+      "test65Win": 0.8261,
+      "test65ExpTRIPLE": 0.0326,
+      "test50Closed": 30,
+      "test50Win": 0.7667,
+      "test50ExpTRIPLE": -0.0639,
+      "wfClosed": 30,
+      "wfWin": 0.7667,
+      "wfExpTRIPLE": -0.0679,
+      "wfExpBASE": 0.0774,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 3,
+          "expTRIPLE": -0.2661
+        },
+        {
+          "win": 0.6667,
+          "n": 9,
+          "expTRIPLE": -0.2066
+        },
+        {
+          "win": 0.8,
+          "n": 10,
+          "expTRIPLE": 0.0123
+        },
+        {
+          "win": 0.875,
+          "n": 8,
+          "expTRIPLE": 0.0622
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "bosBullish",
+      "family": "ict",
+      "mode": "confSession",
+      "planR": 0.5,
+      "train65Win": 0.5,
+      "train65Closed": 24,
+      "test65Closed": 23,
+      "test65Win": 0.8261,
+      "test65ExpTRIPLE": -0.0089,
+      "test50Closed": 27,
+      "test50Win": 0.8148,
+      "test50ExpTRIPLE": -0.0167,
+      "wfClosed": 31,
+      "wfWin": 0.8065,
+      "wfExpTRIPLE": -0.0268,
+      "wfExpBASE": 0.1309,
+      "wfFolds": [
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": -0.0134
+        },
+        {
+          "win": 0.75,
+          "n": 4,
+          "expTRIPLE": -0.1023
+        },
+        {
+          "win": 0.7143,
+          "n": 14,
+          "expTRIPLE": -0.1746
+        },
+        {
+          "win": 1,
+          "n": 8,
+          "expTRIPLE": 0.2613
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1D",
+      "kind": "bullishEngulfing",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 0.6667,
+      "train65Closed": 45,
+      "test65Closed": 33,
+      "test65Win": 0.8182,
+      "test65ExpTRIPLE": 0.018,
+      "test50Closed": 45,
+      "test50Win": 0.7556,
+      "test50ExpTRIPLE": -0.0748,
+      "wfClosed": 45,
+      "wfWin": 0.7556,
+      "wfExpTRIPLE": -0.0796,
+      "wfExpBASE": 0.0623,
+      "wfFolds": [
+        {
+          "win": 0.7273,
+          "n": 11,
+          "expTRIPLE": -0.1214
+        },
+        {
+          "win": 0.6364,
+          "n": 11,
+          "expTRIPLE": -0.2531
+        },
+        {
+          "win": 0.8,
+          "n": 15,
+          "expTRIPLE": 0.0072
+        },
+        {
+          "win": 0.875,
+          "n": 8,
+          "expTRIPLE": 0.0534
+        }
+      ],
+      "split65At": "2023-09-17"
+    },
+    {
+      "tf": "4H",
+      "kind": "tweezersTop",
+      "family": "pattern",
+      "mode": "confSession",
+      "planR": 0.5,
+      "train65Win": 0.5085,
+      "train65Closed": 59,
+      "test65Closed": 33,
+      "test65Win": 0.8182,
+      "test65ExpTRIPLE": -0.176,
+      "test50Closed": 49,
+      "test50Win": 0.7959,
+      "test50ExpTRIPLE": -0.1985,
+      "wfClosed": 53,
+      "wfWin": 0.717,
+      "wfExpTRIPLE": -0.3023,
+      "wfExpBASE": -0.0504,
+      "wfFolds": [
+        {
+          "win": 0.4167,
+          "n": 12,
+          "expTRIPLE": -0.682
+        },
+        {
+          "win": 0.8462,
+          "n": 13,
+          "expTRIPLE": -0.116
+        },
+        {
+          "win": 0.75,
+          "n": 12,
+          "expTRIPLE": -0.1597
+        },
+        {
+          "win": 0.8125,
+          "n": 16,
+          "expTRIPLE": -0.2758
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confHTF",
+      "planR": 0.5,
+      "train65Win": 0.6571,
+      "train65Closed": 35,
+      "test65Closed": 22,
+      "test65Win": 0.8182,
+      "test65ExpTRIPLE": -0.1386,
+      "test50Closed": 25,
+      "test50Win": 0.8,
+      "test50ExpTRIPLE": -0.1662,
+      "wfClosed": 33,
+      "wfWin": 0.7273,
+      "wfExpTRIPLE": -0.2718,
+      "wfExpBASE": -0.03,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 10,
+          "expTRIPLE": -0.5812
+        },
+        {
+          "win": 0.7143,
+          "n": 7,
+          "expTRIPLE": -0.2753
+        },
+        {
+          "win": 0.8462,
+          "n": 13,
+          "expTRIPLE": -0.1081
+        },
+        {
+          "win": 1,
+          "n": 3,
+          "expTRIPLE": 0.0581
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "sweepBullish",
+      "family": "sweep",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.7941,
+      "train65Closed": 68,
+      "test65Closed": 27,
+      "test65Win": 0.8148,
+      "test65ExpTRIPLE": -0.0458,
+      "test50Closed": 38,
+      "test50Win": 0.7632,
+      "test50ExpTRIPLE": -0.1167,
+      "wfClosed": 49,
+      "wfWin": 0.7755,
+      "wfExpTRIPLE": -0.087,
+      "wfExpBASE": 0.0798,
+      "wfFolds": [
+        {
+          "win": 0.8667,
+          "n": 15,
+          "expTRIPLE": 0.1008
+        },
+        {
+          "win": 0.6,
+          "n": 15,
+          "expTRIPLE": -0.3354
+        },
+        {
+          "win": 0.8889,
+          "n": 9,
+          "expTRIPLE": 0.0027
+        },
+        {
+          "win": 0.8,
+          "n": 10,
+          "expTRIPLE": -0.0772
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "chochBullish",
+      "family": "ict",
+      "mode": "conf",
+      "planR": 0.5,
+      "train65Win": 0.6,
+      "train65Closed": 35,
+      "test65Closed": 16,
+      "test65Win": 0.8125,
+      "test65ExpTRIPLE": 0.0389,
+      "test50Closed": 25,
+      "test50Win": 0.8,
+      "test50ExpTRIPLE": 0.0349,
+      "wfClosed": 34,
+      "wfWin": 0.7353,
+      "wfExpTRIPLE": -0.0503,
+      "wfExpBASE": 0.0519,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 12,
+          "expTRIPLE": -0.1137
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.1611
+        },
+        {
+          "win": 0.9091,
+          "n": 11,
+          "expTRIPLE": 0.1771
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.265
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confRoc",
+      "planR": 0.5,
+      "train65Win": 0.4615,
+      "train65Closed": 13,
+      "test65Closed": 21,
+      "test65Win": 0.8095,
+      "test65ExpTRIPLE": 0.0512,
+      "test50Closed": 25,
+      "test50Win": 0.76,
+      "test50ExpTRIPLE": -0.0144,
+      "wfClosed": 27,
+      "wfWin": 0.7037,
+      "wfExpTRIPLE": -0.0967,
+      "wfExpBASE": 0.0048,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 6,
+          "expTRIPLE": -0.368
+        },
+        {
+          "win": 0.5,
+          "n": 4,
+          "expTRIPLE": -0.4128
+        },
+        {
+          "win": 0.9,
+          "n": 10,
+          "expTRIPLE": 0.1899
+        },
+        {
+          "win": 0.7143,
+          "n": 7,
+          "expTRIPLE": -0.0932
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "upthrustBearish",
+      "family": "wyckoff",
+      "mode": "confSession",
+      "planR": 0.5,
+      "train65Win": 0.7353,
+      "train65Closed": 34,
+      "test65Closed": 20,
+      "test65Win": 0.8,
+      "test65ExpTRIPLE": -0.0896,
+      "test50Closed": 30,
+      "test50Win": 0.7667,
+      "test50ExpTRIPLE": -0.1306,
+      "wfClosed": 38,
+      "wfWin": 0.8158,
+      "wfExpTRIPLE": -0.0554,
+      "wfExpBASE": 0.1307,
+      "wfFolds": [
+        {
+          "win": 0.8333,
+          "n": 12,
+          "expTRIPLE": -0.0153
+        },
+        {
+          "win": 0.7273,
+          "n": 11,
+          "expTRIPLE": -0.1681
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.0578
+        },
+        {
+          "win": 0.875,
+          "n": 8,
+          "expTRIPLE": -0.0597
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confER",
+      "planR": 0.5,
+      "train65Win": 0.7826,
+      "train65Closed": 46,
+      "test65Closed": 20,
+      "test65Win": 0.8,
+      "test65ExpTRIPLE": -0.1428,
+      "test50Closed": 26,
+      "test50Win": 0.8462,
+      "test50ExpTRIPLE": -0.0591,
+      "wfClosed": 28,
+      "wfWin": 0.8214,
+      "wfExpTRIPLE": -0.0951,
+      "wfExpBASE": 0.1231,
+      "wfFolds": [
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": -0.0731
+        },
+        {
+          "win": 1,
+          "n": 4,
+          "expTRIPLE": 0.1731
+        },
+        {
+          "win": 0.75,
+          "n": 12,
+          "expTRIPLE": -0.218
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": -0.0503
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "upthrustBearish",
+      "family": "wyckoff",
+      "mode": "confTrend",
+      "planR": 1,
+      "train65Win": 0.5417,
+      "train65Closed": 24,
+      "test65Closed": 15,
+      "test65Win": 0.8,
+      "test65ExpTRIPLE": 0.2475,
+      "test50Closed": 20,
+      "test50Win": 0.75,
+      "test50ExpTRIPLE": 0.1557,
+      "wfClosed": 23,
+      "wfWin": 0.7826,
+      "wfExpTRIPLE": 0.2222,
+      "wfExpBASE": 0.4509,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": 0.0304
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": 0.2772
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.354
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.2363
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "obvDivBearish",
+      "family": "volume",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.6977,
+      "train65Closed": 43,
+      "test65Closed": 15,
+      "test65Win": 0.8,
+      "test65ExpTRIPLE": -0.1283,
+      "test50Closed": 22,
+      "test50Win": 0.7727,
+      "test50ExpTRIPLE": -0.1635,
+      "wfClosed": 30,
+      "wfWin": 0.7,
+      "wfExpTRIPLE": -0.2441,
+      "wfExpBASE": -0.048,
+      "wfFolds": [
+        {
+          "win": 0.5455,
+          "n": 11,
+          "expTRIPLE": -0.3996
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": -0.0814
+        },
+        {
+          "win": 0.75,
+          "n": 8,
+          "expTRIPLE": -0.1581
+        },
+        {
+          "win": 0.8,
+          "n": 5,
+          "expTRIPLE": -0.2347
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "upthrustBearish",
+      "family": "wyckoff",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.7872,
+      "train65Closed": 47,
+      "test65Closed": 24,
+      "test65Win": 0.7917,
+      "test65ExpTRIPLE": -0.2006,
+      "test50Closed": 40,
+      "test50Win": 0.8,
+      "test50ExpTRIPLE": -0.1425,
+      "wfClosed": 46,
+      "wfWin": 0.8261,
+      "wfExpTRIPLE": -0.0822,
+      "wfExpBASE": 0.132,
+      "wfFolds": [
+        {
+          "win": 0.9,
+          "n": 10,
+          "expTRIPLE": 0.1636
+        },
+        {
+          "win": 0.875,
+          "n": 16,
+          "expTRIPLE": 0.0008
+        },
+        {
+          "win": 1,
+          "n": 8,
+          "expTRIPLE": 0.1433
+        },
+        {
+          "win": 0.5833,
+          "n": 12,
+          "expTRIPLE": -0.548
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "1H",
+      "kind": "hiddenDivBullish",
+      "family": "divergence",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.6531,
+      "train65Closed": 49,
+      "test65Closed": 19,
+      "test65Win": 0.7895,
+      "test65ExpTRIPLE": -0.0992,
+      "test50Closed": 31,
+      "test50Win": 0.7742,
+      "test50ExpTRIPLE": -0.144,
+      "wfClosed": 37,
+      "wfWin": 0.7838,
+      "wfExpTRIPLE": -0.122,
+      "wfExpBASE": 0.0764,
+      "wfFolds": [
+        {
+          "win": 0.7273,
+          "n": 11,
+          "expTRIPLE": -0.1965
+        },
+        {
+          "win": 0.8182,
+          "n": 11,
+          "expTRIPLE": -0.0818
+        },
+        {
+          "win": 1,
+          "n": 6,
+          "expTRIPLE": 0.1764
+        },
+        {
+          "win": 0.6667,
+          "n": 9,
+          "expTRIPLE": -0.2792
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "cvdDivBullish",
+      "family": "volume",
+      "mode": "raw",
+      "planR": 0.5,
+      "train65Win": 0.6731,
+      "train65Closed": 104,
+      "test65Closed": 37,
+      "test65Win": 0.7838,
+      "test65ExpTRIPLE": -0.1992,
+      "test50Closed": 45,
+      "test50Win": 0.7778,
+      "test50ExpTRIPLE": -0.2001,
+      "wfClosed": 46,
+      "wfWin": 0.8043,
+      "wfExpTRIPLE": -0.1447,
+      "wfExpBASE": 0.0894,
+      "wfFolds": [
+        {
+          "win": 0.875,
+          "n": 8,
+          "expTRIPLE": 0.113
+        },
+        {
+          "win": 1,
+          "n": 7,
+          "expTRIPLE": 0.19
+        },
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": -0.052
+        },
+        {
+          "win": 0.7083,
+          "n": 24,
+          "expTRIPLE": -0.3553
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "bosBullish",
+      "family": "ict",
+      "mode": "confRange",
+      "planR": 0.5,
+      "train65Win": 0.6875,
+      "train65Closed": 32,
+      "test65Closed": 23,
+      "test65Win": 0.7826,
+      "test65ExpTRIPLE": -0.0625,
+      "test50Closed": 29,
+      "test50Win": 0.7586,
+      "test50ExpTRIPLE": -0.0929,
+      "wfClosed": 32,
+      "wfWin": 0.7813,
+      "wfExpTRIPLE": -0.0608,
+      "wfExpBASE": 0.0943,
+      "wfFolds": [
+        {
+          "win": 0.8571,
+          "n": 7,
+          "expTRIPLE": 0.0533
+        },
+        {
+          "win": 0.6,
+          "n": 5,
+          "expTRIPLE": -0.3301
+        },
+        {
+          "win": 0.75,
+          "n": 12,
+          "expTRIPLE": -0.1012
+        },
+        {
+          "win": 0.875,
+          "n": 8,
+          "expTRIPLE": 0.0681
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "hammer",
+      "family": "pattern",
+      "mode": "confSlope",
+      "planR": 0.5,
+      "train65Win": 0.617,
+      "train65Closed": 47,
+      "test65Closed": 27,
+      "test65Win": 0.7778,
+      "test65ExpTRIPLE": -0.1879,
+      "test50Closed": 34,
+      "test50Win": 0.7353,
+      "test50ExpTRIPLE": -0.2645,
+      "wfClosed": 43,
+      "wfWin": 0.6744,
+      "wfExpTRIPLE": -0.3558,
+      "wfExpBASE": -0.1108,
+      "wfFolds": [
+        {
+          "win": 0.5,
+          "n": 10,
+          "expTRIPLE": -0.6051
+        },
+        {
+          "win": 0.6364,
+          "n": 11,
+          "expTRIPLE": -0.4306
+        },
+        {
+          "win": 0.8125,
+          "n": 16,
+          "expTRIPLE": -0.1291
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.4079
+        }
+      ],
+      "split65At": "2023-09-18"
+    },
+    {
+      "tf": "1H",
+      "kind": "threeWhiteSoldiers",
+      "family": "pattern",
+      "mode": "confWide",
+      "planR": 0.5,
+      "train65Win": 0.5,
+      "train65Closed": 12,
+      "test65Closed": 18,
+      "test65Win": 0.7778,
+      "test65ExpTRIPLE": 0.0249,
+      "test50Closed": 21,
+      "test50Win": 0.7619,
+      "test50ExpTRIPLE": 0.0083,
+      "wfClosed": 23,
+      "wfWin": 0.7391,
+      "wfExpTRIPLE": -0.0221,
+      "wfExpBASE": 0.0651,
+      "wfFolds": [
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.1035
+        },
+        {
+          "win": 0.5,
+          "n": 4,
+          "expTRIPLE": -0.4128
+        },
+        {
+          "win": 1,
+          "n": 7,
+          "expTRIPLE": 0.3713
+        },
+        {
+          "win": 0.6667,
+          "n": 6,
+          "expTRIPLE": -0.1392
+        }
+      ],
+      "split65At": "2023-09-19"
+    },
+    {
+      "tf": "4H",
+      "kind": "fvgFormBullish",
+      "family": "fvg",
+      "mode": "confTrend",
+      "planR": 0.5,
+      "train65Win": 0.8158,
+      "train65Closed": 38,
+      "test65Closed": 18,
+      "test65Win": 0.7778,
+      "test65ExpTRIPLE": 0.0148,
+      "test50Closed": 24,
+      "test50Win": 0.7083,
+      "test50ExpTRIPLE": -0.0844,
+      "wfClosed": 24,
+      "wfWin": 0.7083,
+      "wfExpTRIPLE": -0.0819,
+      "wfExpBASE": 0.0144,
+      "wfFolds": [
+        {
+          "win": 1,
+          "n": 2,
+          "expTRIPLE": 0.3607
+        },
+        {
+          "win": 0.5556,
+          "n": 9,
+          "expTRIPLE": -0.2963
+        },
+        {
+          "win": 0.7143,
+          "n": 7,
+          "expTRIPLE": -0.0681
+        },
+        {
+          "win": 0.8333,
+          "n": 6,
+          "expTRIPLE": 0.0761
+        }
+      ],
+      "split65At": "2023-09-18"
+    }
+  ],
+  "famSummary": {
+    "consensus": {
+      "combos": 60,
+      "perfectWF": 0,
+      "club65": 0,
+      "club50": 0,
+      "bestTest65Win15": 0.6935,
+      "posTriple15": 1,
+      "bigN": 48
+    },
+    "divergence": {
+      "combos": 216,
+      "perfectWF": 0,
+      "club65": 1,
+      "club50": 0,
+      "bestTest65Win15": 0.8261,
+      "posTriple15": 3,
+      "bigN": 60
+    },
+    "fvg": {
+      "combos": 136,
+      "perfectWF": 2,
+      "club65": 2,
+      "club50": 0,
+      "bestTest65Win15": 0.7778,
+      "posTriple15": 3,
+      "bigN": 91
+    },
+    "geom": {
+      "combos": 388,
+      "perfectWF": 3,
+      "club65": 3,
+      "club50": 0,
+      "bestTest65Win15": 0.8571,
+      "posTriple15": 7,
+      "bigN": 94
+    },
+    "harmonics": {
+      "combos": 142,
+      "perfectWF": 0,
+      "club65": 0,
+      "club50": 0,
+      "bestTest65Win15": null,
+      "posTriple15": 0,
+      "bigN": 0
+    },
+    "ict": {
+      "combos": 320,
+      "perfectWF": 4,
+      "club65": 1,
+      "club50": 0,
+      "bestTest65Win15": 0.8261,
+      "posTriple15": 4,
+      "bigN": 57
+    },
+    "pattern": {
+      "combos": 1272,
+      "perfectWF": 13,
+      "club65": 17,
+      "club50": 0,
+      "bestTest65Win15": 0.9333,
+      "posTriple15": 13,
+      "bigN": 721
+    },
+    "sweep": {
+      "combos": 68,
+      "perfectWF": 0,
+      "club65": 0,
+      "club50": 0,
+      "bestTest65Win15": 0.8148,
+      "posTriple15": 2,
+      "bigN": 45
+    },
+    "volume": {
+      "combos": 400,
+      "perfectWF": 0,
+      "club65": 0,
+      "club50": 0,
+      "bestTest65Win15": 0.8667,
+      "posTriple15": 3,
+      "bigN": 75
+    },
+    "wyckoff": {
+      "combos": 80,
+      "perfectWF": 2,
+      "club65": 0,
+      "club50": 0,
+      "bestTest65Win15": 0.875,
+      "posTriple15": 1,
+      "bigN": 28
+    }
+  }
+}
