@@ -19,3 +19,7 @@ This folder is deliberately not yet imported by `server.js` or any live card pat
 - `chart-map.test.js` plus the unimported `../../public/eyeofra-map.js`: verifies the exact locked entry, stop, TP1/TP2/TP3, live-price context, red-risk and green-reward SVG map contract. It is not mounted in any live page.
 
 Production behaviour remains unchanged until the full research gate, Sentinel checks, John review and explicit approval are complete.
+
+
+## Vision (John, 2026-12-26)
+Eye of Ra is the flagship candlestick-pattern intelligence: the most advanced candlestick pattern hunter in the world, hunting every pattern on every instrument, proven on YEARS of real data, aiming to be a super-rated engine. The research gate keeps John's bar exactly where he set it (near-perfect out-of-sample proof with costs included) — earned with evidence, never assumed or faked. Build stages: (1) multi-year data arsenal per instrument, (2) motif/candidate hunt with purged walk-forward controls, (3) gate trials on real evidence, (4) chart-map research page. Research-only until the gate and John's explicit approval are complete.
