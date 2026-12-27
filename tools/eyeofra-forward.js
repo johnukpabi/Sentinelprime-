@@ -238,7 +238,7 @@ async function main() {
   const L = [];
   L.push('# Eye of Ra — Forward Demo Tracker (Step 2)');
   L.push('');
-  L.push(`- Research/demo only — **liveDeploymentAllowed = false**. No orders placed. This is the proof test for live money.`);
+  L.push(`- Live in the app (Eye page: FORWARD TRACKER) — demo trades, no orders placed. This is the proof test for live money.`);
   L.push(`- Frozen at **${ledger.frozenAt}** · 18 crypto coins · 4H close only · only signals closing after the freeze count · rules never change after freezing.`);
   L.push(`- Signals recorded **${totSigs}** · Closed **${totClosed}** · Still open **${totSigs - totClosed}**. Every % beside its n.`);
   L.push('');

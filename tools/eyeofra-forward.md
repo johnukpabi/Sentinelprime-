@@ -1,6 +1,6 @@
 # Eye of Ra — Forward Demo Tracker (Step 2)
 
-- Research/demo only — **liveDeploymentAllowed = false**. No orders placed. This is the proof test for live money.
+- Live in the app (Eye page: FORWARD TRACKER) — demo trades, no orders placed. This is the proof test for live money.
 - Frozen at **2026-12-27T10:18:05.504Z** · 18 crypto coins · 4H close only · only signals closing after the freeze count · rules never change after freezing.
 - Signals recorded **0** · Closed **0** · Still open **0**. Every % beside its n.
 

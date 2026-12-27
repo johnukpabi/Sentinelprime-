@@ -1,4 +1,4 @@
-/* v2.3.71 EYE OF RA - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.72 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -40,7 +40,7 @@
     return FALLBACK;
   }
 
-  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0, uni: null, uniBusy: false, stable: null, stableAt: 0, stableBusy: false };
+  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0, uni: null, uniBusy: false, stable: null, stableAt: 0, stableBusy: false, fwd: null, fwdAt: 0, fwdBusy: false };
   var AUTO_MS = { '5m': 120000, '15m': 180000, '1h': 300000, '4h': 600000 };
   G.tkI = 0; G.tkAt = 0;
   try { var s0 = localStorage.getItem('eyeofra.sym'); if (s0) G.sym = s0; var t0 = localStorage.getItem('eyeofra.tf'); if (TFS.some(function (x) { return x[0] === t0; })) G.tf = t0; if (localStorage.getItem('eyeofra.auto') === '0') G.auto = false; } catch (e) { }
@@ -187,7 +187,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); if (window.EYECORE && autoDue()) hunt(true); }
+  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && autoDue()) hunt(true); }
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -526,6 +526,31 @@ function candlesHTML(r) {
     h += F.slice(0, 6).map(function (x) { return rowBtn(x, 'form'); }).join('');
     return h + '</div>';
   }
+  function loadForward() {
+    if (G.fwdBusy) return;
+    G.fwdBusy = true;
+    fetch('api/eye/forward', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.rules) { G.fwd = j; G.fwdAt = Date.now(); if (curTab() === 'eye' && !document.hidden) render(); }
+    }).catch(function () { }).finally(function () { G.fwdBusy = false; });
+  }
+  function forwardBoardHTML() {
+    var h = '<div class="alk"><i></i>FORWARD TRACKER \u00b7 LIVE DEMO \u00b7 <em>' + (G.fwd && G.fwd.signals ? G.fwd.signals.length : 0) + '</em></div>';
+    if (!G.fwd) return h + '<div class="gt-card"><div class="hd">FORWARD TRACKER \u2014 FROZEN RULES RUNNING LIVE</div><div class="sub">Reading new 4H closes for the frozen crypto rules\u2026</div></div>';
+    var rows = '';
+    (G.fwd.rules || []).forEach(function (r) {
+      var stat = r.closed === 0 ? 'WAITING \u2014 no closed trades yet' : (r.winsTriple + '/' + r.closed + ' wins \u00b7 ' + (r.winRateTriple == null ? '\u2014' : (r.winRateTriple * 100).toFixed(1) + '%') + ' \u00b7 avg ' + (r.expTRIPLE == null ? '\u2014' : (r.expTRIPLE >= 0 ? '+' : '') + r.expTRIPLE + 'R'));
+      rows += '<div><b>RULE ' + esc(r.label) + ' \u00b7 ' + esc(r.mode) + ' \u00b7 ' + esc(r.plan) + '</b><span>' + esc(stat) + '</span></div>';
+    });
+    h += '<div class="gt-card eye-stBoard"><div class="hd">FORWARD TRACKER \u2014 FROZEN RULES RUNNING LIVE</div><div class="sub">Frozen ' + esc(G.fwd.frozenAt || '') + ' \u00b7 4H close only \u00b7 ' + (G.fwd.signals ? G.fwd.signals.length : 0) + ' signals \u00b7 demo trades, no orders placed' + (G.fwd.refreshing ? ' \u00b7 refreshing\u2026' : '') + '</div><div class="eye-ck">' + rows + '</div>';
+    var sigs = G.fwd.signals || [];
+    if (!sigs.length) h += '<div class="sub" style="margin-top:8px">No new signal since the freeze yet. New signals appear here the moment a frozen rule fires on a fresh 4H close.</div>';
+    else h += sigs.slice(0, 12).map(function (sg) {
+      var stat = sg.status === 'CLOSED' ? ((sg.netTRIPLE > 0 ? 'WIN' : 'LOSS') + ' \u00b7 ' + (sg.why || '') + ' \u00b7 netTRIPLE ' + (sg.netTRIPLE >= 0 ? '+' : '') + sg.netTRIPLE + 'R') : ('OPEN \u00b7 last ' + sg.lastCloseSeen);
+      return '<div class="eye-ck" style="margin-top:6px"><div><b>' + esc(sg.label) + ' \u00b7 ' + esc(sg.symbol) + ' BUY \u00b7 ' + esc(sg.mode || '') + '</b><span>' + esc(stat) + '</span></div></div>';
+    }).join('');
+    h += '</div>';
+    return h;
+  }
   function allMarketsHTML() {
     if (!G.uni || !G.uni.uni) return '';
     var app = [], ex = [];
@@ -548,6 +573,7 @@ function candlesHTML(r) {
     h += speaksHTML();
     h += watchHTML();
     h += stableBoardHTML();
+    h += forwardBoardHTML();
     h += allMarketsHTML();
     h += proofHTML();
     h += howHTML();
@@ -600,6 +626,6 @@ function candlesHTML(r) {
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
 })();
