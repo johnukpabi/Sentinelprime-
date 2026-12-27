@@ -953,12 +953,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     if (G.res && !G.busy) h += resHTML(G.res);
     h += speaksHTML();
     h += watchHTML();
-    h += stableBoardHTML();
-    h += forwardBoardHTML();
-    h += allMarketsHTML();
-    h += proofHTML();
-    h += howHTML();
-    h += thmHTML();
+    h += howHTML(); // owner 27Dec: from stable board downward hidden (stable/forward/markets/proof/robes) — discipline only
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
     if (sel && G.uni && symList().indexOf(G.sym) < 0) G.sym = sel.value;
