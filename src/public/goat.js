@@ -889,7 +889,7 @@
   setInterval(lxReveal, 700);
   window.ANUBIS_ALERT = showAl;
 
-  window.GOAT98 = { open: openGoat, show: function (r) { G.res = r; openGoat(); } };
+  window.GOAT98 = { open: openGoat, css: css, show: function (r) { G.res = r; openGoat(); } };   /* css exported so Eye never renders skinless if Anubis was never opened */
   /* a tapped ⚖️ ANUBIS phone alert opens ANUBIS (sw.js → /?go=anubis → PRIME_GO) */
   (function hookGo() { var f = window.PRIME_GO; if (typeof f !== 'function') { setTimeout(hookGo, 400); return; } if (f._anb) return;
     var g = function (k, o) { if (k === 'anubis') { try { openGoat(); } catch (e) { } return 'goat'; } return f.apply(this, arguments); }; g._anb = true; window.PRIME_GO = g; })();
