@@ -1,0 +1,83 @@
+{
+ "tool": "tools/eyeofra-forward.js",
+ "frozenAt": "2026-12-27T10:18:05.504Z",
+ "frozenAtMs": 1798366685504,
+ "rules": [
+  {
+   "id": "FWD-A-CONFSLOPE-L40",
+   "detector": "threeWhiteSoldiers",
+   "side": 1,
+   "mode": "confSlope",
+   "plan": {
+    "name": "wideBankL40_h240",
+    "kind": "bank",
+    "targetR": 2,
+    "horizon": 240,
+    "bankR": 0.3,
+    "part": 0.5,
+    "lockR": 0.4,
+    "slx": 3
+   },
+   "tf": "4H",
+   "universe": [
+    "ADAUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "ETCUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "NEARUSDT",
+    "SOLUSDT",
+    "TRXUSDT",
+    "UNIUSDT",
+    "XLMUSDT",
+    "XRPUSDT"
+   ]
+  },
+  {
+   "id": "FWD-B-CONFST-S5",
+   "detector": "threeWhiteSoldiers",
+   "side": 1,
+   "mode": "confST",
+   "plan": {
+    "name": "wideBankS5_h240",
+    "kind": "bank",
+    "targetR": 2,
+    "horizon": 240,
+    "bankR": 0.3,
+    "part": 0.5,
+    "lockR": 0.15,
+    "slx": 5
+   },
+   "tf": "4H",
+   "universe": [
+    "ADAUSDT",
+    "ATOMUSDT",
+    "AVAXUSDT",
+    "BCHUSDT",
+    "BNBUSDT",
+    "BTCUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "ETCUSDT",
+    "ETHUSDT",
+    "LINKUSDT",
+    "LTCUSDT",
+    "NEARUSDT",
+    "SOLUSDT",
+    "TRXUSDT",
+    "UNIUSDT",
+    "XLMUSDT",
+    "XRPUSDT"
+   ]
+  }
+ ],
+ "note": "Forward demo ledger. Rules frozen at frozenAt; only signals closing after frozenAt are recorded. No orders placed.",
+ "signals": []
+}
