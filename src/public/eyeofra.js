@@ -446,7 +446,9 @@
     '#eyePage .eye-mkChip{border:1.3px solid var(--line);background:var(--card2);color:var(--tx);border-radius:999px;padding:6px 10px;font:800 11px ui-monospace,monospace;cursor:pointer}',
     '#eyePage .eye-mkChip.on{border-color:var(--ac);color:var(--ac);background:rgba(var(--glow),.14)}',
     '#eyePage .eye-mkChip i{font-style:normal;margin-left:5px;font-size:8.5px;color:var(--ac2);letter-spacing:.08em}',
-    '#eyePage .eye-stBoard .hd,#eyePage .eye-stCard .hd{flex-wrap:wrap;white-space:normal}'
+    '#eyePage .eye-stBoard .hd,#eyePage .eye-stCard .hd{flex-wrap:wrap;white-space:normal}',
+    '#eyePage .eye2-hero{grid-template-columns:1fr 1.35fr}',   /* v2.3.78: two-column hero after LIVE HUNT card removal */
+    '#eyePage .eye2-herotx{text-align:left}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -624,15 +626,9 @@ function tkListEye() {
     var coinCh = coinMap[(G.sym || '').slice(0, 3)] || (G.sym || '?').charAt(0);
     var symName = '';
     if (G.uni && G.uni.uni) { for (var ui = 0; ui < G.uni.uni.length; ui++) { if (G.uni.uni[ui].sym === G.sym) { symName = G.uni.uni[ui].name || ''; break; } } }
-    var h = '<div class="eye2-pair">' +
-      '<label class="eye2-sym"><span class="eye2-coin">' + esc(coinCh) + '</span><span class="eye2-symtx"><select class="eye2-symsel" id="eyeSym">' + syms.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select>' + (symName ? '<small>' + esc(symName) + '</small>' : '') + '</span></label>' +
-      '<div class="eye2-brand"><span class="eye2-crown">' + IC.crown + '</span><b>SENTINEL FX</b><small>BY GREG BALLERZ</small></div>' +
-      '<div class="eye2-price"><b>' + esc(px) + '</b><small>closed</small></div>' +
-      '<button type="button" class="eye2-chartbtn" data-eyego="1" aria-label="Hunt this chart">' + IC.chart + '</button></div>';
-    h += '<div class="eye2-hero">' +
+    var h = '<div class="eye2-hero">' +   /* v2.3.78 owner 27 Dec: selector bar removed — the Eye works automatically, no manual pick-one-chart hunt at the top */
       '<div class="eye2-herotx"><h1>THE EYE<br>SPEAKS</h1><p>EVERY SIGNAL<br>COUNTS</p></div>' +
-      '<div class="eye2-globe"><img class="eye2-globeimg" src="/eye-globe.jpg" alt=""></div>' +
-      '<button type="button" class="eye2-livehunt" data-eyego="1"><span class="eye2-lh-hd">' + IC.target + 'THE LIVE HUNT</span><span class="eye2-lh-sym">' + esc(lhSym) + '</span><span class="eye2-lh-sig' + (lhSig === 'SIGNAL' ? '' : ' wait') + '"><i></i>' + esc(lhSig) + '</span><span class="eye2-lh-ago">' + esc(lhAgo) + '</span><span class="eye2-lh-ch">›</span></button></div>';
+      '<div class="eye2-globe"><img class="eye2-globeimg" src="/eye-globe.jpg" alt=""></div></div>';   /* v2.3.78: THE LIVE HUNT card removed — research-only Eye never presents a SIGNAL at the top; automatic scanning + Eye Lock/Watching/Scan Board below carry the story */
     return h;
   }
   function pickHTML() {
@@ -658,7 +654,7 @@ function resWatchHTML() {
     var r = G.res;
     var thumb = '<div class="eye2-thumb"><img class="eye2-thumbimg" src="/eye-globe.jpg" alt=""></div>';
     var levDash = '<div class="eye2-lev"><span><small>ENTRY</small><b>\u2014</b></span><span class="r"><small>STOP</small><b>\u2014</b></span><span class="g"><small>TARGET 1R</small><b>\u2014</b></span><span><small>CONF</small><b>\u2014</b></span></div>';
-    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted live \u00b7 tap HUNT THIS CHART NOW</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted automatically \u00b7 AUTO-LIVE ON</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
@@ -976,8 +972,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var _sy = 0, _msy = 0, _mn = null; try { _sy = window.scrollY || 0; _mn = document.querySelector('main'); _msy = _mn ? (_mn.scrollTop || 0) : 0; } catch (e) { }
     var h = heroHTML();
     h += pickHTML() +
-      '<div class="eye2-autorow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>' +
-      '<div class="eye2-bannerWrap"><button type="button" class="eye2-banner" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">\u25d0</span> READING EVERY CANDLE\u2026' : IC.target + ' HUNT THIS CHART NOW \u00bb') + '</button></div>';
+      '<div class="eye2-autorow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>';   /* v2.3.78: manual HUNT banner removed — hunts fire automatically on the AUTO-LIVE cadence (busyHTML below still shows while reading) */
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     h += '<div class="eye2-duo">' + stableForSymHTML() + resWatchHTML() + '</div>';
