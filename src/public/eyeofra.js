@@ -513,7 +513,7 @@
   function hunt() {
     if (G.busy) return;
     if (!window.EYECORE) { G.err = 'Eye core is still loading — tap again in a second.'; render(); return; }
-    G.busy = true; G.err = ''; G.lastTry = Date.now(); render();
+    G.busy = true; G.loading = true; G.err = ''; G.lastTry = Date.now(); render();   /* v2.3.77: G.loading drives the board's Scanning-Live light (was never set anywhere) */
     var url = 'api/eye/market?sym=' + encodeURIComponent(G.sym) + '&tf=' + encodeURIComponent(G.tf);
     fetch(url, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && j.error) throw new Error(j.error);
@@ -533,7 +533,7 @@
         var pb = rows[best.index], entry = last.c;
         var inv = best.side > 0 ? pb.l - 0.12 * (atr || 0) : pb.h + 0.12 * (atr || 0);
         var risk = Math.abs(entry - inv); if (!(risk > 0)) { inv = entry - best.side * (atr || entry * 0.001); risk = Math.abs(entry - inv); }
-        lv = { entry: entry, inv: inv, tgt: entry + best.side * risk, risk: risk, atr: atr, patT: pb.t };
+        lv = { entry: entry, inv: inv, tgt: entry + best.side * risk, risk: risk, atr: atr, patT: pb.t, trendOk: !!best.conf.trend, momentumOk: !!best.conf.momentum, volOk: !!best.conf.volatility, adx: best.conf.adx };   /* v2.3.77 owner 27 Dec: wire the Scan Board lights to the hunt's real confluence checks (they read lv.trendOk/momentumOk/volOk/adx, which were never set) */
       }
       G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, mini: rows.slice(-14), bestIdx: best ? best.index : -1, signalPass: !!(best && best.conf.pass && best.ago <= 2), adxNow: ind.adx[rows.length - 1] };
       var hv = { sym: G.sym, tf: G.tf, verdict: best && best.conf.pass && best.ago <= 2 ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() };
@@ -544,7 +544,7 @@
       }
       saveHist();
     }).catch(function (e) { G.err = 'The Eye could not read that chart: ' + (e && e.message ? e.message : 'network'); })
-      .finally(function () { G.busy = false; render(); });
+      .finally(function () { G.busy = false; G.loading = false; render(); });
   }
 
   /* ── page sections (Anubis layout: hero → hunt → verdict → proof → how → colours) ── */
@@ -938,17 +938,17 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
   function checkboardHTML() {
     var r = G.res, row = stableRowFor(G.sym);
     var ok = function (b) { return '<span class="eye2-pillcell' + (b ? '' : ' miss') + '">' + IC.check + '<span class="eye2-pilltx">'; };
-    var c1 = r ? String(r.tf).toUpperCase() === '4H' && !!row && row.bias4h ? row.bias4h === row.bias1h && row.bias4h === row.bias15m : false : false;
+    var _dir = function (v) { return v ? (v.bias ? v.bias : (v.pass ? v.side : 0)) : 0; }; var _v = row && row.votes ? row.votes : {}; var c1 = !!row && !!_dir(_v['4h']) && _dir(_v['4h']) === _dir(_v['1h']) && _dir(_v['4h']) === _dir(_v['15m']);   /* v2.3.77: agreement comes from the stable row's per-timeframe vote biases, on any hunt timeframe — the old row.bias4h fields never existed, so this light could never pass */
     var c2 = r ? !!(r.lv && r.lv.trendOk) : false;
     var sc = G.stable && G.stable.scanned ? G.stable.scanned : null;
     var scDone = sc ? (sc.done != null ? sc.done : (sc['15m'] != null ? sc['15m'] : sc['4h'])) : null;
-    var scTot = sc ? (sc.total != null ? sc.total : (G.uni && G.uni.total)) : (G.uni && G.uni.total);
+    var scTot = (sc && sc.total != null ? sc.total : null); if (scTot == null && G.stable && G.stable.total != null) scTot = G.stable.total; if (scTot == null && G.uni) scTot = G.uni.total;   /* v2.3.77: fall back to the stable payload's own total */
     var c3 = scDone != null && scTot != null && scTot > 0 && scDone >= scTot;
     var c4 = r ? !!(r.lv && r.lv.momentumOk) : false;
     var c5 = !!(r && r.best);
     var c6 = !!(G.loading || (G.stable && G.stable.scanning));
     var c7 = r ? !!(r.lv && r.lv.volOk) : false;
-    var c8 = r ? r.lv && r.lv.adx != null ? true : r.indicators && r.indicators.adx != null : false;
+    var c8 = r ? ((r.lv && r.lv.adx != null) || r.adxNow != null || (r.indicators && r.indicators.adx != null)) : false;   /* v2.3.77: fall back to the hunt's current ADX when no pattern levels exist yet */
     var c9 = r ? !!(r.best && r.signalPass) : false;
     var t1 = '4H + 1H + 15m Agreement';
     var t2 = 'Trend Family: EMA50 / ADX-DI';
@@ -957,7 +957,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var t5 = r && r.best ? 'Pattern: ' + pretty(r.best.pattern) : 'Pattern: —';
     var t6 = G.loading ? 'Scanning Now Live…' : G.stable && G.stable.scanning ? 'Scanning Live…' : 'Hunt Ready';
     var t7 = 'Volatility in Range';
-    var t8 = 'Regime: ADX ' + (r && r.lv && r.lv.adx != null ? fx(r.lv.adx, 2) : r && r.indicators && r.indicators.adx != null ? fx(r.indicators.adx, 2) : '—');
+    var t8 = 'Regime: ADX ' + (r && r.lv && r.lv.adx != null ? fx(r.lv.adx, 2) : r && r.adxNow != null ? fx(r.adxNow, 2) : r && r.indicators && r.indicators.adx != null ? fx(r.indicators.adx, 2) : '—');
     var t9 = 'Focus: CONF ' + (r && r.best ? Math.round(r.best.conf.score / 3 * 100) + '%' : '—');
     var ready = !c6 && c1 && c2 && c4 && c5 && c7 && c9;
     return '<div class="eye2-card eye4-scanboard"><div style="display:flex;align-items:center;gap:8px;color:#f2c94c"><span style="display:flex">' + IC.clip + '</span><div><div style="font:900 15px Inter,system-ui,sans-serif;letter-spacing:1px">EYE SCAN BOARD</div><div style="color:#9c8f6d;font-size:10px;font-weight:700">The Eye decision</div></div><span class="eye2-scanstatus' + (c6 ? ' busy' : '') + '">' + IC.check + (ready ? 'All Systems Aligned' : c6 ? 'Scanning…' : 'Watching') + '</span></div>' +
