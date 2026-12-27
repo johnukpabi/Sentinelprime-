@@ -67,7 +67,14 @@
     '#eyePage .eye-meter{display:grid;grid-template-columns:92px 1fr 118px;align-items:center;gap:8px;margin-top:8px;font:800 11px Inter,system-ui,sans-serif;color:var(--mu)}#eyePage .eye-meter .bar{height:9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}#eyePage .eye-meter .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:99px}#eyePage .eye-meter .v{font-family:ui-monospace,SFMono-Regular,monospace;text-align:right;color:var(--hl);font-size:11px}',
     '#eyeHome{margin:10px 10px 0}#eyeHome button{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:19px;border:1.5px solid #22c3e6;background:radial-gradient(80% 140% at 100% 50%,rgba(234,179,8,.28),transparent 60%),linear-gradient(90deg,#072034,#020608);box-shadow:0 0 14px rgba(34,195,230,.25);cursor:pointer;text-align:left}',
     '#eyeHome .eye-ic{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:2px solid #eab308;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0a1c2b 0 55%,rgba(234,179,8,.35) 100%)}',
-    '#eyeHome b{display:block;font:900 16px/1.1 Inter,system-ui;color:#a5f3fc}#eyeHome .eye-sub{display:block;margin-top:3px;font:600 11.5px/1.3 Inter,system-ui;color:#9fb0d9}#eyeHome i{margin-left:auto;font-style:normal;font:900 20px Inter,system-ui;color:#eab308}'
+    '#eyeHome b{display:block;font:900 16px/1.1 Inter,system-ui;color:#a5f3fc}#eyeHome .eye-sub{display:block;margin-top:3px;font:600 11.5px/1.3 Inter,system-ui;color:#9fb0d9}#eyeHome i{margin-left:auto;font-style:normal;font:900 20px Inter,system-ui;color:#eab308}',
+    '#pxH .ew.eyeOn{grid-template-areas:"a c0 b" "cc c0 d" ". e ." !important}',
+    '#eyeOrb{grid-area:e;justify-self:center;cursor:pointer}',
+    '#eyeOrb .o{box-shadow:0 0 22px rgba(34,195,230,.35),0 0 46px rgba(234,179,8,.22)}',
+    '#eyeOrb .o:after{content:"";position:absolute;inset:-11px;border-radius:50%;background:repeating-conic-gradient(rgba(34,195,230,0) 0 8deg,rgba(34,195,230,.65) 8deg 10deg,rgba(234,179,8,.65) 10deg 12deg,rgba(234,179,8,0) 12deg 20deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);animation:eyeHalo 34s linear infinite;pointer-events:none}',
+    '@keyframes eyeHalo{to{transform:rotate(360deg)}}',
+    '#eyeOrb>u{background:linear-gradient(90deg,#22c3e6,#eab308);color:#141003;border-color:#a5f3fc;box-shadow:0 0 14px rgba(34,195,230,.5),0 0 22px rgba(234,179,8,.35);letter-spacing:.14em}',
+    '#eyeOrb>small.eye-sub2{letter-spacing:.08em}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -88,16 +95,23 @@
   /* ── orbit seat next to Anubis + home tile (same furniture as Anubis) ── */
   function orbit() {
     var ew = document.querySelector('#pxH .ew'); if (!ew) return false;
+    ew.classList.add('eyeOn');   /* Eye EXTRA CSS adds the bottom-centre grid row e */
     var o = document.getElementById('eyeOrb');
     if (!o || o.parentNode !== ew) {
       if (o) o.remove();
-      o = document.createElement('div'); o.id = 'eyeOrb'; o.className = 'alv';
-      o.innerHTML = '<div class="pil"></div><div class="m"><div class="rg"></div><div class="ph"><span style="display:block;line-height:0">' + emblem('var(--ac)', 'var(--ac2)', 42) + '</span><div class="al-eye"></div></div><div class="ob"></div><div class="ob o2"></div></div><u>EYE OF RA</u><small><i></i><span>21 PATTERNS · LIVE HUNT</span></small>';
+      o = document.createElement('div'); o.id = 'eyeOrb'; o.className = 'ews e eye-seat';
+      o.innerHTML = '<div class="o"><img src="holo-orb-g.jpg" alt=""><b>100%<small>WIN</small></b></div><u>EYE OF RA</u><small class="eye-sub2"></small>';
       o.addEventListener('click', function (ev) { ev.stopPropagation(); openEye(); });
-      var anb = document.getElementById('anbOrb');
-      if (anb && anb.parentNode === ew && anb.nextSibling) ew.insertBefore(o, anb.nextSibling); else ew.insertBefore(o, ew.firstChild);
+      ew.appendChild(o);   /* named grid-area e seats it - no absolute stacking, no overlap */
     }
     paint(o);
+    var C = null; try { C = window.EYE_DATA && window.EYE_DATA.combo; } catch (e) { }
+    var cpT = C && C.championPerfectTriple;
+    var pct = cpT && cpT.wfWinTriple != null ? Math.round(cpT.wfWinTriple * 100) + '%<small>WIN</small>' : '100%<small>WIN</small>';
+    var sub = cpT ? (cpT.wfClosed + ' TRADES \u00b7 RESEARCH ONLY') : 'PATTERNS + ADVANCED \u00b7 RESEARCH';
+    var b = o.querySelector('.o b'), sm = o.querySelector('.eye-sub2');
+    if (b && b.innerHTML !== pct) b.innerHTML = pct;
+    if (sm && sm.textContent !== sub) sm.textContent = sub;
     return true;
   }
   var orbObs = null;
