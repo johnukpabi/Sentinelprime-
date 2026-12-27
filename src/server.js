@@ -100,8 +100,10 @@ const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');   /* owner De
 fs.mkdirSync(DATA, { recursive: true });
 try { const SNAP = path.join(__dirname, 'data'); if (path.resolve(DATA) !== path.resolve(SNAP)) { (function walk(d, r) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const rel = r ? r + '/' + e.name : e.name, dst = path.join(DATA, rel); if (e.isDirectory()) { fs.mkdirSync(dst, { recursive: true }); walk(path.join(d, e.name), rel); } else if (!fs.existsSync(dst)) fs.copyFileSync(path.join(d, e.name), dst); } })(SNAP, ''); } } catch (e) { console.error('data seed', e.message); }
 const SESS_ENV = process.env.SESS_SECRET || process.env.SESSION_SECRET || '';   /* signed stay-signed-in cookie secret (env survives deploys, disk does not) */
-const SESS_SECRET = SESS_ENV || (process.env.ASSISTANT_CODE ? 'sfx-sess:' + process.env.ASSISTANT_CODE : '');
+const SESS_SECRET = SESS_ENV || (process.env.ASSISTANT_CODE ? 'sfx-sess:' + process.env.ASSISTANT_CODE : '') || (process.env.OANDA_API_TOKEN ? 'sfx-sess-oanda:' + process.env.OANDA_API_TOKEN : '');
 const SESS_ON = !!SESS_SECRET;
+const SESS_SRC = SESS_ENV ? 'env' : process.env.ASSISTANT_CODE ? 'assistant' : process.env.OANDA_API_TOKEN ? 'oanda' : 'off';   /* health-only source label, never the secret */
+if (!SESS_ON) console.log('[SESS] no SESSION_SECRET/ASSISTANT_CODE/OANDA token on this host - stay-signed-in cookies are OFF until the owner sets SESSION_SECRET in Railway Variables');
 const load = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return d; } };
 const save = (f, v) => { try { fs.writeFileSync(path.join(DATA, f), JSON.stringify(v)); } catch (e) { console.error('save', f, e.message); } };
 
@@ -3263,7 +3265,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>cTrader · Sentinel FX Prime</title><body style="background:#0b0b0c;color:#eee;font:16px system-ui;padding:28px;text-align:center"><div style="font-size:54px">${ok ? '✅' : '⚠️'}</div><h2 style="color:#f6cc4c">${ok ? 'Connected' : 'Not connected'}</h2><p style="line-height:1.5">${msg}</p><a href="/" style="display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#f6cc4c;color:#000;font-weight:700;text-decoration:none">Back to Sentinel FX Prime</a></body>`);
     }
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_ON ? 'env' : 'off', openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_SRC, openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
     // Public, read-only, sanitized telemetry for the user's external status monitor.
     // No signals, account data, settings, logs, or credentials are included.
     if (url.pathname === '/api/agent-status' && req.method === 'GET') {
