@@ -39,11 +39,35 @@ try {
   club = (hp.hundredPercentClub || []).slice(0, 8).map((c) => ({ symbol: c.symbol, tf: c.tf, pattern: c.pattern, mode: c.mode, planR: c.planR, testClosed: c.testClosed, testExpTRIPLE: c.testExpTRIPLE, trainWin: c.trainWin }));
 } catch (e) { /* 100% hunt sheet not baked yet — the Eye page hides the club card */ }
 
+let combo = null;
+try {
+  const cp = JSON.parse(fs.readFileSync(path.join(TOOLS, 'eyeofra-huntbtccombo-report.json'), 'utf8'));
+  if (cp && cp.candidatesTested) {
+    const slimE = (c) => c && ({ tf: c.tf, kind: c.kind, family: c.family, mode: c.mode, plan: c.planR, wfClosed: c.wfClosed, wfWin: c.wfWin, wfWinTriple: c.wfWinTriple, wfExpTRIPLE: c.wfExpTRIPLE, wfExpBASE: c.wfExpBASE, wfFolds: c.wfFolds });
+    const DS = cp.sequentialDesk || {};
+    combo = {
+      candidatesTested: cp.candidatesTested, generatedAt: cp.generatedAt,
+      datasets: cp.datasets, famSummary: cp.famSummary,
+      championPerfectTriple: slimE(cp.championPerfectTriple),
+      championPerfect: slimE(cp.championPerfect),
+      perfectTripleTop: (cp.perfectTripleWF || []).slice(0, 6).map(slimE),
+      perfectTop: (cp.perfectWF || []).slice(0, 4).map(slimE),
+      sequentialDesk: cp.sequentialDesk ? {
+        edges: DS.edges, minTrain50Closed: DS.minTrain50Closed,
+        candidatesTotal: DS.candidatesTotal, acceptedTotal: DS.acceptedTotal, skippedOverlap: DS.skippedOverlap,
+        train50InSample: DS.train50InSample, test50Unseen: DS.test50Unseen,
+        edgeList: (DS.edgeList || []).slice(0, 8),
+      } : null,
+    };
+  }
+} catch (e) { /* combined BTC hunt sheet not baked yet - Eye page hides combo cards */ }
+
+
 const data = {
   tool: 'tools/eyeofra-ui-data.js',
   generatedAt: REPORT.generatedAt,
   liveDeploymentAllowed: false,
-  club, clubTotal, club20plus, candidatesTested,
+  club, clubTotal, club20plus, candidatesTested, combo,
   symbolsTested: REPORT.symbols.length,
   confEdgeCombos: confEdge,
   candidate: {
