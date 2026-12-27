@@ -1,4 +1,4 @@
-/* v2.3.65 EYE OF RA - auto-live + premium medallion face (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.66 EYE OF RA - same alive interface as Anubis, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -41,6 +41,7 @@
 
   var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0 };
   var AUTO_MS = { '5m': 120000, '15m': 180000, '1h': 300000, '4h': 600000 };
+  G.tkI = 0; G.tkAt = 0;
   try { var s0 = localStorage.getItem('eyeofra.sym'); if (s0) G.sym = s0; var t0 = localStorage.getItem('eyeofra.tf'); if (TFS.some(function (x) { return x[0] === t0; })) G.tf = t0; if (localStorage.getItem('eyeofra.auto') === '0') G.auto = false; } catch (e) { }
   try { var h0 = JSON.parse(localStorage.getItem('eyeofra.hist.v1') || '[]'); if (Array.isArray(h0)) G.hist = h0.slice(0, 8); } catch (e) { }
   function saveHist() { try { localStorage.setItem('eyeofra.hist.v1', JSON.stringify(G.hist.slice(0, 8))); } catch (e) { } }
@@ -105,7 +106,18 @@
     '#eyePage .eye-autoPill.on{border-color:#2bf07a;color:#2bf07a;background:rgba(43,240,122,.08);box-shadow:0 0 14px rgba(43,240,122,.25)}',
     '#eyePage .eye-autoPill.on i{background:#2bf07a;box-shadow:0 0 8px #2bf07a;animation:eyePulse 1.6s ease-in-out infinite}',
     '@keyframes eyePulse{50%{opacity:.3}}',
-    '#eyePage .eye-autoStat{font:700 11px ui-monospace,monospace;color:var(--mu)}'
+    '#eyePage .eye-autoStat{font:700 11px ui-monospace,monospace;color:var(--mu)}',
+    '#eyePage .al-seg{grid-template-columns:repeat(4,1fr)}',
+    '#eyePage .al-seg .bl{width:calc((100% - 10px)/4)}',
+    '#eyePage.alv .al-tt h1{font-size:min(56px,13vw);letter-spacing:min(10px,2.4vw)}',
+    '#eyePage.alv .al-pt .eye-medal{position:relative;width:100%;height:100%;border:0}',
+    '#eyePage .al-pt .eye-emblem{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:none;height:100%}',
+    '#eyePage .as-halo .eye-medal{position:relative;width:104px;height:104px}',
+    '#eyePage .eye-chips.center{justify-content:center;max-width:100%;margin:12px auto 0}',
+    '#eyePage .eye-candles{margin-top:10px;border:1px solid rgba(var(--glow),.3);border-radius:14px;background:rgba(0,0,0,.35);padding:8px 6px 4px}',
+    '#eyePage .eye-candles .cap{display:flex;justify-content:space-between;gap:8px;font:800 9px Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--mu);padding:0 4px 4px}',
+    '#eyePage .al-row{cursor:pointer}',
+    '#eyePage .eye-famMeters{margin:2px 0 10px}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -119,7 +131,7 @@
     var m = document.querySelector('main'); if (!m) return null;
     var e = document.getElementById('eyePage');
     if (!e) { e = document.createElement('section'); e.id = 'eyePage'; e.dataset.tabs = 'eye'; e.style.display = curTab() === 'eye' ? '' : 'none'; m.appendChild(e); bind(e); }
-    e.classList.add('anb'); paint(e);
+    e.classList.add('anb'); e.classList.add('alv'); paint(e);
     return e;
   }
 
@@ -191,7 +203,7 @@
         var risk = Math.abs(entry - inv); if (!(risk > 0)) { inv = entry - best.side * (atr || entry * 0.001); risk = Math.abs(entry - inv); }
         lv = { entry: entry, inv: inv, tgt: entry + best.side * risk, risk: risk, atr: atr, patT: pb.t };
       }
-      G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, adxNow: ind.adx[rows.length - 1] };
+      G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, mini: rows.slice(-14), bestIdx: best ? best.index : -1, adxNow: ind.adx[rows.length - 1] };
       var hv = { sym: G.sym, tf: G.tf, verdict: best && best.conf.pass ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() };
       var hTop = G.hist[0];
       if (!(hTop && hTop.sym === hv.sym && hTop.tf === hv.tf && hTop.pattern === hv.pattern && hTop.verdict === hv.verdict && Date.now() - hTop.at < 10 * 60e3)) G.hist.unshift(hv);
@@ -201,21 +213,59 @@
   }
 
   /* ── page sections (Anubis layout: hero → hunt → verdict → proof → how → colours) ── */
+function tkListEye() {
+    var L = [];
+    if (G.res) L.push('LAST HUNT ' + G.res.sym + ' ' + String(G.res.tf).toUpperCase() + ' - ' + (G.res.best ? (G.res.best.conf.pass ? 'EYE SIGNAL' : pretty(G.res.best.pattern) + ' - WAIT') : 'NO PATTERN'));
+    L.push('WATCHING ' + G.sym + ' - ' + String(G.tf).toUpperCase());
+    L.push(G.auto ? 'AUTO-LIVE - HUNTING BY ITSELF' : 'AUTO OFF - TAP THE PILL TO START');
+    L.push('ONLY FULL CONFLUENCE OR SILENCE');
+    try { var C = window.EYE_DATA && window.EYE_DATA.combo; if (C && C.championPerfectTriple) L.push('BEST AFTER TRIPLE COST ' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% - n=' + C.championPerfectTriple.wfClosed); } catch (e) { }
+    return L;
+  }
+  function tkMsg(i) { var L = tkListEye(); return L.length ? L[i % L.length] : 'THE EYE IS OPEN'; }
+  function updTicker() {
+    var el = document.getElementById('eyeTk'); if (!el) return;
+    var now = Date.now();
+    if (now - (G.tkAt || 0) > 4500) { G.tkAt = now; G.tkI = ((G.tkI || 0) + 1) % 20; var t = tkMsg(G.tkI); if (el.textContent !== t) el.textContent = t; }
+  }
+  function eyeCountUp(el) {
+    if (!el || typeof requestAnimationFrame !== 'function' || !el.querySelectorAll) return;
+    el.querySelectorAll('[data-cnt]').forEach(function (b) {
+      var n = +b.getAttribute('data-cnt') || 0;
+      if (!n) { b.textContent = '0'; return; }
+      var s = (window.performance && performance.now) ? performance.now() : Date.now();
+      (function f(t) { var k = Math.min(1, (((t || 0) - s) / 900)); if (k < 0) k = 0; k = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); })(s);
+    });
+  }
   function heroHTML() {
     var D = null; try { D = window.EYE_DATA; } catch (e) { }
     var C = D && D.combo;
-    var chips = '<span>BTC <b>15m · 1H · 4H · 1D</b></span><span><b>5</b> EXIT PLANS</span><span>SEQUENTIAL <b>DESK</b></span><span>RESEARCH ONLY</span>';
-    if (C && C.championPerfectTriple) chips += '<span>BEST AFTER TRIPLE COST <b>' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% · n=' + C.championPerfectTriple.wfClosed + '</b></span>';
-    return '<div class="gt-hero"><div class="k">SENTINEL PRIME \u00b7 THE ALL-SEEING HUNTER</div><h1>EYE OF RA</h1>' +
-      '<p>Every candle, read the moment it closes \u2014 then raised through advanced detectors, daily-trend and bank-lock exits, and a sequential verified-edge desk. Patterns alone are coin-flips; the Eye never trades on sight alone.</p>' +
-      '<button type="button" class="tw" data-eyego="1">START THE HUNT</button><div class="eye-chips">' + chips + '</div><div class="eye-disc"></div><div class="eye-emblem"><div class="eye-medal">' + emblem('var(--ac)', 'var(--ac2)', 92) + '</div></div></div>';
+    var chips = '<span>BTC <b>15m - 1H - 4H - 1D</b></span><span><b>5</b> EXIT PLANS</span><span>SEQUENTIAL <b>DESK</b></span><span>RESEARCH ONLY</span>';
+    if (C && C.championPerfectTriple) chips += '<span>BEST AFTER TRIPLE COST <b>' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% - n=' + C.championPerfectTriple.wfClosed + '</b></span>';
+    var sigN = 0, waitN = 0;
+    G.hist.forEach(function (x) { if (x.verdict === 'SIGNAL') sigN++; else if (x.verdict === 'WAIT') waitN++; });
+    var h = '<div class="al-hero"><div class="al-halo">' +
+      '<svg class="al-r1" viewBox="0 0 320 320"><defs><path id="eyeCP" d="M160,160 m-146,0 a146,146 0 1,1 292,0 a146,146 0 1,1 -292,0"/></defs><circle cx="160" cy="160" r="155" fill="none" stroke="var(--ac)" stroke-opacity=".45"/><text font-size="13" font-family="Georgia,serif" font-weight="700" fill="var(--ac)" fill-opacity=".9" letter-spacing="3"><textPath href="#eyeCP">EYE OF RA \u2726 ALL-SEEING HUNTER \u2726 EVERY CANDLE CLOSE \u2726 AUTO-LIVE \u2726 100% OR SILENCE \u2726 </textPath></text></svg>' +
+      '<svg class="al-r2" viewBox="0 0 320 320"><circle cx="160" cy="160" r="134" fill="none" stroke="var(--ac2)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 9 30 9" stroke-linecap="round"/><circle cx="160" cy="160" r="142" fill="none" stroke="var(--ac)" stroke-opacity=".35" stroke-dasharray="1 5"/></svg></div>' +
+      '<div class="lx-ray"></div><div class="lx-floor"></div>' +
+      '<div class="al-pt"><div class="eye-emblem eye-medal">' + emblem('var(--ac)', 'var(--ac2)', 150) + '</div><div class="al-eye"></div></div><div class="al-gz"></div>' +
+      '<div class="al-tt"><h1>EYE OF RA</h1><p>SENTINEL PRIME \u00b7 THE ALL-SEEING HUNTER</p>' +
+      '<div class="al-tk"><i></i><span id="eyeTk">' + esc(tkMsg(0)) + '</span></div>' +
+      '<div class="lx-pills"><span><i class="c"></i>AUTO-LIVE \u00b7 24/7</span><span><i class="g"></i>EVERY CANDLE CLOSE</span><span><i class="v"></i>RESEARCH ONLY</span></div></div></div>';
+    h += '<div class="al-hud"><div><b data-cnt="' + G.hist.length + '">' + G.hist.length + '</b><span>CHARTS SCANNED</span></div><div><b data-cnt="' + sigN + '">' + sigN + '</b><span>EYE SIGNALS</span></div><div><b data-cnt="' + waitN + '">' + waitN + '</b><span>WAITING</span></div></div>';
+    h += '<div class="eye-chips center">' + chips + '</div>';
+    return h;
   }
   function pickHTML() {
     var syms = symList(), cur = syms.indexOf(G.sym) >= 0 ? G.sym : syms[0];
     return '<select class="eye-sym" id="eyeSym">' + syms.map(function (s) { return '<option value="' + esc(s) + '"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-      '<div class="gt-sty">' + TFS.map(function (x) { return '<button type="button" class="' + (G.tf === x[0] ? 'on' : '') + '" data-etf="' + x[0] + '"><b>' + x[1] + '</b><span>' + (x[0] === '4h' ? 'pattern home' : 'closed bars') + '</span></button>'; }).join('') + '</div>';
+      '<div class="al-seg"><div class="bl" style="transform:translateX(' + ((TFS.findIndex ? TFS.findIndex(function (x) { return x[0] === G.tf; }) : 0) * 100) + '%)"></div>' + TFS.map(function (x) { return '<button type="button" class="' + (G.tf === x[0] ? 'on' : '') + '" data-etf="' + x[0] + '">' + x[1] + '<small>' + (x[0] === '4h' ? 'pattern home' : 'closed bars') + '</small></button>'; }).join('') + '</div>';
   }
   function busyHTML() { return '<div class="gt-busy gt-xr"><div class="gt-xo"><span style="position:absolute;inset:14px;display:flex;align-items:center;justify-content:center">' + emblem('var(--ac)', 'var(--ac2)', 76) + '</span><i></i></div><b>The Eye is reading every candle</b><span>21 patterns \u00b7 confluence families \u00b7 closed bars only</span></div>'; }
+  function famMeter(label, v) {
+    var w = v == null ? 0 : v ? 100 : 12;
+    return '<div class="eye-meter"><span>' + label + '</span><span class="bar"><i style="width:' + w + '%' + (v ? '' : ';background:#ff5a6e;opacity:.55') + '"></i></span><span class="v">' + (v == null ? '-' : v ? 'ALIGNED' : 'MISSING') + '</span></div>';
+  }
   function famRow(label, v, yes, no) {
     if (v == null) return '<div><b>' + label + '</b><span class="na">— not enough data</span></div>';
     return '<div><b>' + label + '</b><span class="' + (v ? 'ok' : 'no') + '">' + (v ? '✓ ' + yes : '✗ ' + no) + '</span></div>';
@@ -237,11 +287,11 @@
     if (best && r.lv) {
       var dp = dpFor(r.lv.entry);
       h += '<div class="gt-card"><div class="hd">RESEARCH LEVELS · ' + esc(r.sym) + '</div><div class="sub">' + esc(pretty(best.pattern)) + ' closed ' + lag(r.lv.patT) + ' (Lagos) · invalidation at the pattern extreme + 0.12 ATR · 1R target · research only</div>' +
-        '<div class="gt-lv"><span><small>ENTRY · LAST CLOSE</small>' + fx(r.lv.entry, dp) + '</span><span class="r"><small>STOP</small>' + fx(r.lv.inv, dp) + '</span><span class="g"><small>TARGET · 1R</small>' + fx(r.lv.tgt, dp) + '</span></div></div>';
+        '<div class="gt-lv"><span><small>ENTRY · LAST CLOSE</small>' + fx(r.lv.entry, dp) + '</span><span class="r"><small>STOP</small>' + fx(r.lv.inv, dp) + '</span><span class="g"><small>TARGET · 1R</small>' + fx(r.lv.tgt, dp) + '</span></div>' + candlesHTML(r) + '</div>';
     }
     if (best) {
       var cf = best.conf;
-      h += '<div class="gt-card"><div class="hd">THE EYE\'S CHECKLIST</div><div class="eye-ck">' +
+      h += '<div class="gt-card"><div class="hd">THE EYE\'S CHECKLIST</div><div class="eye-famMeters">' + famMeter('TREND', cf.trend) + famMeter('MOMENTUM', cf.momentum) + famMeter('VOLATILITY', cf.volatility) + '</div><div class="eye-ck">' +
         '<div><b>Pattern</b><span>' + esc(pretty(best.pattern)) + ' · ' + SD(best.side) + ' · strength ' + Math.round(best.strength * 100) + '%</span></div>' +
         famRow('Trend family (EMA50 / ADX-DI)', cf.trend, 'aligned', 'against') +
         famRow('Momentum family (RSI·MACD once)', cf.momentum, 'turning', 'not yet') +
@@ -254,6 +304,77 @@
     }).join('') + '</div>';
     h += '<div class="gt-tip">Hunted at ' + new Date(r.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.bars + ' closed candles read · research only</div>';
     return h;
+  }
+function candlesHTML(r) {
+    var B = r.mini || [];
+    if (B.length < 5) return '';
+    var W = 320, H = 84, pad = 8, hi = -Infinity, lo = Infinity, i, b;
+    for (i = 0; i < B.length; i++) { b = B[i]; if (b.h > hi) hi = b.h; if (b.l < lo) lo = b.l; }
+    if (!(hi > lo)) return '';
+    var yy = function (v) { return 8 + (hi - v) / (hi - lo) * (H - 18); };
+    var step = (W - pad * 2) / B.length, bw = Math.max(3, step * 0.55), parts = '';
+    for (i = 0; i < B.length; i++) {
+      b = B[i];
+      var x = pad + step * i + step / 2, bull = b.c >= b.o, col = bull ? '#2bf07a' : '#ff5a6e';
+      var yO = yy(b.o), yC = yy(b.c), top = Math.min(yO, yC), hh = Math.max(2, Math.abs(yO - yC));
+      parts += '<line x1="' + x.toFixed(1) + '" y1="' + yy(b.h).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + yy(b.l).toFixed(1) + '" stroke="' + col + '" stroke-width="1.3"/>' +
+        '<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="1.2" fill="' + col + '"/>';
+      if (r.bestIdx >= 0 && (B.length - B.length + (r.bars - B.length) + i) === r.bestIdx) parts += '<circle cx="' + x.toFixed(1) + '" cy="' + Math.max(7, yy(b.h) - 6).toFixed(1) + '" r="6.5" fill="none" stroke="#f2c94c" stroke-width="2.2"/>';
+    }
+    return '<div class="eye-candles"><div class="cap"><span>LAST ' + B.length + ' CLOSED CANDLES</span><span>' + esc(r.best ? pretty(r.best.pattern) : 'NO PATTERN') + '</span></div><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="84" preserveAspectRatio="none" aria-hidden="true">' + parts + '</svg></div>';
+  }
+  function eyeAgo(at) {
+    var sec = Math.max(0, Math.round((Date.now() - at) / 1000));
+    if (sec < 60) return sec + 's ago';
+    var m = Math.round(sec / 60);
+    if (m < 60) return m + 'm ago';
+    var hh = Math.round(m / 60);
+    return hh < 24 ? hh + 'h ago' : Math.round(hh / 24) + 'd ago';
+  }
+  function speaksHTML() {
+    if (!G.res || G.busy) return '';
+    var r = G.res, best = r.best;
+    var sig = 0, wait = 0;
+    G.hist.forEach(function (x) { if (x.verdict === 'SIGNAL') sig++; else if (x.verdict === 'WAIT') wait++; });
+    var qT, qX;
+    if (best && best.conf.pass) { qT = 'WHY THE EYE FIRES'; qX = pretty(best.pattern) + ' on ' + r.sym + ' ' + String(r.tf).toUpperCase() + ' passed trend, momentum and volatility together at the close of ' + lag(best.t) + ' (Lagos). The levels are research only - the strict gate still decides any live trading.'; }
+    else if (best) {
+      var miss = [];
+      if (!best.conf.trend) miss.push('trend');
+      if (!best.conf.momentum) miss.push('momentum');
+      if (!best.conf.volatility) miss.push('volatility');
+      qT = 'WHY THE EYE WAITS';
+      qX = pretty(best.pattern) + ' is on the chart, but the ' + miss.join(' + ') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. A pattern on sight alone is a coin-flip - the Eye waits for the whole family, then speaks.';
+    } else { qT = 'THE EYE IS OPEN'; qX = 'No candlestick pattern on the last 40 closed candles of ' + r.sym + ' ' + String(r.tf).toUpperCase() + '. It keeps watching every close by itself - silence until the setup is whole.'; }
+    var h = '<div class="alk"><i></i>THE HALL OF THE EYE</div><div class="as-fold"><div class="as-fr">\u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726</div>' +
+      '<div class="as-hd as-ban"><div class="as-beam"></div><div class="as-halo"><i class="r2"></i><i class="r1"></i><div class="eye-medal eye-emblem">' + emblem('var(--ac)', 'var(--ac2)', 64) + '</div></div><h3 class="as-h">THE EYE SPEAKS</h3><p class="as-sub">EVERY HUNT, ON RECORD</p><span class="as-whoc">AUTO-LIVE \u00b7 CLOSED CANDLES ONLY</span><div class="as-ank"><span>\u25c6</span><span>\u2726</span><span>\u25c6</span></div></div>' +
+      '<div class="as-st"><div><em>' + G.hist.length + '</em><span>HUNTS ON RECORD</span></div><div><em>' + sig + '</em><span>EYE SIGNALS</span></div><div><em>' + wait + '</em><span>WAITING</span></div></div>' +
+      '<div class="as-scr"><b>' + qT + '</b><p>\u201c' + esc(qX) + '\u201d</p></div>' +
+      '<div class="as-kg"><i>\u25c6</i><div><b>THE EYE\'S ASSURANCE</b><span>Every bar judged at its close, plans sealed the instant they form, n standing beside every %. Nothing is believed until it survives triple cost.</span></div></div>';
+    var seen = {}, mk = [];
+    G.hist.forEach(function (x) { if (!seen[x.sym]) { seen[x.sym] = 1; mk.push(x); } });
+    if (mk.length) h += '<div class="as-lab">YOUR MARKETS \u00b7 TAP ONE</div><div class="as-mk">' + mk.slice(0, 10).map(function (x) {
+      return '<button type="button" class="' + (x.sym === G.sym ? 'on' : '') + '" data-eywatch="' + esc(x.sym) + '" data-eytf="' + esc(x.tf || G.tf) + '"><b>' + esc(x.sym) + '</b><span>' + esc(x.verdict) + '</span><i>' + esc(String(x.tf || '').toUpperCase()) + ' \u00b7 ' + eyeAgo(x.at) + '</i></button>';
+    }).join('') + '</div>';
+    return h + '</div>';
+  }
+  function watchHTML() {
+    if (!G.hist.length) return '';
+    var L = G.hist.slice(0, 8);
+    var h = '<div class="alk"><i></i>THE EYE IS WATCHING \u00b7 <em>' + L.length + '</em></div><div class="al-wt">';
+    h += L.map(function (x) {
+      var sig = x.verdict === 'SIGNAL', wait = x.verdict === 'WAIT';
+      var chip = sig ? '<span class="al-ch al-ct">EYE SIGNAL</span>' : wait ? '<span class="al-ch al-cr2">WAIT</span>' : '<span class="al-ch al-cw">WATCHING</span>';
+      var thumb = 'al-th' + (sig ? ' grn' : wait ? ' amb' : '');
+      var cur = !!(G.res && G.res.sym === x.sym && G.res.tf === x.tf && !G.busy);
+      var lv = '';
+      if (cur && G.res.lv) {
+        var dp = dpFor(G.res.lv.entry);
+        lv = '<div class="al-lv4"><span><small>ENTRY</small>' + fx(G.res.lv.entry, dp) + '</span><span><small>STOP</small>' + fx(G.res.lv.inv, dp) + '</span><span><small>TARGET 1R</small>' + fx(G.res.lv.tgt, dp) + '</span><span><small>CONF</small>' + (G.res.best ? Math.round(G.res.best.conf.score / 3 * 100) + '%' : '-') + '</span></div>';
+      }
+      return '<div class="al-row" data-eywatch="' + esc(x.sym) + '" data-eytf="' + esc(x.tf || '') + '"><div class="' + thumb + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt"><b class="al-n">' + esc(x.sym) + ' \u00b7 ' + esc(String(x.tf || '').toUpperCase()) + '</b>' + chip + '</div><div class="al-sub">' + esc(x.pattern ? pretty(x.pattern) : 'no pattern') + ' \u00b7 hunted ' + lag(x.at) + ' \u00b7 ' + eyeAgo(x.at) + '</div>' + lv + '</div></div>';
+    }).join('');
+    return h + '</div>';
   }
   function pctOr(v) { return v == null ? '—' : (v * 100).toFixed(2) + '%'; }
   function expOr(v) { return v == null ? '—' : (v >= 0 ? '+' : '') + (+v).toFixed(4) + 'R'; }
@@ -334,15 +455,16 @@
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     if (G.res && !G.busy) h += resHTML(G.res);
+    h += speaksHTML();
+    h += watchHTML();
     h += proofHTML();
     h += howHTML();
-    if (G.hist.length) h += '<div class="gt-h"><b>◆</b>RECENT HUNTS</div><div class="gt-card gt-hist">' + G.hist.slice(0, 8).map(function (x) {
-      return '<div><span>' + (x.verdict === 'SIGNAL' ? '◆' : x.verdict === 'WAIT' ? '◇' : '—') + ' ' + esc(x.sym) + ' ' + esc(String(x.tf || '').toUpperCase()) + '</span><span>' + esc(x.verdict) + '</span><span>' + esc(pretty(x.pattern)) + '</span><em>' + lag(x.at) + '</em></div>'; }).join('') + '</div>';
     h += thmHTML();
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
     if (sel && symList().indexOf(G.sym) < 0) G.sym = sel.value;
     updAutoStat();
+    eyeCountUp(el);
     try { if (_sy && window.scrollTo) window.scrollTo(0, _sy); if (_mn && _msy && _mn.scrollTop !== _msy) _mn.scrollTop = _msy; } catch (e) { }
   }
 
@@ -351,6 +473,8 @@
     el.addEventListener('click', function (ev) {
       var go = ev.target.closest && ev.target.closest('[data-eyego]');
       if (go) { hunt(); return; }
+      var wt = ev.target.closest && ev.target.closest('[data-eywatch]');
+      if (wt) { G.sym = wt.getAttribute('data-eywatch'); var wtf = wt.getAttribute('data-eytf'); if (wtf && TFS.some(function (x) { return x[0] === wtf; })) G.tf = wtf; try { localStorage.setItem('eyeofra.sym', G.sym); localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var au = ev.target.closest && ev.target.closest('[data-eyauto]');
       if (au) { G.auto = !G.auto; try { localStorage.setItem('eyeofra.auto', G.auto ? '1' : '0'); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var tfb = ev.target.closest && ev.target.closest('[data-etf]');
@@ -382,6 +506,6 @@
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
 })();
