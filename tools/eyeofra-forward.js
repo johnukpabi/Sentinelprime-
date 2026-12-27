@@ -218,26 +218,52 @@ async function main() {
   ledger.signals.sort((a, b) => (a.ruleId < b.ruleId ? -1 : 1) || (a.signalBarT - b.signalBarT));
   fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 1));
 
+  const pctTs = (x) => (x == null ? '—' : (x * 100).toFixed(2) + '%');
+  const fxR = (x) => (x == null ? '—' : (x >= 0 ? '+' : '') + x.toFixed(4) + 'R');
+  const statsFor = (ruleId) => {
+    const sigs = ledger.signals.filter((x) => x.ruleId === ruleId);
+    const closed = sigs.filter((x) => x.status === 'CLOSED');
+    const winsT = closed.filter((x) => x.netTRIPLE > 0).length;
+    const avg = (k) => (closed.length ? closed.reduce((a, x) => a + (x[k] || 0), 0) / closed.length : null);
+    return { sigs, closed, winsT, winRate: closed.length ? winsT / closed.length : null,
+      expBASE: avg('netBASE'), expDOUBLE: avg('netDOUBLE'), expTRIPLE: avg('netTRIPLE') };
+  };
+  const stA = statsFor(RULES[0].id), stB = statsFor(RULES[1].id);
+  const totSigs = stA.sigs.length + stB.sigs.length;
+  const totClosed = stA.closed.length + stB.closed.length;
+  const verdictOf = (st) => (st.closed.length === 0 ? 'WAITING — no closed trades yet'
+    : st.winsT === st.closed.length ? `100% SO FAR (n=${st.closed.length}) — keep testing`
+    : `BELOW 100% — ${st.winsT}/${st.closed.length} wins`);
+
   const L = [];
   L.push('# Eye of Ra — Forward Demo Tracker (Step 2)');
   L.push('');
-  L.push(`- Frozen at: **${ledger.frozenAt}**. Only signals closing after this moment count. Rules never change after freezing.`);
-  L.push('- Demo only. No orders placed. This is the proof test for live money.');
-  for (const rule of RULES) {
-    const sigs = ledger.signals.filter((s) => s.ruleId === rule.id);
-    const closed = sigs.filter((s) => s.status === 'CLOSED');
-    const winsT = closed.filter((s) => s.netTRIPLE > 0).length;
-    const expT = closed.length ? closed.reduce((a, s) => a + (s.netTRIPLE || 0), 0) / closed.length : null;
-    L.push('');
-    L.push(`## ${rule.id} — ${rule.detector} 4H ${rule.mode} ${rule.plan.name}`);
-    L.push(`- Signals recorded: ${sigs.length} · Closed: ${closed.length} · Wins after triple cost: ${closed.length ? winsT + '/' + closed.length + ' (' + (winsT / closed.length * 100).toFixed(1) + '%)' : '—'} · Avg profit TRIPLE: ${expT == null ? '—' : (expT >= 0 ? '+' : '') + expT.toFixed(4) + 'R'} · Still open: ${sigs.length - closed.length}`);
-    for (const s of sigs) {
-      L.push(`- ${s.status === 'CLOSED' ? (s.netTRIPLE > 0 ? 'WIN' : 'LOSS') : 'OPEN'} ${s.symbol} signal ${s.signalTime} entry ${s.entry}` +
-        (s.status === 'CLOSED' ? ` exit ${s.exitTime} (${s.why}) netTRIPLE ${s.netTRIPLE >= 0 ? '+' : ''}${s.netTRIPLE}R` : ` lastClose ${s.lastCloseSeen}`));
+  L.push(`- Research/demo only — **liveDeploymentAllowed = false**. No orders placed. This is the proof test for live money.`);
+  L.push(`- Frozen at **${ledger.frozenAt}** · 18 crypto coins · 4H · only signals closing after the freeze count · rules never change after freezing.`);
+  L.push(`- Signals recorded **${totSigs}** · Closed **${totClosed}** · Still open **${totSigs - totClosed}**. Every % beside its n.`);
+  L.push('');
+  L.push('## Frozen rules — forward scoreboard');
+  L.push('');
+  L.push('| Rule | Signals | Closed n | Wins TRIPLE | Win TRIPLE | Exp BASE | Exp DOUBLE | Exp TRIPLE | Open | Verdict |');
+  L.push('|------|---------|----------|-------------|------------|----------|------------|------------|------|---------|');
+  for (const [rule, st] of [[RULES[0], stA], [RULES[1], stB]]) {
+    L.push(`| ${rule.detector} · ${rule.mode} · ${rule.plan.name} · 4H | ${st.sigs.length} | ${st.closed.length} | ${st.winsT}/${st.closed.length} | ${pctTs(st.winRate)} | ${fxR(st.expBASE)} | ${fxR(st.expDOUBLE)} | ${fxR(st.expTRIPLE)} | ${st.sigs.length - st.closed.length} | **${verdictOf(st)}** |`);
+  }
+  L.push('');
+  L.push('## Every forward signal');
+  L.push('');
+  if (totSigs === 0) {
+    L.push('No signals yet since the freeze. New signals appear here after each run.');
+  } else {
+    L.push('| Rule | Coin | Signal time (close) | Entry | Wide stop | Status | Exit time | Why | Net TRIPLE | Last close |');
+    L.push('|------|------|---------------------|-------|-----------|--------|-----------|-----|------------|------------|');
+    for (const s of ledger.signals) {
+      const st = s.status === 'CLOSED' ? (s.netTRIPLE > 0 ? 'WIN' : 'LOSS') : 'OPEN';
+      L.push(`| ${s.ruleId.split('-')[1]} | ${s.symbol} | ${s.signalTime} | ${s.entry} | ${s.wideStop} | ${st} | ${s.exitTime || '—'} | ${s.why || '—'} | ${s.status === 'CLOSED' ? fxR(s.netTRIPLE) : '—'} | ${s.lastCloseSeen} |`);
     }
   }
   L.push('');
-  L.push('_Ledger: tools/eyeofra-forward-ledger.json · Runner: tools/eyeofra-forward.js — run it again any day to add new signals and close finished trades._');
+  L.push(`_Ledger: tools/eyeofra-forward-ledger.json · Runner: tools/eyeofra-forward.js — same report style as the other Eye of Ra reports (every % beside its n). Run it again any day to add new signals and close finished trades._`);
   fs.writeFileSync(MD_PATH, L.join('\n') + '\n');
 
   console.log(`\n[forward] frozenAt=${ledger.frozenAt} signals=${ledger.signals.length} added=${added} updated=${updated}`);
