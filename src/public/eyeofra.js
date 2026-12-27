@@ -341,6 +341,23 @@
     '#eyePage .eye2-pilltx{white-space:normal;overflow:visible;text-overflow:clip}',
     '#eyePage .eye2-pillcell{font-size:10px}',
     '#eyePage .eye2-globe{margin:0}',
+    '#eyePage .eye4-emblem{height:42px;width:auto;border-radius:10px;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 82%)}',
+    '#eyePage .eye2-watchhd .eye4-emblem{height:36px}',
+    '#eyePage .eye2-pair{background-image:url(/eye4-topbar.jpg);background-size:100% 100%;border-color:transparent;box-shadow:none}',
+    '#eyePage .eye2-tf{background-image:url(/eye4-pillg.jpg);background-size:100% 100%;border-color:transparent}',
+    '#eyePage .eye2-tf.tf4h{background-image:url(/eye4-pillb.jpg);background-size:100% 100%}',
+    '#eyePage .eye2-bannerWrap{background-image:url(/eye4-banner.jpg);background-size:100% 100%;background-color:#000}',
+    '#eyePage .eye2-bannerWrap .eye2-banner{background-color:transparent;background-image:none}',
+    '#eyePage .eye2-livehunt{background-image:url(/eye4-livehunt.jpg);background-size:100% 100%;border-color:transparent}',
+    '#eyePage .eye-autoPill.on{background-image:url(/eye4-autolive.jpg);background-size:100% 100%;border-color:transparent}',
+    '#eyePage .eye2-strip{background-image:url(/eye4-primestrip.jpg);background-size:100% 100%;border-color:transparent}',
+    '#eyePage .eye4-scanboard .eye2-pillcell{background-image:url(/eye4-pillbody.jpg);background-size:100% 100%;border-color:transparent;box-shadow:none;padding-left:26px}',
+    '#eyePage .eye4-scanboard .eye2-pillcell svg{display:none}',
+    '#eyePage .eye4-scanboard .eye2-pillcell.miss{background:#050505;border-color:rgba(255,207,63,.35);padding-left:8px}',
+    '#eyePage .eye4-scanboard .eye2-pillcell.miss svg{display:inline-flex}',
+    '#eyePage .eye2-tf{text-shadow:0 1px 4px #000,0 0 7px #000}',
+    '#eyePage .eye2-bannerWrap .eye2-banner{font-size:17px;letter-spacing:1.6px}',
+    '#eyePage .eye4-scanboard .eye2-pillcell svg{display:inline-flex}',
     '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
     '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
     '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
@@ -561,13 +578,13 @@ function resWatchHTML() {
     var r = G.res;
     var thumb = '<div class="eye2-thumb"><img class="eye2-thumbimg" src="/eye-globe.jpg" alt=""></div>';
     var levDash = '<div class="eye2-lev"><span><small>ENTRY</small><b>\u2014</b></span><span class="r"><small>STOP</small><b>\u2014</b></span><span class="g"><small>TARGET 1R</small><b>\u2014</b></span><span><small>CONF</small><b>\u2014</b></span></div>';
-    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted live \u00b7 tap HUNT THIS CHART NOW</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted live \u00b7 tap HUNT THIS CHART NOW</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
     var sub = best ? (pretty(best.pattern) + ' \u00b7 lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' \u00b7 ' + _hm) : ('No pattern on the last 40 closed candles \u00b7 ' + _hm);
     var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern \u2014 the Eye keeps watching every close';
-    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
+    return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
       '<div class="eye2-watchsub">' + esc(sub) + '</div>' +
       '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '\u2014') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '\u2014') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '\u2014') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '\u2014') + '</b></span></div></div>' +
       '<div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
@@ -782,7 +799,7 @@ function candlesHTML(r) {
     var stTxt = st === 'LOCKED' ? 'Locked' : st === 'FORMING' ? 'Forming' : st === 'BLOCKED' ? 'Blocked' : st === 'PENDING' ? 'Reading\u2026' : 'No Lock';
     var stCls = st === 'LOCKED' ? 'ok' : st === 'FORMING' || st === 'PENDING' ? 'warm' : st === 'BLOCKED' ? 'bad' : 'ok';
     var buyLbl = row && row.side < 0 ? 'SELL ' + (row.sym || G.sym) : row && row.side > 0 ? 'BUY ' + (row.sym || G.sym) : 'HUNT ' + G.sym;
-    var h = '<div class="eye2-card"><div class="eye2-lockhd">' + IC.shield + '<div><b>EYE LOCK</b><span class="eye2-lockst ' + stCls + '">' + esc(stTxt) + '</span></div></div>' +
+    var h = '<div class="eye2-card"><div class="eye2-lockhd"><img class="eye4-emblem" src="/eye4-shield.jpg" alt="">' + '<div><b>EYE LOCK</b><span class="eye2-lockst ' + stCls + '">' + esc(stTxt) + '</span></div></div>' +
       '<p class="eye2-locktx">One stable decision: 4H direction + 1H agreement + fresh 15m pattern.<br><em>Tapping timeframes never changes this lock.</em></p>';
     if (!row) {
       h += '<div class="eye2-lockmini"><span>' + (G.stable ? 'Reading ' + esc(G.sym) + ' on 4H + 1H + 15m\u2026' : 'Reading 4H + 1H + 15m together for ' + esc(G.sym) + '\u2026') + '</span></div>' +
@@ -863,7 +880,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var t8 = 'Regime: ADX ' + (r && r.lv && r.lv.adx != null ? fx(r.lv.adx, 2) : r && r.indicators && r.indicators.adx != null ? fx(r.indicators.adx, 2) : '—');
     var t9 = 'Focus: CONF ' + (r && r.best ? Math.round(r.best.conf.score / 3 * 100) + '%' : '—');
     var ready = !c6 && c1 && c2 && c4 && c5 && c7 && c9;
-    return '<div class="eye2-card"><div style="display:flex;align-items:center;gap:8px;color:#f2c94c"><span style="display:flex">' + IC.clip + '</span><div><div style="font:900 15px Inter,system-ui,sans-serif;letter-spacing:1px">EYE SCAN BOARD</div><div style="color:#9c8f6d;font-size:10px;font-weight:700">The Eye decision</div></div><span class="eye2-scanstatus' + (c6 ? ' busy' : '') + '">' + IC.check + (ready ? 'All Systems Aligned' : c6 ? 'Scanning…' : 'Watching') + '</span></div>' +
+    return '<div class="eye2-card eye4-scanboard"><div style="display:flex;align-items:center;gap:8px;color:#f2c94c"><span style="display:flex">' + IC.clip + '</span><div><div style="font:900 15px Inter,system-ui,sans-serif;letter-spacing:1px">EYE SCAN BOARD</div><div style="color:#9c8f6d;font-size:10px;font-weight:700">The Eye decision</div></div><span class="eye2-scanstatus' + (c6 ? ' busy' : '') + '">' + IC.check + (ready ? 'All Systems Aligned' : c6 ? 'Scanning…' : 'Watching') + '</span></div>' +
       '<div class="eye2-scanpills">' + ok(c1) + t1 + '</span></span>' + ok(c2) + t2 + '</span></span>' + ok(c3) + t3 + '</span></span>' + ok(c4) + t4 + '</span></span>' + ok(c5) + t5 + '</span></span>' + ok(c6) + t6 + '</span></span>' + ok(c7) + t7 + '</span></span>' + ok(c8) + t8 + '</span></span>' + ok(c9) + t9 + '</span></span></div></div>';
   }
   function allMarketsHTML() {
