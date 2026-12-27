@@ -239,12 +239,12 @@ async function main() {
   L.push('# Eye of Ra — Forward Demo Tracker (Step 2)');
   L.push('');
   L.push(`- Research/demo only — **liveDeploymentAllowed = false**. No orders placed. This is the proof test for live money.`);
-  L.push(`- Frozen at **${ledger.frozenAt}** · 18 crypto coins · 4H · only signals closing after the freeze count · rules never change after freezing.`);
+  L.push(`- Frozen at **${ledger.frozenAt}** · 18 crypto coins · 4H close only · only signals closing after the freeze count · rules never change after freezing.`);
   L.push(`- Signals recorded **${totSigs}** · Closed **${totClosed}** · Still open **${totSigs - totClosed}**. Every % beside its n.`);
   L.push('');
   L.push('## Frozen rules — forward scoreboard');
   L.push('');
-  L.push('| Rule | Signals | Closed n | Wins TRIPLE | Win TRIPLE | Exp BASE | Exp DOUBLE | Exp TRIPLE | Open | Verdict |');
+  L.push('| Rule | Signals | Closed n | Wins TRIPLE | Win TRIPLE | Exp BASE | Exp DOUBLE | Exp TRIPLE | Open | Status |');
   L.push('|------|---------|----------|-------------|------------|----------|------------|------------|------|---------|');
   for (const [rule, st] of [[RULES[0], stA], [RULES[1], stB]]) {
     L.push(`| ${rule.detector} · ${rule.mode} · ${rule.plan.name} · 4H | ${st.sigs.length} | ${st.closed.length} | ${st.winsT}/${st.closed.length} | ${pctTs(st.winRate)} | ${fxR(st.expBASE)} | ${fxR(st.expDOUBLE)} | ${fxR(st.expTRIPLE)} | ${st.sigs.length - st.closed.length} | **${verdictOf(st)}** |`);
@@ -255,15 +255,20 @@ async function main() {
   if (totSigs === 0) {
     L.push('No signals yet since the freeze. New signals appear here after each run.');
   } else {
-    L.push('| Rule | Coin | Signal time (close) | Entry | Wide stop | Status | Exit time | Why | Net TRIPLE | Last close |');
-    L.push('|------|------|---------------------|-------|-----------|--------|-----------|-----|------------|------------|');
+    L.push('| Rule | Coin | Signal | Entry · Wide stop | Status |');
+    L.push('|------|------|--------|-------------------|--------|');
     for (const s of ledger.signals) {
-      const st = s.status === 'CLOSED' ? (s.netTRIPLE > 0 ? 'WIN' : 'LOSS') : 'OPEN';
-      L.push(`| ${s.ruleId.split('-')[1]} | ${s.symbol} | ${s.signalTime} | ${s.entry} | ${s.wideStop} | ${st} | ${s.exitTime || '—'} | ${s.why || '—'} | ${s.status === 'CLOSED' ? fxR(s.netTRIPLE) : '—'} | ${s.lastCloseSeen} |`);
+      const mode = RULES.find((r) => r.id === s.ruleId).mode;
+      const stat = s.status === 'CLOSED'
+        ? `${s.netTRIPLE > 0 ? 'WIN' : 'LOSS'} · ${s.why} · netTRIPLE ${fxR(s.netTRIPLE)} · exit ${s.exitTime}`
+        : `OPEN · still open · last close ${s.lastCloseSeen}`;
+      L.push(`| ${s.ruleId.split('-')[1]} | ${s.symbol} | BUY · threeWhiteSoldiers ${mode} · ${s.signalTime} | ${s.entry} · ${s.wideStop} | ${stat} |`);
     }
+    L.push('');
+    L.push(`Updated at ${new Date().toISOString().slice(0, 16).replace('T', ' ')} · fresh closed 4H candles read · research only`);
   }
   L.push('');
-  L.push(`_Ledger: tools/eyeofra-forward-ledger.json · Runner: tools/eyeofra-forward.js — same report style as the other Eye of Ra reports (every % beside its n). Run it again any day to add new signals and close finished trades._`);
+  L.push(`_Ledger: tools/eyeofra-forward-ledger.json · Runner: tools/eyeofra-forward.js — report style matched to the app Eye page (scan-board rows: coin · side+pattern · status; every % beside its n). Run it again any day to add new signals and close finished trades._`);
   fs.writeFileSync(MD_PATH, L.join('\n') + '\n');
 
   console.log(`\n[forward] frozenAt=${ledger.frozenAt} signals=${ledger.signals.length} added=${added} updated=${updated}`);
