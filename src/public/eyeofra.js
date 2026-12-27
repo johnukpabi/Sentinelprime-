@@ -502,7 +502,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); try { document.body.classList.add('eye4gold'); } catch (e) { } var _epg = page(); try { if (_epg) { _epg.style.backgroundImage = 'url(/eye4-bg.jpg)'; _epg.style.backgroundSize = '100% 100%'; _epg.style.backgroundColor = '#caa53d'; } var _mng = document.querySelector('main'); if (_mng) { _mng.style.backgroundImage = 'url(/eye4-bg.jpg)'; _mng.style.backgroundSize = '100% 100%'; _mng.style.backgroundColor = '#caa53d'; } } catch (e) { } render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && autoDue()) hunt(true); }
+  function openEye() { css(); try { document.body.classList.add('eye4gold'); } catch (e) { } var _epg = page(); try { if (_epg) { _epg.style.backgroundImage = 'url(/eye4-bg.jpg)'; _epg.style.backgroundSize = '100% 100%'; _epg.style.backgroundColor = '#caa53d'; } var _mng = document.querySelector('main'); if (_mng) { _mng.style.backgroundImage = 'url(/eye4-bg.jpg)'; _mng.style.backgroundSize = '100% 100%'; _mng.style.backgroundColor = '#caa53d'; } } catch (e) { } render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && G.auto) hunt(true); }   /* v2.3.76 owner 27 Dec: like Anubis on open (loadWatch(true)) — opening the Eye always scans fresh when AUTO-LIVE is on, no 10-minute wait */
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -1021,7 +1021,8 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var g = function (k, o) { if (k === 'eye') { try { openEye(); } catch (e) { } return 'eye'; } return f.apply(this, arguments); }; g._eye = true; window.PRIME_GO = g; })();
   function autoDue() {
     if (!G.auto || G.busy) return false;
-    if (G.lastTry && Date.now() - G.lastTry < (AUTO_MS[G.tf] || 180000)) return false;
+    var failWait = G.err && (!G.res || G.res.sym !== G.sym || G.res.tf !== G.tf);   /* v2.3.76: a failed hunt retries by itself in 30s, not after the full cadence */
+    if (G.lastTry && Date.now() - G.lastTry < (failWait ? 30000 : (AUTO_MS[G.tf] || 180000))) return false;
     if (!G.res || G.res.sym !== G.sym || G.res.tf !== G.tf) return true;
     return Date.now() - G.res.at >= (AUTO_MS[G.tf] || 180000);
   }
@@ -1031,10 +1032,11 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     if (!G.auto) t = 'AUTO OFF - tap the pill to switch the Eye on';
     else if (G.busy) t = 'AUTO-LIVE - reading every candle...';
     else if (G.res) { var wait = (AUTO_MS[G.tf] || 180000) - (Date.now() - G.res.at); t = 'AUTO-LIVE - last hunt ' + new Date(G.res.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + (wait > 0 ? ' - next in ' + Math.ceil(wait / 1000) + 's' : ' - due now'); }
-    else if (G.err) t = 'AUTO-LIVE - tap HUNT THIS CHART NOW to retry';
+    else if (G.err) t = 'AUTO-LIVE - retrying by itself...';
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { try { var _isEye = curTab() === 'eye'; document.body.classList.toggle('eye4gold', _isEye); var _mn = document.querySelector('main'); if (_mn) { _mn.style.backgroundImage = _isEye ? 'url(/eye4-bg.jpg)' : ''; _mn.style.backgroundSize = _isEye ? '100% 100%' : ''; _mn.style.backgroundColor = _isEye ? '#caa53d' : ''; } var _ep = document.getElementById('eyePage'); if (_ep && _isEye) { _ep.style.backgroundImage = 'url(/eye4-bg.jpg)'; _ep.style.backgroundSize = '100% 100%'; _ep.style.backgroundColor = '#caa53d'; } } catch (e) { } if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { try { var _isEye = curTab() === 'eye'; document.body.classList.toggle('eye4gold', _isEye); var _mn = document.querySelector('main'); if (_mn) { _mn.style.backgroundImage = _isEye ? 'url(/eye4-bg.jpg)' : ''; _mn.style.backgroundSize = _isEye ? '100% 100%' : ''; _mn.style.backgroundColor = _isEye ? '#caa53d' : ''; } var _ep = document.getElementById('eyePage'); if (_ep && _isEye) { _ep.style.backgroundImage = 'url(/eye4-bg.jpg)'; _ep.style.backgroundSize = '100% 100%'; _ep.style.backgroundColor = '#caa53d'; } } catch (e) { } if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (G.auto && window.EYECORE && !document.hidden && autoDue()) { hunt(true); }   /* v2.3.76: background scans keep running on every tab when due, like Anubis watch polling — not just once at load */ } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
+  document.addEventListener('visibilitychange', function () { try { if (!document.hidden && G.auto && window.EYECORE && curTab() === 'eye' && !G.busy) hunt(true); } catch (e) { } });   /* v2.3.76: coming back to the app with the Eye open scans fresh at once, like Anubis loadWatch(true) on visible */
 })();
