@@ -1,4 +1,4 @@
-/* v2.3.72 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.73 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -123,6 +123,83 @@
     '#eyePage.alv .al-tt h1{background:linear-gradient(100deg,var(--ac2) 0%,var(--hl) 38%,var(--ac) 62%,var(--ac2) 100%);background-size:220% 100%}',
     '#eyePage .eye-stCard.lock{border-color:#2bf07a;box-shadow:0 0 18px rgba(43,240,122,.25)}',
     '#eyePage .eye-stCard.form{border-color:var(--ac)}',
+    '#eyePage .eye2-pair{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;margin:10px 4px 0;padding:8px 10px;border:1px solid rgba(242,201,76,.65);border-radius:18px;background:linear-gradient(180deg,#171106,#050403);box-shadow:0 6px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,215,120,.25)}',
+    '#eyePage .eye2-sym{display:flex;align-items:center;gap:7px;min-width:0}',
+    '#eyePage .eye2-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7db4ff,#1c4fd0 60%,#0b2a75);color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px rgba(60,140,255,.55);flex:none}',
+    '#eyePage .eye2-symsel{background:transparent;border:0;color:#fff;font:800 15px Inter,system-ui,sans-serif;max-width:112px;outline:none;cursor:pointer}',
+    '#eyePage .eye2-symsel option{color:#111}',
+    '#eyePage .eye2-brand{text-align:center}',
+    '#eyePage .eye2-brand b{display:block;white-space:nowrap;font:900 12.5px/1.1 Georgia,serif;letter-spacing:1.2px;background:linear-gradient(180deg,#ffe9a8,#d9a521 55%,#8a6108);-webkit-background-clip:text;background-clip:text;color:transparent}',
+    '#eyePage .eye2-brand small{white-space:nowrap;font-size:7px;letter-spacing:1.6px;color:#cbb26a;font-weight:800}',
+    '#eyePage .eye2-crown{display:flex;justify-content:center;color:#f2c94c;margin-bottom:1px}',
+    '#eyePage .eye2-price{text-align:right}',
+    '#eyePage .eye2-price b{color:#2bf07a;font:800 16px Inter,system-ui,sans-serif}',
+    '#eyePage .eye2-price small{display:block;color:#2bf07a;font-size:10px;font-weight:700}',
+    '#eyePage .eye2-chartbtn{width:40px;height:40px;border-radius:12px;border:1px solid rgba(242,201,76,.7);background:linear-gradient(180deg,#2a1e05,#0d0902);color:#f2c94c;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}',
+    '#eyePage .eye2-hero{display:grid;grid-template-columns:1.05fr 1.25fr .95fr;gap:6px;align-items:center;margin:14px 2px 4px}',
+    '#eyePage .eye2-herotx h1{margin:0;font:900 25px/1.04 Georgia,serif;letter-spacing:1px;background:linear-gradient(180deg,#fff3c4,#e3ac2c 55%,#9a6b0d);-webkit-background-clip:text;background-clip:text;color:transparent}',
+    '#eyePage .eye2-herotx p{margin:8px 0 0;color:#e8e2d2;font:800 9.5px/1.55 Inter,system-ui,sans-serif;letter-spacing:3px}',
+    '#eyePage .eye2-globe{display:flex;justify-content:center}',
+    '#eyePage .eye2-globe svg{width:100%;max-width:170px;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.65))}',
+    '#eyePage .eye2-livehunt{text-align:left;border:1px solid rgba(242,201,76,.65);background:linear-gradient(180deg,#191106,#070503);border-radius:16px;padding:10px 26px 10px 12px;color:#fff;cursor:pointer;position:relative;box-shadow:inset 0 1px 0 rgba(255,215,120,.22),0 6px 18px rgba(0,0,0,.5)}',
+    '#eyePage .eye2-livehunt>span{display:block}',
+    '#eyePage .eye2-lh-hd{color:#f2c94c;font:900 11px Inter,system-ui,sans-serif;letter-spacing:1.5px;display:flex!important;gap:6px;align-items:center}',
+    '#eyePage .eye2-lh-sym{font:900 19px Inter,system-ui,sans-serif;margin-top:4px}',
+    '#eyePage .eye2-lh-sig{color:#2bf07a;font:800 12px Inter,system-ui,sans-serif;display:flex!important;align-items:center;gap:6px;margin-top:2px}',
+    '#eyePage .eye2-lh-sig i{width:8px;height:8px;border-radius:50%;background:#2bf07a;box-shadow:0 0 8px #2bf07a;flex:none}',
+    '#eyePage .eye2-lh-sig.wait{color:#f2c94c}',
+    '#eyePage .eye2-lh-sig.wait i{background:#f2c94c;box-shadow:0 0 8px #f2c94c}',
+    '#eyePage .eye2-lh-ago{color:#cfc6ae;font-size:11px;font-weight:700;margin-top:2px}',
+    '#eyePage .eye2-lh-ch{position:absolute!important;right:10px;top:50%;transform:translateY(-50%);color:#f2c94c;font-size:24px;font-weight:900}',
+    '#eyePage .eye2-tfrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 4px 0}',
+    '#eyePage .eye2-tf{border:1px solid rgba(242,201,76,.38);background:linear-gradient(180deg,#130e04,#050403);border-radius:14px;padding:8px 4px 7px;color:#e8e2d2;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px Inter,system-ui,sans-serif}',
+    '#eyePage .eye2-tf small{font-size:9px;color:#9c8f6d;font-weight:700}',
+    '#eyePage .eye2-tf .eye2-tfic{color:#d9a521;display:flex}',
+    '#eyePage .eye2-tf.on{border-color:#37c8ff;color:#fff;box-shadow:0 0 14px rgba(55,200,255,.45),inset 0 0 12px rgba(55,200,255,.18)}',
+    '#eyePage .eye2-tf.on .eye2-tfic{color:#37c8ff}',
+    '#eyePage .eye2-banner{width:calc(100% - 8px);margin:12px 4px 0;border:2px solid #d9a521;border-radius:999px;background:linear-gradient(180deg,#261a06,#080503);color:#f2c94c;font:900 18px Inter,system-ui,sans-serif;letter-spacing:2px;padding:13px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 18px rgba(217,165,33,.35),inset 0 1px 0 rgba(255,215,120,.35)}',
+    '#eyePage .eye2-autorow{display:flex;align-items:center;gap:8px;margin:8px 6px 0}',
+    '#eyePage .eye2-duo{display:grid;grid-template-columns:.92fr 1.28fr;gap:8px;margin:12px 4px 0;align-items:start}',
+    '#eyePage .eye2-duo>*{min-width:0}',
+    '#eyePage .eye2-card{min-width:0;border:1px solid rgba(242,201,76,.55);border-radius:18px;background:linear-gradient(180deg,#140f05,#050403);padding:12px;color:#eee6d2;box-shadow:0 8px 22px rgba(0,0,0,.5)}',
+    '#eyePage .eye2-lockhd{display:flex;gap:9px;align-items:center;color:#d9a521}',
+    '#eyePage .eye2-lockhd b{color:#f2c94c;font:900 16px Inter,system-ui,sans-serif;letter-spacing:1px;display:block}',
+    '#eyePage .eye2-lockst{font:800 13px Inter,system-ui,sans-serif}',
+    '#eyePage .eye2-lockst.ok{color:#2bf07a}',
+    '#eyePage .eye2-lockst.warm{color:#f2c94c}',
+    '#eyePage .eye2-lockst.bad{color:#ff5a6e}',
+    '#eyePage .eye2-locktx{font-size:11.5px;line-height:1.5;color:#d8cfb8;margin:10px 0 0}',
+    '#eyePage .eye2-locktx em{color:#f2c94c;font-style:normal;font-weight:800}',
+    '#eyePage .eye2-buybtn{width:100%;margin-top:10px;border:1.5px solid #d9a521;border-radius:999px;background:linear-gradient(180deg,#2a1e05,#0c0802);color:#f2c94c;font:900 13px Inter,system-ui,sans-serif;letter-spacing:1px;padding:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}',
+    '#eyePage .eye2-watchhd{display:flex;align-items:center;gap:7px;color:#f2c94c;font:900 12px Inter,system-ui,sans-serif;letter-spacing:1.2px}',
+    '#eyePage .eye2-watchtop{display:flex;gap:10px;align-items:center;margin-top:9px}',
+    '#eyePage .eye2-watchtop>*:nth-child(2){min-width:0;flex:1}',
+    '#eyePage .eye2-thumb{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid #d9a521;background:radial-gradient(circle at 40% 35%,#241806,#050403);display:flex;align-items:center;justify-content:center;overflow:hidden}',
+    '#eyePage .eye2-thumb svg{width:46px;height:46px}',
+    '#eyePage .eye2-watchsym{font:900 16px Inter,system-ui,sans-serif;color:#fff;white-space:nowrap}',
+    '#eyePage .eye2-watchsub{font-size:10.5px;color:#b7ab8d;font-weight:700;line-height:1.4}',
+    '#eyePage .eye2-pill{margin-left:auto;flex:none;border:1.5px solid #2bf07a;color:#2bf07a;border-radius:999px;padding:4px 10px;font:800 11px Inter,system-ui,sans-serif}',
+    '#eyePage .eye2-pill.warm{border-color:#f2c94c;color:#f2c94c}',
+    '#eyePage .eye2-lev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}',
+    '#eyePage .eye2-lev>span{border:1px solid rgba(242,201,76,.4);border-radius:10px;padding:6px 3px;text-align:center;background:rgba(0,0,0,.35);min-width:0}',
+    '#eyePage .eye2-lev small{display:block;font-size:7.5px;letter-spacing:.6px;color:#9c8f6d;font-weight:800}',
+    '#eyePage .eye2-lev b{font-size:11px;color:#fff}',
+    '#eyePage .eye2-lev .r b{color:#ff8a94}',
+    '#eyePage .eye2-lev .g b{color:#2bf07a}',
+    '#eyePage .eye2-patbar{margin-top:9px;border:1.5px solid #2bf07a;border-radius:999px;padding:7px 10px;color:#eafff2;font:800 10.5px Inter,system-ui,sans-serif;display:flex;gap:7px;align-items:center;background:rgba(43,240,122,.08)}',
+    '#eyePage .eye2-patbar svg{color:#2bf07a;flex:none}',
+    '#eyePage .eye2-scanpills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;align-items:start}',
+    '#eyePage .eye2-pillcell{align-self:start;height:auto}',
+    '#eyePage .eye2-card .eye-ck>div{background:rgba(0,0,0,.4);border:1px solid rgba(242,201,76,.35);border-radius:10px;color:#e8e2d2}',
+    '#eyePage .eye2-card .eye-ck b{color:#f2c94c}',
+    '#eyePage .eye2-card .eye-ck span{color:#fff}',
+    '#eyePage .eye2-pillcell{display:flex;align-items:center;gap:5px;border:1px solid rgba(242,201,76,.32);border-radius:999px;padding:6px 8px;background:rgba(0,0,0,.35);font-size:9.5px;font-weight:800;color:#e8e2d2;min-height:28px;line-height:1.25}',
+    '#eyePage .eye2-pillcell svg{flex:none;color:#d9a521}',
+    '#eyePage .eye2-pillcell.miss{color:#8d8268}',
+    '#eyePage .eye2-pillcell.miss svg{color:#5c5340}',
+    '#eyePage .eye2-scanstatus{margin-left:auto;display:flex;align-items:center;gap:5px;color:#2bf07a;font:800 11px Inter,system-ui,sans-serif}',
+    '#eyePage .eye2-scanstatus.busy{color:#f2c94c}',
+    '#eyePage .eye2-scanstatus svg{color:inherit}',
     '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
     '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
     '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
@@ -259,25 +336,59 @@ function tkListEye() {
       (function f(t) { var k = Math.min(1, (((t || 0) - s) / 900)); if (k < 0) k = 0; k = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); })(s);
     });
   }
+  var IC = {
+    crown: '<svg width="22" height="16" viewBox="0 0 24 18" fill="none" aria-hidden="true"><path d="M3 17h18" stroke="currentColor" stroke-width="2"/><path d="M4 16L2.5 6l5 3.5L12 3l4.5 6.5 5-3.5L20 16H4z" fill="currentColor"/></svg>',
+    target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
+    shield: '<svg width="30" height="34" viewBox="0 0 24 28" fill="none" aria-hidden="true"><path d="M12 1l9 3v8c0 6-4 11-9 15C8 23 4 18 4 12V4l8-3z" stroke="currentColor" stroke-width="1.8"/><rect x="8" y="12" width="8" height="7" rx="1.5" fill="currentColor"/><path d="M9.5 12V9.5a2.5 2.5 0 0 1 5 0V12" stroke="currentColor" stroke-width="1.8"/></svg>',
+    clip: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M9 14l2 2 4-4"/></svg>',
+    bars: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg>',
+    home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3l9-8z"/></svg>',
+    cart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6" fill="currentColor" stroke="none"/><circle cx="17" cy="20" r="1.6" fill="currentColor" stroke="none"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>',
+    chart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M2 20h20" stroke-linecap="round"/><path d="M4 10l6-5 5 3 5-4" stroke-linejoin="round"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.5l3.2 3L17 8.5" stroke="#171106" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    eye: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>'
+  };
+  function eyeGlobeSVG(sfx) {
+    var g = 'eye2g' + (sfx || 'h');
+    return '<svg viewBox="0 0 220 170" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + g + 'i" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#cfeaff"/><stop offset="45%" stop-color="#2f8cff"/><stop offset="100%" stop-color="#072a6e"/></radialGradient>' +
+      '<radialGradient id="' + g + 'f" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2c94c" stop-opacity=".55"/><stop offset="100%" stop-color="#f2c94c" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + g + 'gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#d9a521"/><stop offset="100%" stop-color="#8a6108"/></linearGradient></defs>' +
+      '<ellipse cx="110" cy="154" rx="82" ry="13" fill="url(#' + g + 'f)"/>' +
+      '<ellipse cx="110" cy="84" rx="100" ry="33" fill="none" stroke="#d9a521" stroke-width="3" opacity=".9" transform="rotate(-16 110 84)"/>' +
+      '<ellipse cx="110" cy="84" rx="88" ry="27" fill="none" stroke="#37c8ff" stroke-width="1.4" opacity=".35" transform="rotate(-16 110 84)"/>' +
+      '<circle cx="110" cy="82" r="57" fill="#0a0d16" stroke="url(#' + g + 'gold)" stroke-width="2"/>' +
+      '<path d="M72 44l14 18-10 14M136 40l-12 20 14 12M86 122l16-14M128 118l-10-12" stroke="#d9a521" stroke-width="1.2" fill="none" opacity=".45"/>' +
+      '<path d="M52 82 Q110 34 168 82 Q110 128 52 82 Z" fill="#0b1020" stroke="url(#' + g + 'gold)" stroke-width="2.5"/>' +
+      '<circle cx="110" cy="82" r="24" fill="url(#' + g + 'i)" stroke="#9fd8ff" stroke-width="1.5"/>' +
+      '<path d="M110 60v-6M110 110v6M88 82h-6M138 82h-6M95 67l-4-4M129 101l4 4M125 67l4-4M91 101l-4 4" stroke="#bfe6ff" stroke-width="1.3" opacity=".8"/>' +
+      '<circle cx="110" cy="82" r="10.5" fill="#01040c"/><circle cx="103" cy="74" r="4.5" fill="#fff" opacity=".95"/>' +
+      '</svg>';
+  }
   function heroHTML() {
-    var D = null; try { D = window.EYE_DATA; } catch (e) { }
-    var sigN = 0, waitN = 0;
-    G.hist.forEach(function (x) { if (x.verdict === 'SIGNAL') sigN++; else if (x.verdict === 'WAIT') waitN++; });
-    var h = '<div class="al-hero"><div class="al-halo">' +
-      '<svg class="al-r1" viewBox="0 0 320 320"><defs><path id="eyeCP" d="M160,160 m-146,0 a146,146 0 1,1 292,0 a146,146 0 1,1 -292,0"/></defs><circle cx="160" cy="160" r="155" fill="none" stroke="var(--ac)" stroke-opacity=".45"/><text font-size="13" font-family="Georgia,serif" font-weight="700" fill="var(--ac)" fill-opacity=".9" letter-spacing="3"><textPath href="#eyeCP">EYE OF RA \u2726 ALL-SEEING HUNTER \u2726 EVERY CANDLE CLOSE \u2726 AUTO-LIVE \u2726 100% OR SILENCE \u2726 </textPath></text></svg>' +
-      '<svg class="al-r2" viewBox="0 0 320 320"><circle cx="160" cy="160" r="134" fill="none" stroke="var(--ac2)" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 9 30 9" stroke-linecap="round"/><circle cx="160" cy="160" r="142" fill="none" stroke="var(--ac)" stroke-opacity=".35" stroke-dasharray="1 5"/></svg></div>' +
-      '<div class="lx-ray"></div><div class="lx-floor"></div>' +
-      '<div class="al-pt"><div class="eye-emblem eye-medal">' + emblem('var(--ac)', 'var(--ac2)', 150) + '</div><div class="al-eye"></div></div><div class="al-gz"></div>' +
-      '<div class="al-tt"><h1>EYE OF RA</h1><p>SENTINEL PRIME \u00b7 THE ALL-SEEING HUNTER</p>' +
-      '<div class="al-tk"><i></i><span id="eyeTk">' + esc(tkMsg(0)) + '</span></div>' +
-      '<div class="lx-pills"><span><i class="c"></i>AUTO-LIVE \u00b7 24/7</span><span><i class="g"></i>EVERY CANDLE CLOSE</span><span><i class="v"></i>RESEARCH ONLY</span></div></div></div>';
-    h += '<div class="al-hud"><div><b data-cnt="' + G.hist.length + '">' + G.hist.length + '</b><span>CHARTS SCANNED</span></div><div><b data-cnt="' + sigN + '">' + sigN + '</b><span>EYE SIGNALS</span></div><div><b data-cnt="' + waitN + '">' + waitN + '</b><span>WAITING</span></div></div>';
+    var syms = symList(), cur = syms.indexOf(G.sym) >= 0 ? G.sym : syms[0];
+    var r = G.res, best = r ? r.best : null, row = stableRowFor(G.sym);
+    var px = r && r.lv ? fx(r.lv.entry, dpFor(r.lv.entry)) : (row && row.px != null ? fx(row.px, dpFor(row.px)) : '—');
+    var lhSym = r ? r.sym : G.sym, lhTf = r ? String(r.tf).toUpperCase() : G.tf.toUpperCase();
+    var lhSig = r ? (r.signalPass ? 'SIGNAL' : best ? 'WAIT' : 'NO PATTERN') : 'WAITING';
+    var lhAgo = r ? (best ? lhTf + ' · ' + eyeAgo(best.t) : lhTf + ' · ' + eyeAgo(r.at)) : lhTf + ' · every close';
+    var coinCh = (G.sym || '€').charAt(0);
+    var h = '<div class="eye2-pair">' +
+      '<label class="eye2-sym"><span class="eye2-coin">' + esc(coinCh) + '</span><select class="eye2-symsel" id="eyeSym">' + syms.map(function (x) { return '<option value="' + esc(x) + '"' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="eye2-brand"><span class="eye2-crown">' + IC.crown + '</span><b>SENTINEL FX</b><small>BY GREG BALLERZ</small></div>' +
+      '<div class="eye2-price"><b>' + esc(px) + '</b><small>closed</small></div>' +
+      '<button type="button" class="eye2-chartbtn" data-eyego="1" aria-label="Hunt this chart">' + IC.chart + '</button></div>';
+    h += '<div class="eye2-hero">' +
+      '<div class="eye2-herotx"><h1>THE EYE<br>SPEAKS</h1><p>EVERY SIGNAL<br>COUNTS</p></div>' +
+      '<div class="eye2-globe">' + eyeGlobeSVG('h') + '</div>' +
+      '<button type="button" class="eye2-livehunt" data-eyego="1"><span class="eye2-lh-hd">' + IC.target + 'THE LIVE HUNT</span><span class="eye2-lh-sym">' + esc(lhSym) + '</span><span class="eye2-lh-sig' + (lhSig === 'SIGNAL' ? '' : ' wait') + '"><i></i>' + esc(lhSig) + '</span><span class="eye2-lh-ago">' + esc(lhAgo) + '</span><span class="eye2-lh-ch">›</span></button></div>';
     return h;
   }
   function pickHTML() {
-    var syms = symList(), cur = syms.indexOf(G.sym) >= 0 ? G.sym : syms[0];
-    return '<select class="eye-sym" id="eyeSym">' + syms.map(function (s) { return '<option value="' + esc(s) + '"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select>' +
-      '<div class="al-seg"><div class="bl" style="transform:translateX(' + ((TFS.findIndex ? TFS.findIndex(function (x) { return x[0] === G.tf; }) : 0) * 100) + '%)"></div>' + TFS.map(function (x) { return '<button type="button" class="' + (G.tf === x[0] ? 'on' : '') + '" data-etf="' + x[0] + '">' + x[1] + '<small>' + (x[0] === '4h' ? 'pattern home' : 'closed bars') + '</small></button>'; }).join('') + '</div>';
+    return '<div class="eye2-tfrow">' + TFS.map(function (x) {
+      var ic = x[0] === '4h' ? IC.home : IC.bars;
+      return '<button type="button" class="eye2-tf' + (G.tf === x[0] ? ' on' : '') + '" data-etf="' + x[0] + '"><span class="eye2-tfic">' + ic + '</span>' + x[1] + '<small>' + (x[0] === '4h' ? 'Pattern Home' : 'Closed Bars') + '</small></button>';
+    }).join('') + '</div>';
   }
   function busyHTML() { return '<div class="gt-busy gt-xr"><div class="gt-xo"><span style="position:absolute;inset:14px;display:flex;align-items:center;justify-content:center">' + emblem('var(--ac)', 'var(--ac2)', 76) + '</span><i></i></div><b>The Eye is reading every candle</b><span>21 patterns \u00b7 confluence families \u00b7 closed bars only</span></div>'; }
   function famMeter(label, v) {
@@ -288,21 +399,26 @@ function tkListEye() {
     if (v == null) return '<div><b>' + label + '</b><span class="na">— not enough data</span></div>';
     return '<div><b>' + label + '</b><span class="' + (v ? 'ok' : 'no') + '">' + (v ? '✓ ' + yes : '✗ ' + no) + '</span></div>';
   }
+function resWatchHTML() {
+    var row = stableRowFor(G.sym);
+    var lockSt = row ? row.state : null;
+    var pill = lockSt === 'LOCKED' ? 'Locked' : lockSt === 'FORMING' ? 'Forming' : 'No Lock';
+    var pillCls = lockSt === 'FORMING' ? ' warm' : '';
+    var r = G.res;
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchtop"><div class="eye2-thumb">' + eyeGlobeSVG('t') + '</div><div><div class="eye2-watchsym">' + esc(G.sym) + ' · ' + esc(G.tf.toUpperCase()) + '</div><div class="eye2-watchsub">Every close, hunted live · tap HUNT THIS CHART NOW</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-lev"><span><small>ENTRY</small><b>—</b></span><span class="r"><small>STOP</small><b>—</b></span><span class="g"><small>TARGET 1R</small><b>—</b></span><span><small>CONF</small><b>—</b></span></div><div class="eye2-patbar">' + IC.check + 'No hunt yet — the Eye reads every close by itself</div></div>';
+    var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
+    var dp = r.lv ? dpFor(r.lv.entry) : 2;
+    var sub = best ? (pretty(best.pattern) + ' · lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' · hunted ' + lag(r.at)) : ('No pattern on the last 40 closed candles · hunted ' + lag(r.at));
+    var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' - ' + best.ago + ' candle(s) ago' : 'No pattern — the Eye keeps watching every close';
+    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchtop"><div class="eye2-thumb">' + eyeGlobeSVG('t') + '</div><div><div class="eye2-watchsym">' + esc(r.sym) + ' · ' + esc(String(r.tf).toUpperCase()) + '</div><div class="eye2-watchsub">' + esc(sub) + '</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
+      '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '—') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '—') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '—') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '—') + '</b></span></div>' +
+      '<div class="eye2-patbar">' + IC.check + esc(bar) + '</div></div>';
+  }
   function resHTML(r) {
     var h = '', best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var col = best && best.conf.pass ? '#2bf07a' : best ? '#e8b72c' : '#6b5a2a';
     var ring = '<div class="gt-ring" style="background:conic-gradient(' + col + ' ' + pct * 3.6 + 'deg,#1a170f 0)"><div><b>' + (best ? pct + '%' : '—') + '</b><small>CONFLUENCE</small></div></div>';
     var pill = best ? '<span class="gt-pill ' + (best.side > 0 ? 'b' : 's') + '">' + SD(best.side) + '</span>' : '';
-    if (best && r.signalPass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>FRESH PATTERN PASS · THIS TIMEFRAME ONLY</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' at the last close on this timeframe only - the EYE LOCK above decides the real signal. Research only.</span></div></div>';
-    else if (best) {
-      var miss = [];
-      if (!best.conf.trend) miss.push('trend');
-      if (!best.conf.momentum) miss.push('momentum');
-      if (!best.conf.volatility) miss.push('volatility');
-      if (best.conf.pass) miss.push('pattern is ' + best.ago + ' candles old - stale');
-      h += '<div class="gt-v wait">' + ring + '<div class="t"><i>PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' seen - ' + esc(miss.join(' + ') || 'checks') + ' missing. The Eye waits.</span></div></div>';
-    } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>Nothing on the last 40 closed candles.</span></div></div>';
-
     if (best && r.lv) {
       var dp = dpFor(r.lv.entry);
       h += '<div class="gt-card"><div class="hd">RESEARCH LEVELS · ' + esc(r.sym) + '</div><div class="sub">' + esc(pretty(best.pattern)) + ' closed ' + lag(r.lv.patT) + ' (Lagos) · invalidation at the pattern extreme + 0.12 ATR · 1R target · research only</div>' +
@@ -504,17 +620,26 @@ function candlesHTML(r) {
   }
   function stableForSymHTML() {
     var row = stableRowFor(G.sym);
-    if (!G.stable) return '<div class="gt-card eye-stCard"><div class="hd">EYE LOCK · ONE DECISION, NOT ONE TIMEFRAME</div><div class="sub">Reading 4H + 1H + 15m together for ' + esc(G.sym) + '…</div></div>';
-    if (!row) return '';
-    var st = row.state, cls = st === 'LOCKED' ? 'lock' : st === 'FORMING' ? 'form' : st === 'BLOCKED' ? 'block' : 'none';
-    var title = st === 'LOCKED' ? 'LOCKED SIGNAL' : st === 'FORMING' ? 'FORMING · STRONG — NOT LOCKED YET' : st === 'BLOCKED' ? 'BLOCKED — EYE SILENT' : st === 'PENDING' ? 'READING…' : 'NO LOCK';
-    var rows = '<div><b>Decision</b><span>' + (row.side ? SD(row.side) : '—') + ' ' + esc(row.sym || G.sym) + '</span></div>'
-      + '<div><b>Votes</b><span>' + esc(voteTxt(row)) + '</span></div>'
-      + '<div><b>Pattern</b><span>' + esc(row.pattern ? pretty(row.pattern) : '—') + (row.ago != null && row.ago >= 0 ? ' · ' + row.ago + ' candle(s) ago' : '') + '</span></div>';
+    var st = row ? row.state : null;
+    var stTxt = st === 'LOCKED' ? 'Locked' : st === 'FORMING' ? 'Forming' : st === 'BLOCKED' ? 'Blocked' : st === 'PENDING' ? 'Reading…' : 'No Lock';
+    var stCls = st === 'LOCKED' ? 'ok' : st === 'FORMING' || st === 'PENDING' ? 'warm' : st === 'BLOCKED' ? 'bad' : 'ok';
+    var buyLbl = row && row.side < 0 ? 'SELL ' + (row.sym || G.sym) : row && row.side > 0 ? 'BUY ' + (row.sym || G.sym) : 'HUNT ' + G.sym;
+    var h = '<div class="eye2-card"><div class="eye2-lockhd">' + IC.shield + '<div><b>EYE LOCK</b><span class="eye2-lockst ' + stCls + '">' + esc(stTxt) + '</span></div></div>' +
+      '<p class="eye2-locktx">One stable decision: 4H direction + 1H agreement + fresh 15m pattern.<br><em>Tapping timeframes never changes this lock.</em></p>';
+    if (!row) {
+      h += '<div class="sub" style="margin-top:8px">' + (G.stable ? 'Reading ' + esc(G.sym) + ' on 4H + 1H + 15m…' : 'Reading 4H + 1H + 15m together for ' + esc(G.sym) + '…') + '</div></div>';
+      return h;
+    }
+    var rows = '<div><b>Decision</b><span>' + (row.side ? SD(row.side) : '—') + ' ' + esc(row.sym || G.sym) + '</span></div>' +
+      '<div><b>Votes</b><span>' + esc(voteTxt(row)) + '</span></div>' +
+      '<div><b>Pattern</b><span>' + esc(row.pattern ? pretty(row.pattern) : '—') + (row.ago != null && row.ago >= 0 ? ' · ' + row.ago + ' candle(s) ago' : '') + '</span></div>';
     if (st === 'LOCKED' || st === 'FORMING') rows += '<div><b>Confirmations</b><span>' + (row.confirmations || 0) + ' / 2 closes</span></div>';
     if (st === 'LOCKED' && row.inv != null) rows += '<div><b>Invalidation</b><span>' + fx(row.inv, dpFor(row.inv)) + '</span></div>';
     var why = (row.reasons || []).join(' · ');
-    return '<div class="gt-card eye-stCard ' + cls + '"><div class="hd">EYE LOCK · ' + esc(title) + '</div><div class="sub">One stable decision: 4H direction + 1H agreement + fresh 15m pattern, confirmed on the next close. Tapping timeframes never changes this lock.</div><div class="eye-ck">' + rows + '</div>' + (why ? '<div class="sub" style="margin-top:8px">' + esc(why) + '</div>' : '') + '</div>';
+    h += '<div class="eye-ck">' + rows + '</div>' +
+      '<button type="button" class="eye2-buybtn" data-eyego="1">' + IC.cart + esc(buyLbl) + '</button>' +
+      (why ? '<div class="sub" style="margin-top:8px">' + esc(why) + '</div>' : '') + '</div>';
+    return h;
   }
   function stableBoardHTML() {
     if (!G.stable) return '<div class="alk"><i></i>LOCKED + FORMING · EVERY MARKET</div><div class="gt-card"><div class="hd">EYE SCAN BOARD</div><div class="sub">Scanning all markets on 15m + 1H + 4H — one stable decision per market…</div></div>';
@@ -551,6 +676,34 @@ function candlesHTML(r) {
     h += '</div>';
     return h;
   }
+  function checkboardHTML() {
+    var r = G.res, row = stableRowFor(G.sym);
+    var ok = function (b) { return '<span class="eye2-pillcell' + (b ? '' : ' miss') + '">' + IC.check; };
+    var c1 = r ? String(r.tf).toUpperCase() === '4H' && !!row && row.bias4h ? row.bias4h === row.bias1h && row.bias4h === row.bias15m : false : false;
+    var c2 = r ? !!(r.lv && r.lv.trendOk) : false;
+    var sc = G.stable && G.stable.scanned ? G.stable.scanned : null;
+    var scDone = sc ? (sc.done != null ? sc.done : (sc['15m'] != null ? sc['15m'] : sc['4h'])) : null;
+    var scTot = sc ? (sc.total != null ? sc.total : (G.uni && G.uni.total)) : (G.uni && G.uni.total);
+    var c3 = scDone != null && scTot != null && scTot > 0 && scDone >= scTot;
+    var c4 = r ? !!(r.lv && r.lv.momentumOk) : false;
+    var c5 = !!(r && r.best);
+    var c6 = !!(G.loading || (G.stable && G.stable.scanning));
+    var c7 = r ? !!(r.lv && r.lv.volOk) : false;
+    var c8 = r ? r.lv && r.lv.adx != null ? true : r.indicators && r.indicators.adx != null : false;
+    var c9 = r ? !!(r.best && r.signalPass) : false;
+    var t1 = '4H + 1H + 15m Agreement';
+    var t2 = 'Trend Family: EMA50 / ADX-DI';
+    var t3 = 'Markets: ' + (scDone != null && scTot != null ? scDone + '/' + scTot : '…') + ' Scanned';
+    var t4 = 'Momentum Strong';
+    var t5 = r && r.best ? 'Pattern: ' + pretty(r.best.pattern) : 'Pattern: —';
+    var t6 = G.loading ? 'Scanning Now Live…' : G.stable && G.stable.scanning ? 'Scanning Live…' : 'Hunt Ready';
+    var t7 = 'Volatility in Range';
+    var t8 = 'Regime: ADX ' + (r && r.lv && r.lv.adx != null ? fx(r.lv.adx, 2) : r && r.indicators && r.indicators.adx != null ? fx(r.indicators.adx, 2) : '—');
+    var t9 = 'Focus: CONF ' + (r && r.best ? Math.round(r.best.conf.score / 3 * 100) + '%' : '—');
+    var ready = !c6 && c1 && c2 && c4 && c5 && c7 && c9;
+    return '<div class="eye2-card"><div style="display:flex;align-items:center;gap:8px;color:#f2c94c"><span style="display:flex">' + IC.eye + '</span><div><div style="font:900 15px Inter,system-ui,sans-serif;letter-spacing:1px">EYE SCAN BOARD</div><div style="color:#9c8f6d;font-size:10px;font-weight:700">The Eye decision</div></div><span class="eye2-scanstatus' + (c6 ? ' busy' : '') + '">' + IC.check + (ready ? 'All Systems Aligned' : c6 ? 'Scanning…' : 'Watching') + '</span></div>' +
+      '<div class="eye2-scanpills">' + ok(c1) + t1 + '</span>' + ok(c2) + t2 + '</span>' + ok(c3) + t3 + '</span>' + ok(c4) + t4 + '</span>' + ok(c5) + t5 + '</span>' + ok(c6) + t6 + '</span>' + ok(c7) + t7 + '</span>' + ok(c8) + t8 + '</span>' + ok(c9) + t9 + '</span></div></div>';
+  }
   function allMarketsHTML() {
     if (!G.uni || !G.uni.uni) return '';
     var app = [], ex = [];
@@ -562,13 +715,13 @@ function candlesHTML(r) {
     var el = page(); if (!el) return; css();
     var _sy = 0, _msy = 0, _mn = null; try { _sy = window.scrollY || 0; _mn = document.querySelector('main'); _msy = _mn ? (_mn.scrollTop || 0) : 0; } catch (e) { }
     var h = heroHTML();
-    h += '<div class="gt-h"><b>1</b>THE LIVE HUNT</div>' + pickHTML() +
-      '<div class="eye-autoRow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>' +
-      '<button type="button" class="gt-go" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">\u25d0</span> READING EVERY CANDLE\u2026' : 'HUNT THIS CHART NOW') + '</button>' +
-      '<div class="gt-tip">Auto-live: a new closed candle starts a new hunt. Tap HUNT to re-read now.</div>';
+    h += pickHTML() +
+      '<div class="eye2-autorow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>' +
+      '<button type="button" class="eye2-banner" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">\u25d0</span> READING EVERY CANDLE\u2026' : IC.target + ' HUNT THIS CHART NOW \u00bb') + '</button>';
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
-    h += stableForSymHTML();
+    h += '<div class="eye2-duo">' + stableForSymHTML() + resWatchHTML() + '</div>';
+    h += checkboardHTML();
     if (G.res && !G.busy) h += resHTML(G.res);
     h += speaksHTML();
     h += watchHTML();
