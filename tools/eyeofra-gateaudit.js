@@ -143,18 +143,25 @@ function main() {
   const REPORT = JSON.parse(fs.readFileSync(R('eyeofra-hunt100-report.json'), 'utf8'));
   const datasets = REPORT.datasets.filter((d) => d.tf === '4H' || d.tf === 'H4')
     .map((d) => ({ symbol: d.symbol, file: d.file, dir: 'eyeofra-data' }));
-  /* Non-crypto 4H lane data (Yahoo 1h aggregated to 4H, fetched 2026-12-27 by
-     tools/eyeofra-fetch4h-yahoo.js). These 4H series were NOT in the stage 1-3
-     selection pools (selection pool was crypto 4H + 1D), so trades on them are
-     a selection-untouched lane test for this fixed rule. History is ~2y (Yahoo
-     1h limit), unlike the crypto files' longer spans. */
+  /* Non-crypto 4H lane data, 15-YEAR set (HistData M1 aggregated to 4H, fetched
+     2026-12-27 by tools/eyeofra-fetch15y-histdata.py; ~2012-2026 per symbol).
+     These 4H series were NOT in the stage 1-3 selection pools (selection pool
+     was crypto 4H + tradfi 1D), so trades on them are a selection-untouched
+     lane test for this fixed rule. EURSGD/GBPSEK (not carried by HistData)
+     join from the 2y Yahoo set (tools/eyeofra-fetch4h-yahoo.js). USOIL has a
+     residual gap 2023-12-02..2024-12-29 (see 4h15 manifest note). */
   try {
+    const man15 = JSON.parse(fs.readFileSync(R('eyeofra-data-4h15-manifest.json'), 'utf8'));
+    for (const sym of Object.keys(man15).sort()) {
+      const v = man15[sym];
+      if (v && v.bars && v.file) datasets.push({ symbol: sym, file: v.file, dir: 'eyeofra-data-4h15' });
+    }
     const man4 = JSON.parse(fs.readFileSync(R('eyeofra-data-4h-manifest.json'), 'utf8'));
-    for (const sym of Object.keys(man4).sort()) {
+    for (const sym of ['EURSGD', 'GBPSEK']) {
       const v = man4[sym];
       if (v && v.bars && v.file) datasets.push({ symbol: sym, file: v.file, dir: 'eyeofra-data-4h' });
     }
-  } catch (e) { console.log('[gateaudit] no eyeofra-data-4h-manifest.json — crypto only'); }
+  } catch (e) { console.log('[gateaudit] no 4h15 manifest — crypto only'); }
   console.log(`[gateaudit] champion universe: ${datasets.length} instruments (crypto 4H + non-crypto 4H)`);
 
   /* ---- Part A: duplicate / monotonic / gap audit on raw files ---- */
@@ -179,7 +186,7 @@ function main() {
   const trades = [];
   let contained = 0, wfTrades = 0;
   for (const ds of datasets) {
-    const { symbol: sym, bars } = ds.dir === 'eyeofra-data-4h'
+    const { symbol: sym, bars } = (ds.dir === 'eyeofra-data-4h' || ds.dir === 'eyeofra-data-4h15')
       ? (() => { const j = JSON.parse(fs.readFileSync(path.join(TOOLS, ds.dir, ds.file), 'utf8')); return { symbol: j.symbol || ds.symbol, bars: j.bars }; })()
       : Hunt.loadDataset(ds.file);
     const N = bars.length;
@@ -354,7 +361,7 @@ function main() {
   L.push(`- Gate: \`EYE_OF_RA_RESEARCH_GATE_v1\` run via src/lib/eyeofra/research-gate.js promotion() on a measured evidence record.`);
   L.push(`- **Verdict: ${verdict.pass ? 'PASS — SENTINEL_REVIEW_REQUIRED' : 'FAIL — RESEARCH_ONLY'}** · liveDeploymentAllowed = ${verdict.liveDeploymentAllowed}`);
   L.push(`- Champion: threeWhiteSoldiers 4H confST wideBankH_h240 pooled. WF: n=${wf.length}, winTRIPLE ${pct2(winT(wf))}, expTRIPLE ${mean >= 0 ? '+' : ''}${mean.toFixed(4)}R. Frozen last-35%: n=${te65.length}, winTRIPLE ${pct2(winT(te65))}, expTRIPLE ${te65.length ? (sum(te65, 'netTRIPLE') / te65.length).toFixed(4) : '—'}R.`);
-  L.push(`- Data audit: bars=${totBars}, duplicates=${dupTotal}, nonMonotonic=${monoBad}, gaps>6h=${gapBars}, lanes present=[${[...laneSet].join(', ')}]. Crypto 4H from Binance arsenal; non-crypto 4H aggregated from Yahoo 1h (~2y per symbol, tools/eyeofra-fetch4h-yahoo.js) — those 4H series were not in the stage 1-3 selection pools.`);
+  L.push(`- Data audit: bars=${totBars}, duplicates=${dupTotal}, nonMonotonic=${monoBad}, gaps>6h=${gapBars}, lanes present=[${[...laneSet].join(', ')}]. Crypto 4H from Binance arsenal; non-crypto 4H mostly HistData M1 aggregated (~15y, 2012-2026, tools/eyeofra-fetch15y-histdata.py) plus EURSGD/GBPSEK 2y Yahoo; non-crypto 4H was not in the stage 1-3 selection pools (their 1D versions were). USOIL residual gap 2023-12-02..2024-12-29. HistData times converted EST+5 per vendor docs (possible 1h seasonal offset in some years).`);
   L.push(`- Statistics: candidate family searched = ${FAMILY}; champion t=${tStat.toFixed(3)} (n=${n}), raw p=${pRaw.toExponential(3)}, Bonferroni-adjusted p=${pBonf.toFixed(4)}; PBO-lite (CSCV S=4 on stored top sets, ${candMap.size} candidates, ${pboTrials} splits) = ${pboLite}.`);
   L.push(`- Fold containment: ${contained}/${wfTrades} WF trades exit inside their fold (horizon 240 bars crosses fold edges).`);
   L.push('');

@@ -1,0 +1,505 @@
+{
+ "EURUSD": {
+  "file": "EURUSD-4H.json",
+  "histdata": "EURUSD",
+  "bars": 23877,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "AUDJPY": {
+  "file": "AUDJPY-4H.json",
+  "histdata": "AUDJPY",
+  "bars": 22411,
+  "years": 14.12,
+  "from": "2012-10-01",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "AUDUSD": {
+  "file": "AUDUSD-4H.json",
+  "histdata": "AUDUSD",
+  "bars": 23853,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "CHFJPY": {
+  "file": "CHFJPY-4H.json",
+  "histdata": "CHFJPY",
+  "bars": 23884,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURGBP": {
+  "file": "EURGBP-4H.json",
+  "histdata": "EURGBP",
+  "bars": 23874,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURJPY": {
+  "file": "EURJPY-4H.json",
+  "histdata": "EURJPY",
+  "bars": 23875,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPJPY": {
+  "file": "GBPJPY-4H.json",
+  "histdata": "GBPJPY",
+  "bars": 23883,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPUSD": {
+  "file": "GBPUSD-4H.json",
+  "histdata": "GBPUSD",
+  "bars": 23879,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "NZDJPY": {
+  "file": "NZDJPY-4H.json",
+  "histdata": "NZDJPY",
+  "bars": 23867,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "NZDUSD": {
+  "file": "NZDUSD-4H.json",
+  "histdata": "NZDUSD",
+  "bars": 23844,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDCAD": {
+  "file": "USDCAD-4H.json",
+  "histdata": "USDCAD",
+  "bars": 23864,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDCHF": {
+  "file": "USDCHF-4H.json",
+  "histdata": "USDCHF",
+  "bars": 23861,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDJPY": {
+  "file": "USDJPY-4H.json",
+  "histdata": "USDJPY",
+  "bars": 23876,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "AUDCAD": {
+  "file": "AUDCAD-4H.json",
+  "histdata": "AUDCAD",
+  "bars": 23879,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "AUDCHF": {
+  "file": "AUDCHF-4H.json",
+  "histdata": "AUDCHF",
+  "bars": 23874,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "CADCHF": {
+  "file": "CADCHF-4H.json",
+  "histdata": "CADCHF",
+  "bars": 23871,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "CADJPY": {
+  "file": "CADJPY-4H.json",
+  "histdata": "CADJPY",
+  "bars": 23887,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURAUD": {
+  "file": "EURAUD-4H.json",
+  "histdata": "EURAUD",
+  "bars": 23876,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURCAD": {
+  "file": "EURCAD-4H.json",
+  "histdata": "EURCAD",
+  "bars": 23883,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURCHF": {
+  "file": "EURCHF-4H.json",
+  "histdata": "EURCHF",
+  "bars": 23860,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURNZD": {
+  "file": "EURNZD-4H.json",
+  "histdata": "EURNZD",
+  "bars": 23865,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPAUD": {
+  "file": "GBPAUD-4H.json",
+  "histdata": "GBPAUD",
+  "bars": 23873,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPCHF": {
+  "file": "GBPCHF-4H.json",
+  "histdata": "GBPCHF",
+  "bars": 23861,
+  "years": 14.87,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPNZD": {
+  "file": "GBPNZD-4H.json",
+  "histdata": "GBPNZD",
+  "bars": 23844,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "NZDCHF": {
+  "file": "NZDCHF-4H.json",
+  "histdata": "NZDCHF",
+  "bars": 23867,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "AUDNZD": {
+  "file": "AUDNZD-4H.json",
+  "histdata": "AUDNZD",
+  "bars": 23872,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURNOK": {
+  "file": "EURNOK-4H.json",
+  "histdata": "EURNOK",
+  "bars": 23717,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURPLN": {
+  "file": "EURPLN-4H.json",
+  "histdata": "EURPLN",
+  "bars": 23240,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "EURSEK": {
+  "file": "EURSEK-4H.json",
+  "histdata": "EURSEK",
+  "bars": 23709,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDHKD": {
+  "file": "USDHKD-4H.json",
+  "histdata": "USDHKD",
+  "bars": 21869,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDMXN": {
+  "file": "USDMXN-4H.json",
+  "histdata": "USDMXN",
+  "bars": 23575,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDNOK": {
+  "file": "USDNOK-4H.json",
+  "histdata": "USDNOK",
+  "bars": 23775,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDSEK": {
+  "file": "USDSEK-4H.json",
+  "histdata": "USDSEK",
+  "bars": 23833,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDSGD": {
+  "file": "USDSGD-4H.json",
+  "histdata": "USDSGD",
+  "bars": 23648,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDTRY": {
+  "file": "USDTRY-4H.json",
+  "histdata": "USDTRY",
+  "bars": 22541,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USDZAR": {
+  "file": "USDZAR-4H.json",
+  "histdata": "USDZAR",
+  "bars": 23572,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "GBPCAD": {
+  "file": "GBPCAD-4H.json",
+  "histdata": "GBPCAD",
+  "bars": 23854,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "NAS100": {
+  "file": "NAS100-4H.json",
+  "histdata": "NSXUSD",
+  "bars": 23168,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "NZDCAD": {
+  "file": "NZDCAD-4H.json",
+  "histdata": "NZDCAD",
+  "bars": 23876,
+  "years": 14.86,
+  "from": "2012-01-02",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "SPX500": {
+  "file": "SPX500-4H.json",
+  "histdata": "SPXUSD",
+  "bars": 22800,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "UK100": {
+  "file": "UK100-4H.json",
+  "histdata": "UKXGBP",
+  "bars": 18845,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "UKOIL": {
+  "file": "UKOIL-4H.json",
+  "histdata": "BCOUSD",
+  "bars": 22717,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "USOIL": {
+  "file": "USOIL-4H.json",
+  "histdata": "WTIUSD",
+  "bars": 21440,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-12-24",
+  "failedFiles": [
+   "2024:RuntimeError: no tk token on download page",
+   "2025:RuntimeError: no tk token on download page",
+   "2026/1:RuntimeError: no tk token on download page",
+   "2026/2:RuntimeError: no tk token on download page",
+   "2026/3:RuntimeError: no tk token on download page",
+   "2026/4:RuntimeError: no tk token on download page",
+   "2026/5:RuntimeError: no tk token on download page",
+   "2026/12:RuntimeError: no tk token on download page"
+  ],
+  "mergedYahoo4H": "Yahoo CL=F 1h-agg segment 2024-12-30..2026-06-27 merged in (HistData WTIUSD 2024,2025,2026/1-6 served empty tk); residual gap 2023-12-02..2024-12-29 in USOIL only"
+ },
+ "XAGUSD": {
+  "file": "XAGUSD-4H.json",
+  "histdata": "XAGUSD",
+  "bars": 23093,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ },
+ "XAUUSD": {
+  "file": "XAUUSD-4H.json",
+  "histdata": "XAUUSD",
+  "bars": 23362,
+  "years": 14.86,
+  "from": "2012-01-03",
+  "to": "2026-11-13",
+  "failedFiles": [
+   "2026/12:RuntimeError: no tk token on download page"
+  ]
+ }
+}

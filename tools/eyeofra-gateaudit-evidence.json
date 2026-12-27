@@ -9,7 +9,7 @@
    "candidateLedgerHash": "49067a24ba44c87af967de5d"
   },
   "data": {
-   "sourceManifestHash": "d86d306f7c2a31f0a8b0c189",
+   "sourceManifestHash": "b3e3ec9f7efec69dd97b6d0f",
    "completeBarsOnly": true,
    "duplicateGapAuditPassed": true,
    "pointInTimeAvailabilityAudited": true,
@@ -30,91 +30,115 @@
    "conservative_same_bar_stop_first": true,
    "locked_plan_non_repaint": true,
    "lifecycle_state_replay": true,
-   "totalClosedDecisions": 172
+   "totalClosedDecisions": 702
   },
   "oos": {
    "frozenAfterSelection": false,
    "selectionManifestHash": "49067a24ba44c87af967de5d",
    "noUnselectedCandidateEvaluated": false,
-   "winRate": 0.9342,
-   "expectancyR": 0.0366,
-   "tradeCount": 76
+   "winRate": 0.7806,
+   "expectancyR": -0.0282,
+   "tradeCount": 278
   },
   "walkForward": [
    {
-    "trainEnd": "2018-03-04",
-    "testStart": "2021-06-09",
-    "testEnd": "2026-01-09",
+    "trainEnd": "2012-01-17",
+    "testStart": "2017-10-13",
+    "testEnd": "2023-04-15",
     "parametersFrozenBeforeTest": false,
     "purgedTrainingLabelOverlapExcluded": false,
     "testLabelsFullyContained": false,
-    "netExpectancyR": 0.0793
+    "netExpectancyR": -0.0384
    },
    {
-    "trainEnd": "2018-03-04",
-    "testStart": "2023-01-20",
-    "testEnd": "2026-05-06",
+    "trainEnd": "2012-01-17",
+    "testStart": "2020-03-24",
+    "testEnd": "2026-03-13",
     "parametersFrozenBeforeTest": false,
     "purgedTrainingLabelOverlapExcluded": false,
     "testLabelsFullyContained": false,
-    "netExpectancyR": 0.1066
+    "netExpectancyR": 0.0148
    },
    {
-    "trainEnd": "2018-03-04",
-    "testStart": "2024-07-09",
-    "testEnd": "2026-08-14",
+    "trainEnd": "2012-01-17",
+    "testStart": "2021-10-07",
+    "testEnd": "2025-12-02",
     "parametersFrozenBeforeTest": false,
     "purgedTrainingLabelOverlapExcluded": false,
     "testLabelsFullyContained": false,
-    "netExpectancyR": 0.0553
+    "netExpectancyR": -0.0457
    },
    {
-    "trainEnd": "2018-03-04",
-    "testStart": "2025-09-20",
-    "testEnd": "2026-12-16",
+    "trainEnd": "2012-01-17",
+    "testStart": "2024-09-09",
+    "testEnd": "2026-12-12",
     "parametersFrozenBeforeTest": false,
     "purgedTrainingLabelOverlapExcluded": false,
     "testLabelsFullyContained": false,
-    "netExpectancyR": -0.0026
+    "netExpectancyR": -0.0244
    }
   ],
   "breakdowns": {
    "years": [
     {
-     "year": 2021,
-     "tradeCount": 3,
+     "year": 2017,
+     "tradeCount": 1,
      "winRateTriple": 1,
-     "expectancyR": 0.1444
+     "expectancyR": 0.0433
+    },
+    {
+     "year": 2018,
+     "tradeCount": 34,
+     "winRateTriple": 0.7059,
+     "expectancyR": -0.1026
+    },
+    {
+     "year": 2019,
+     "tradeCount": 35,
+     "winRateTriple": 0.7429,
+     "expectancyR": -0.0638
+    },
+    {
+     "year": 2020,
+     "tradeCount": 40,
+     "winRateTriple": 0.875,
+     "expectancyR": 0.0615
+    },
+    {
+     "year": 2021,
+     "tradeCount": 51,
+     "winRateTriple": 0.8431,
+     "expectancyR": -0.0087
     },
     {
      "year": 2022,
-     "tradeCount": 13,
-     "winRateTriple": 1,
-     "expectancyR": 0.067
+     "tradeCount": 53,
+     "winRateTriple": 0.8868,
+     "expectancyR": -0.0017
     },
     {
      "year": 2023,
-     "tradeCount": 11,
-     "winRateTriple": 1,
-     "expectancyR": 0.0644
+     "tradeCount": 65,
+     "winRateTriple": 0.7385,
+     "expectancyR": -0.0878
     },
     {
      "year": 2024,
-     "tradeCount": 7,
-     "winRateTriple": 1,
-     "expectancyR": 0.1608
+     "tradeCount": 58,
+     "winRateTriple": 0.6379,
+     "expectancyR": -0.0457
     },
     {
      "year": 2025,
-     "tradeCount": 30,
-     "winRateTriple": 1,
-     "expectancyR": 0.0737
+     "tradeCount": 56,
+     "winRateTriple": 0.8571,
+     "expectancyR": 0.0174
     },
     {
      "year": 2026,
-     "tradeCount": 47,
-     "winRateTriple": 0.8936,
-     "expectancyR": 0.0144
+     "tradeCount": 56,
+     "winRateTriple": 0.8571,
+     "expectancyR": 0.0083
     }
    ],
    "lanes": [
@@ -126,56 +150,56 @@
     },
     {
      "lane": "energy",
-     "tradeCount": 2,
-     "winRateTriple": 1,
-     "expectancyR": 0.021
+     "tradeCount": 21,
+     "winRateTriple": 0.8571,
+     "expectancyR": -0.0203
     },
     {
      "lane": "forex",
-     "tradeCount": 14,
-     "winRateTriple": 0.7857,
-     "expectancyR": -0.0195
+     "tradeCount": 285,
+     "winRateTriple": 0.7263,
+     "expectancyR": -0.0571
     },
     {
      "lane": "indices",
-     "tradeCount": 11,
-     "winRateTriple": 1,
-     "expectancyR": 0.0938
+     "tradeCount": 51,
+     "winRateTriple": 0.8431,
+     "expectancyR": 0.011
     },
     {
      "lane": "metals",
-     "tradeCount": 10,
-     "winRateTriple": 0.9,
-     "expectancyR": 0.0176
+     "tradeCount": 18,
+     "winRateTriple": 0.8889,
+     "expectancyR": 0.0243
     }
    ],
    "regimes": [
     {
      "regime": "RANGE",
-     "tradeCount": 41,
-     "winRateTriple": 0.9268,
-     "expectancyR": 0.0024
+     "tradeCount": 156,
+     "winRateTriple": 0.7564,
+     "expectancyR": -0.0197
     },
     {
      "regime": "TREND",
-     "tradeCount": 70,
-     "winRateTriple": 0.9714,
-     "expectancyR": 0.0846
+     "tradeCount": 293,
+     "winRateTriple": 0.8157,
+     "expectancyR": -0.0259
     }
    ]
   },
   "costSensitivity": [
    {
     "condition": "base",
-    "netExpectancyR": 0.0812
+    "netExpectancyR": 0.0185
    },
    {
     "condition": "double",
-    "netExpectancyR": 0.0677
+    "netExpectancyR": -0.0026
    },
    {
     "condition": "triple",
-    "netExpectancyR": 0.0543
+    "netExpectancyR": -0.0238
    }
   ],
   "statistics": {
@@ -198,13 +222,18 @@
    "oos.frozenAfterSelection must be true",
    "oos.noUnselectedCandidateEvaluated must be true",
    "oos.winRate is below 0.98",
+   "oos.expectancyR must be positive",
    "every walkForward fold must freeze selection before its test window",
    "every walkForward fold must purge training labels that overlap its test window",
    "every walkForward fold must exclude outcomes that realise after its test window",
+   "costSensitivity.double.netExpectancyR must remain positive",
+   "costSensitivity.triple.netExpectancyR must remain positive",
    "statistics.spaConsistentPValue exceeds 0.05",
    "statistics.searchFamilyTestedJointly must be true"
   ],
-  "warnings": [],
+  "warnings": [
+   "fewer than 60% of walk-forward folds have positive net expectancy"
+  ],
   "policy": "EYE_OF_RA_RESEARCH_GATE_v1",
   "candidate": "EOR-TWS-CONFST-WBH240-4H-POOLED",
   "stage": "RESEARCH_ONLY",
