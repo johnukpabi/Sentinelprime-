@@ -1,4 +1,4 @@
-/* v2.3.64 👁️ EYE OF RA — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.65 EYE OF RA - auto-live + premium medallion face (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -8,7 +8,14 @@
   var SD = function (d) { return d > 0 ? 'BUY' : d < 0 ? 'SELL' : 'NEUTRAL'; };
   var fx = function (v, dp) { return v == null || !isFinite(v) ? '—' : (+v).toFixed(dp == null ? 5 : dp); };
   var pretty = function (p) { return String(p || '').replace(/([a-z])([A-Z])/g, '$1 $2').toUpperCase(); };
-  var IC = { hammer: '🔨', invertedHammer: '🔨', hangingMan: '🪓', shootingStar: '☄️', bullishEngulfing: '🌊', bearishEngulfing: '🌊', bullishHarami: '🌱', bearishHarami: '🍂', piercingLine: '🗡️', darkCloudCover: '🌑', morningStar: '🌅', eveningStar: '🌆', threeWhiteSoldiers: '🪖', threeBlackCrows: '🐦‍⬛', dragonflyDoji: '🪰', gravestoneDoji: '🪦', longLeggedDoji: '🦵', marubozuBullish: '🚀', marubozuBearish: '🔻', tweezersBottom: '📍', tweezersTop: '📍' };
+  function patIcon(p) {
+    var bear = /bear|dark|evening|crows|hanging|shooting|gravestone/i.test(p || '');
+    var c1 = bear ? '#ff5a5a' : '#2bf07a', c2 = bear ? '#2bf07a' : '#ff5a5a';
+    return '<svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true" style="display:block">' +
+      '<path d="M11 5v26M25 9v22" stroke="' + c1 + '" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<rect x="6.5" y="10" width="9" height="16" rx="1.6" fill="' + c1 + '"/>' +
+      '<rect x="20.5" y="13" width="9" height="13" rx="1.6" fill="' + c2 + '" opacity=".75"/></svg>';
+  }
   function own() { try { return !!(ME && ME.owner); } catch (e) { return false; } }
   function isV() { try { return !!(ME && ME.viewer); } catch (e) { return false; } }
   function canEye() { return own() || isV(); }   /* same seats as Anubis: owner + code viewers */
@@ -32,8 +39,9 @@
     return FALLBACK;
   }
 
-  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [] };
-  try { var s0 = localStorage.getItem('eyeofra.sym'); if (s0) G.sym = s0; var t0 = localStorage.getItem('eyeofra.tf'); if (TFS.some(function (x) { return x[0] === t0; })) G.tf = t0; } catch (e) { }
+  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0 };
+  var AUTO_MS = { '5m': 120000, '15m': 180000, '1h': 300000, '4h': 600000 };
+  try { var s0 = localStorage.getItem('eyeofra.sym'); if (s0) G.sym = s0; var t0 = localStorage.getItem('eyeofra.tf'); if (TFS.some(function (x) { return x[0] === t0; })) G.tf = t0; if (localStorage.getItem('eyeofra.auto') === '0') G.auto = false; } catch (e) { }
   try { var h0 = JSON.parse(localStorage.getItem('eyeofra.hist.v1') || '[]'); if (Array.isArray(h0)) G.hist = h0.slice(0, 8); } catch (e) { }
   function saveHist() { try { localStorage.setItem('eyeofra.hist.v1', JSON.stringify(G.hist.slice(0, 8))); } catch (e) { } }
 
@@ -74,7 +82,30 @@
     '#eyeOrb .o:after{content:"";position:absolute;inset:-11px;border-radius:50%;background:repeating-conic-gradient(rgba(34,195,230,0) 0 8deg,rgba(34,195,230,.65) 8deg 10deg,rgba(234,179,8,.65) 10deg 12deg,rgba(234,179,8,0) 12deg 20deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);animation:eyeHalo 34s linear infinite;pointer-events:none}',
     '@keyframes eyeHalo{to{transform:rotate(360deg)}}',
     '#eyeOrb>u{background:linear-gradient(90deg,#22c3e6,#eab308);color:#141003;border-color:#a5f3fc;box-shadow:0 0 14px rgba(34,195,230,.5),0 0 22px rgba(234,179,8,.35);letter-spacing:.14em}',
-    '#eyeOrb>small.eye-sub2{letter-spacing:.08em}'
+    '#eyeOrb>small.eye-sub2{letter-spacing:.08em}',
+    '#eyePage .gt-hero{border:1.5px solid transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(140deg,var(--ac),var(--ac2) 45%,var(--line) 72%,var(--ac)) border-box;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(var(--glow),.35),inset 0 1px 0 rgba(255,255,255,.08)}',
+    '#eyePage .gt-hero:before{content:"";position:absolute;inset:8px;border:1px solid rgba(var(--glow),.3);border-radius:13px;pointer-events:none}',
+    '#eyePage .eye-emblem{width:auto;max-width:50%;z-index:1}',
+    '#eyePage .eye-medal{position:relative;width:min(174px,46vw);height:min(174px,46vw);border-radius:50%;background:url(holo-orb-g.jpg) center/cover;border:2px solid var(--ac);box-shadow:0 0 34px rgba(var(--glow),.55),inset 0 0 32px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}',
+    '#eyePage .eye-medal:before{content:"";position:absolute;inset:-13px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 10%,var(--ac) 12%,transparent 14% 48%,var(--ac2) 50%,transparent 52% 88%,var(--ac) 90%,transparent 92%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 63%,#000 70%,transparent 73%);mask:radial-gradient(circle,transparent 60%,#000 63%,#000 70%,transparent 73%);animation:eyeRingSpin 22s linear infinite}',
+    '@keyframes eyeRingSpin{to{transform:rotate(360deg)}}',
+    '#eyePage .eye-medal svg{filter:drop-shadow(0 0 9px rgba(var(--glow),.95))}',
+    '#eyePage .gt-card{border:1px solid rgba(var(--glow),.38);border-radius:18px;background:linear-gradient(180deg,rgba(var(--glow),.08),transparent 42%),linear-gradient(180deg,var(--card1),var(--card2));box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}',
+    '#eyePage .gt-card .hd{font:900 13px Georgia,"Times New Roman",serif;letter-spacing:.13em;color:var(--ac);display:flex;align-items:center;gap:9px}',
+    '#eyePage .gt-card .hd:before{content:"";width:9px;height:9px;flex:0 0 9px;background:linear-gradient(135deg,var(--ac),var(--ac2));transform:rotate(45deg);box-shadow:0 0 8px rgba(var(--glow),.85)}',
+    '#eyePage .gt-h{font-family:Georgia,"Times New Roman",serif;letter-spacing:.1em}',
+    '#eyePage .eye-big .pct{background:linear-gradient(180deg,var(--hl),var(--ac) 55%,var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:40px}',
+    '#eyePage .eye-meter .bar i{box-shadow:0 0 10px rgba(var(--glow),.75)}',
+    '#eyePage .gt-sty button.on{border-color:var(--ac);background:linear-gradient(180deg,rgba(var(--glow),.24),rgba(var(--glow),.06));box-shadow:0 0 16px rgba(var(--glow),.4)}',
+    '#eyePage select.eye-sym{letter-spacing:.06em;border-color:rgba(var(--glow),.5)}',
+    '#eyePage .gt-go{letter-spacing:.14em;box-shadow:0 10px 26px rgba(var(--glow),.45),inset 0 1px 0 rgba(255,255,255,.35)}',
+    '#eyePage .eye-autoRow{display:flex;align-items:center;gap:10px;margin:10px 2px 0;flex-wrap:wrap}',
+    '#eyePage .eye-autoPill{display:inline-flex;align-items:center;gap:7px;border:1.4px solid var(--line);background:var(--card2);color:var(--mu);border-radius:999px;padding:6px 13px;font:900 11px Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer}',
+    '#eyePage .eye-autoPill i{width:8px;height:8px;border-radius:50%;background:#5a6a86;display:block}',
+    '#eyePage .eye-autoPill.on{border-color:#2bf07a;color:#2bf07a;background:rgba(43,240,122,.08);box-shadow:0 0 14px rgba(43,240,122,.25)}',
+    '#eyePage .eye-autoPill.on i{background:#2bf07a;box-shadow:0 0 8px #2bf07a;animation:eyePulse 1.6s ease-in-out infinite}',
+    '@keyframes eyePulse{50%{opacity:.3}}',
+    '#eyePage .eye-autoStat{font:700 11px ui-monospace,monospace;color:var(--mu)}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -128,7 +159,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); }
+  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); if (window.EYECORE && autoDue()) hunt(true); }
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -139,7 +170,7 @@
   function hunt() {
     if (G.busy) return;
     if (!window.EYECORE) { G.err = 'Eye core is still loading — tap again in a second.'; render(); return; }
-    G.busy = true; G.err = ''; render();
+    G.busy = true; G.err = ''; G.lastTry = Date.now(); render();
     var url = 'api/market?sym=' + encodeURIComponent(G.sym) + '&tf=' + encodeURIComponent(G.tf);
     fetch(url, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var rows = ((j && j.candles) || []).filter(function (r) { return r && r.length >= 5 && r[9] !== 1; })
@@ -161,7 +192,9 @@
         lv = { entry: entry, inv: inv, tgt: entry + best.side * risk, risk: risk, atr: atr, patT: pb.t };
       }
       G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, adxNow: ind.adx[rows.length - 1] };
-      G.hist.unshift({ sym: G.sym, tf: G.tf, verdict: best && best.conf.pass ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() });
+      var hv = { sym: G.sym, tf: G.tf, verdict: best && best.conf.pass ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() };
+      var hTop = G.hist[0];
+      if (!(hTop && hTop.sym === hv.sym && hTop.tf === hv.tf && hTop.pattern === hv.pattern && hTop.verdict === hv.verdict && Date.now() - hTop.at < 10 * 60e3)) G.hist.unshift(hv);
       saveHist();
     }).catch(function (e) { G.err = 'The Eye could not read that chart: ' + (e && e.message ? e.message : 'network'); })
       .finally(function () { G.busy = false; render(); });
@@ -175,7 +208,7 @@
     if (C && C.championPerfectTriple) chips += '<span>BEST AFTER TRIPLE COST <b>' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% · n=' + C.championPerfectTriple.wfClosed + '</b></span>';
     return '<div class="gt-hero"><div class="k">SENTINEL PRIME \u00b7 THE ALL-SEEING HUNTER</div><h1>EYE OF RA</h1>' +
       '<p>Every candle, read the moment it closes \u2014 then raised through advanced detectors, daily-trend and bank-lock exits, and a sequential verified-edge desk. Patterns alone are coin-flips; the Eye never trades on sight alone.</p>' +
-      '<button type="button" class="tw" data-eyego="1">START THE HUNT</button><div class="eye-chips">' + chips + '</div><div class="eye-disc"></div><div class="eye-emblem">' + emblem('var(--ac)', 'var(--ac2)', 132) + '</div></div>';
+      '<button type="button" class="tw" data-eyego="1">START THE HUNT</button><div class="eye-chips">' + chips + '</div><div class="eye-disc"></div><div class="eye-emblem"><div class="eye-medal">' + emblem('var(--ac)', 'var(--ac2)', 92) + '</div></div></div>';
   }
   function pickHTML() {
     var syms = symList(), cur = syms.indexOf(G.sym) >= 0 ? G.sym : syms[0];
@@ -192,23 +225,23 @@
     var col = best && best.conf.pass ? '#2bf07a' : best ? '#e8b72c' : '#6b5a2a';
     var ring = '<div class="gt-ring" style="background:conic-gradient(' + col + ' ' + pct * 3.6 + 'deg,#1a170f 0)"><div><b>' + (best ? pct + '%' : '—') + '</b><small>CONFLUENCE</small></div></div>';
     var pill = best ? '<span class="gt-pill ' + (best.side > 0 ? 'b' : 's') + '">' + SD(best.side) + '</span>' : '';
-    if (best && best.conf.pass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>👁️ EYE SIGNAL · FULL CONFLUENCE</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' confirmed by all three families. Research signal — the strict gate still decides any live trading.</span></div></div>';
+    if (best && best.conf.pass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>EYE SIGNAL · FULL CONFLUENCE</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' confirmed by all three families. Research signal — the strict gate still decides any live trading.</span></div></div>';
     else if (best) {
       var miss = [];
       if (!best.conf.trend) miss.push('trend');
       if (!best.conf.momentum) miss.push('momentum');
       if (!best.conf.volatility) miss.push('volatility');
-      h += '<div class="gt-v wait">' + ring + '<div class="t"><i>⏳ PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' is there, but the ' + esc(miss.join(' + ') || 'checks') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. The Eye waits.</span></div></div>';
-    } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>👁️ NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>No candlestick pattern on the last 40 closed candles.</span></div></div>';
+      h += '<div class="gt-v wait">' + ring + '<div class="t"><i>PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' is there, but the ' + esc(miss.join(' + ') || 'checks') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. The Eye waits.</span></div></div>';
+    } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>No candlestick pattern on the last 40 closed candles.</span></div></div>';
 
     if (best && r.lv) {
       var dp = dpFor(r.lv.entry);
-      h += '<div class="gt-card"><div class="hd">🎯 RESEARCH LEVELS · ' + esc(r.sym) + '</div><div class="sub">' + esc(pretty(best.pattern)) + ' closed ' + lag(r.lv.patT) + ' (Lagos) · invalidation at the pattern extreme + 0.12 ATR · 1R target · research only</div>' +
+      h += '<div class="gt-card"><div class="hd">RESEARCH LEVELS · ' + esc(r.sym) + '</div><div class="sub">' + esc(pretty(best.pattern)) + ' closed ' + lag(r.lv.patT) + ' (Lagos) · invalidation at the pattern extreme + 0.12 ATR · 1R target · research only</div>' +
         '<div class="gt-lv"><span><small>ENTRY · LAST CLOSE</small>' + fx(r.lv.entry, dp) + '</span><span class="r"><small>STOP</small>' + fx(r.lv.inv, dp) + '</span><span class="g"><small>TARGET · 1R</small>' + fx(r.lv.tgt, dp) + '</span></div></div>';
     }
     if (best) {
       var cf = best.conf;
-      h += '<div class="gt-card"><div class="hd">📜 THE EYE\'S CHECKLIST</div><div class="eye-ck">' +
+      h += '<div class="gt-card"><div class="hd">THE EYE\'S CHECKLIST</div><div class="eye-ck">' +
         '<div><b>Pattern</b><span>' + esc(pretty(best.pattern)) + ' · ' + SD(best.side) + ' · strength ' + Math.round(best.strength * 100) + '%</span></div>' +
         famRow('Trend family (EMA50 / ADX-DI)', cf.trend, 'aligned', 'against') +
         famRow('Momentum family (RSI·MACD once)', cf.momentum, 'turning', 'not yet') +
@@ -216,7 +249,7 @@
         '<div><b>Regime (ADX)</b><span class="' + (cf.trending ? 'ok' : 'na') + '">ADX ' + (cf.adx == null ? '—' : cf.adx) + (cf.trending ? ' · trending — trend tools work' : ' · ranging — trend tools are weak here') + '</span></div>' +
         '</div></div>';
     }
-    if (r.list && r.list.length > 1) h += '<div class="gt-card gt-hist"><div class="hd">👁️ ALSO SEEN · LAST 40 CLOSED CANDLES</div>' + r.list.slice(0, 8).map(function (d) {
+    if (r.list && r.list.length > 1) h += '<div class="gt-card gt-hist"><div class="hd">ALSO SEEN · LAST 40 CLOSED CANDLES</div>' + r.list.slice(0, 8).map(function (d) {
       return '<div><span>' + (d.side > 0 ? '▲' : '▼') + ' ' + esc(pretty(d.pattern)) + '</span><span>' + SD(d.side) + '</span><span>confluence ' + d.conf.score + '/3</span><span>' + (d.conf.pass ? '<b style="color:#2bf07a">FULL ✓</b>' : 'partial') + '</span><em>' + d.ago + ' candle' + (d.ago === 1 ? '' : 's') + ' ago</em></div>';
     }).join('') + '</div>';
     h += '<div class="gt-tip">Hunted at ' + new Date(r.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.bars + ' closed candles read · research only</div>';
@@ -230,7 +263,7 @@
     var cpT = C.championPerfectTriple;
     if (cpT) {
       var eras = (cpT.wfFolds || []).map(function (f, i) { return '<span>ERA' + (i + 1) + ' <b>' + pctOr(f.win) + '</b> n=' + f.n + '</span>'; }).join('');
-      h += '<div class="gt-card"><div class="hd">☀️ STRONGEST VERIFIED · AFTER TRIPLE COST</div><div class="sub">BTC ' + esc(cpT.tf) + ' · ' + esc(pretty(cpT.kind)) + ' · ' + esc(String(cpT.mode).toUpperCase()) + ' · ' + esc(cpT.plan) + ' · ' + esc(cpT.family || '') + '</div>' +
+      h += '<div class="gt-card"><div class="hd">STRONGEST VERIFIED · AFTER TRIPLE COST</div><div class="sub">BTC ' + esc(cpT.tf) + ' · ' + esc(pretty(cpT.kind)) + ' · ' + esc(String(cpT.mode).toUpperCase()) + ' · ' + esc(cpT.plan) + ' · ' + esc(cpT.family || '') + '</div>' +
         '<div class="eye-big"><div class="pct">' + pctOr(cpT.wfWinTriple) + '</div><div><b style="color:var(--hl)">' + cpT.wfClosed + '/' + cpT.wfClosed + ' wins after triple cost</b><div class="sub" style="margin-top:2px">exp TRIPLE ' + expOr(cpT.wfExpTRIPLE) + ' · gross win ' + pctOr(cpT.wfWin) + ' · n beside every %</div></div></div>' +
         '<div class="eye-era">' + eras + '</div></div>';
     }
@@ -238,15 +271,15 @@
     if (DS && DS.test50Unseen) {
       var t = DS.test50Unseen, tr = DS.train50InSample || {};
       var bar = function (lbl, v, nn) { var w = v == null ? 0 : Math.round(v * 100); return '<div class="eye-meter"><span>' + lbl + '</span><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pctOr(v) + ' n=' + nn + '</span></div>'; };
-      h += '<div class="gt-card"><div class="hd">🧭 SEQUENTIAL DESK · ONE TRADE AT A TIME</div><div class="sub">' + DS.edges + ' verified edges chosen on train50 only (never on test) · ' + DS.candidatesTotal + ' candidates, ' + DS.acceptedTotal + ' accepted sequential, ' + DS.skippedOverlap + ' overlaps skipped</div>' +
+      h += '<div class="gt-card"><div class="hd">SEQUENTIAL DESK · ONE TRADE AT A TIME</div><div class="sub">' + DS.edges + ' verified edges chosen on train50 only (never on test) · ' + DS.candidatesTotal + ' candidates, ' + DS.acceptedTotal + ' accepted sequential, ' + DS.skippedOverlap + ' overlaps skipped</div>' +
         bar('TEST unseen', t.winRateTriple, t.closed) + bar('TRAIN sample', tr.winRateTriple, tr.closed) +
         '<div class="sub" style="margin-top:8px">Test exp TRIPLE ' + expOr(t.expTRIPLE) + ' · gross win ' + pctOr(t.winRateGross) + ' (' + t.winGross + '/' + t.closed + ')' + (t.expTRIPLE != null && t.expTRIPLE <= 0 ? ' — the desk has <b>not</b> held on unseen data yet. Honest Eye: keep hunting.' : ' — the desk held positive after triple cost on unseen data.') + '</div></div>';
     }
     if (C.famSummary) {
       var fams = Object.keys(C.famSummary).sort();
-      if (fams.length) h += '<div class="gt-card"><div class="hd">🔭 FAMILY STRENGTH · BTC COMBINED (' + C.candidatesTested + ' combos tried)</div>' + fams.map(function (f) { var m = C.famSummary[f]; var w = m.bestTest65Win15 == null ? 0 : Math.round(m.bestTest65Win15 * 100); return '<div class="eye-meter"><span>' + esc(f.toUpperCase()) + '</span><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pctOr(m.bestTest65Win15) + ' ✓' + m.perfectWF + '</span></div>'; }).join('') + '<div class="sub" style="margin-top:6px">Bar = best frozen-test win at 15+ trades · ✓ = perfect walk-forward combos in that family</div></div>';
+      if (fams.length) h += '<div class="gt-card"><div class="hd">FAMILY STRENGTH · BTC COMBINED (' + C.candidatesTested + ' combos tried)</div>' + fams.map(function (f) { var m = C.famSummary[f]; var w = m.bestTest65Win15 == null ? 0 : Math.round(m.bestTest65Win15 * 100); return '<div class="eye-meter"><span>' + esc(f.toUpperCase()) + '</span><span class="bar"><i style="width:' + w + '%"></i></span><span class="v">' + pctOr(m.bestTest65Win15) + ' ✓' + m.perfectWF + '</span></div>'; }).join('') + '<div class="sub" style="margin-top:6px">Bar = best frozen-test win at 15+ trades · ✓ = perfect walk-forward combos in that family</div></div>';
     }
-    if (C.perfectTripleTop && C.perfectTripleTop.length) h += '<div class="gt-card"><div class="hd">🏆 PERFECT AFTER TRIPLE COST · TOP</div><div class="eye-ck">' + C.perfectTripleTop.slice(0, 5).map(function (c) {
+    if (C.perfectTripleTop && C.perfectTripleTop.length) h += '<div class="gt-card"><div class="hd">PERFECT AFTER TRIPLE COST · TOP</div><div class="eye-ck">' + C.perfectTripleTop.slice(0, 5).map(function (c) {
       return '<div><b>' + esc(c.tf) + ' · ' + esc(pretty(c.kind)) + ' ' + esc(String(c.mode).toUpperCase()) + ' ' + esc(c.plan) + '</b><span class="ok">' + c.wfClosed + '/' + c.wfClosed + ' · exp TRIPLE ' + expOr(c.wfExpTRIPLE) + '</span></div>';
     }).join('') + '</div><div class="sub" style="margin-top:7px">Zero losses after TRIPLE costs, pooled across all eras. The n is the proof \\u2014 small n proves little.</div></div>';
     return h;
@@ -254,7 +287,7 @@
   function proofHTML() {
     var D = null; try { D = window.EYE_DATA; } catch (e) { }
     var h = '<div class="gt-h"><b>2</b>CANDLE-BY-CANDLE PROOF</div>';
-    if (!D || !D.symbols || !D.symbols.length) { h += '<div class="gt-card"><div class="hd">📊 THE BACKTEST SHEET</div><div class="sub">Loading the candle-by-candle backtest… every bar judged at its close, patterns raw vs with confluence, sealed plans replayed stop-first under triple costs.</div></div>'; return h; }
+    if (!D || !D.symbols || !D.symbols.length) { h += '<div class="gt-card"><div class="hd">THE BACKTEST SHEET</div><div class="sub">Loading the candle-by-candle backtest… every bar judged at its close, patterns raw vs with confluence, sealed plans replayed stop-first under triple costs.</div></div>'; return h; }
     h += comboHTML(D);
     var rows = [];
     D.symbols.forEach(function (s) { (s.top || []).forEach(function (r) { if (r.closed >= 15) rows.push({ sym: s.symbol, tf: s.tf, pattern: r.pattern, mode: r.mode, closed: r.closed, winRate: r.winRate, expTRIPLE: r.expTRIPLE }); }); });
@@ -263,13 +296,13 @@
     if (top.length) h += '<div class="gt-eng">' + top.map(function (r, i) {
       var win = r.winRate == null ? '—' : (r.winRate * 100).toFixed(1) + '%';
       var ex = r.expTRIPLE == null ? '—' : (r.expTRIPLE >= 0 ? '+' : '') + r.expTRIPLE.toFixed(3) + 'R';
-      return '<div class="' + (i === 0 ? 'best' : '') + '"><i>' + (IC[r.pattern] || '👁️') + '</i><b>' + esc(pretty(r.pattern)) + ' · ' + esc(r.mode.toUpperCase()) + '</b><em>' + win + '</em><small>EXPECTANCY ' + ex + ' TRIPLE COST · n=' + r.closed + '</small><span>' + esc(r.sym) + ' ' + esc(r.tf) + ' · candle-by-candle, sealed 1R plans</span></div>';
+      return '<div class="' + (i === 0 ? 'best' : '') + '"><i>' + patIcon(r.pattern) + '</i><b>' + esc(pretty(r.pattern)) + ' · ' + esc(r.mode.toUpperCase()) + '</b><em>' + win + '</em><small>EXPECTANCY ' + ex + ' TRIPLE COST · n=' + r.closed + '</small><span>' + esc(r.sym) + ' ' + esc(r.tf) + ' · candle-by-candle, sealed 1R plans</span></div>';
     }).join('') + '</div>';
-    if (D.club && D.club.length) h += '<div class="gt-card"><div class="hd">🏆 THE 100.00% CLUB · FROZEN TEST</div><div class="sub">' + D.clubTotal + ' combos at 100.00% win on untouched test data (' + D.candidatesTested + ' tried, ' + D.club20plus + ' with 20+ test trades) · biggest test samples · research only — the strict gate still decides live trading.</div><div class="eye-ck">' + D.club.slice(0, 6).map(function (c) {
+    if (D.club && D.club.length) h += '<div class="gt-card"><div class="hd">THE 100.00% CLUB · FROZEN TEST</div><div class="sub">' + D.clubTotal + ' combos at 100.00% win on untouched test data (' + D.candidatesTested + ' tried, ' + D.club20plus + ' with 20+ test trades) · biggest test samples · research only — the strict gate still decides live trading.</div><div class="eye-ck">' + D.club.slice(0, 6).map(function (c) {
       var ex2 = c.testExpTRIPLE == null ? '—' : (c.testExpTRIPLE >= 0 ? '+' : '') + (+c.testExpTRIPLE).toFixed(3) + 'R';
       return '<div><b>' + esc(c.symbol) + ' ' + esc(c.tf) + ' · ' + esc(pretty(c.pattern)) + ' ' + esc(String(c.mode).toUpperCase()) + ' ' + c.planR + 'R</b><span class="ok">' + c.testClosed + '/' + c.testClosed + ' test · exp TRIPLE ' + ex2 + '</span></div>';
     }).join('') + '</div></div>';
-    h += '<div class="gt-card"><div class="hd">🏆 THE FROZEN 100% RULE — EVERY-BAR TRUTH</div><div class="sub">USOIL 1D · zone-distance rule frozen from the 40-year hunt (13/13 = 100% on its purged test split). Replayed on EVERY bar candle-by-candle over the whole history:</div>' +
+    h += '<div class="gt-card"><div class="hd">THE FROZEN 100% RULE — EVERY-BAR TRUTH</div><div class="sub">USOIL 1D · zone-distance rule frozen from the 40-year hunt (13/13 = 100% on its purged test split). Replayed on EVERY bar candle-by-candle over the whole history:</div>' +
       '<div class="eye-ck"><div><b>All-history sequential</b><span>151 trades · 140 won · 11 lost</span></div>' +
       '<div><b>Win rate</b><span class="ok">92.7%</span></div>' +
       '<div><b>Expectancy</b><span>BASE +0.019R · TRIPLE −0.030R</span></div></div>' +
@@ -277,7 +310,7 @@
     return h;
   }
   function howHTML() {
-    return '<div class="gt-h"><b>3</b>HOW THE EYE SEES</div><div class="gt-card gt-why"><div class="hd">📜 THE DISCIPLINE</div><ol>' +
+    return '<div class="gt-h"><b>3</b>HOW THE EYE SEES</div><div class="gt-card gt-why"><div class="hd">THE DISCIPLINE</div><ol>' +
       '<li><b>Patterns alone are coin-flips.</b> Large studies (57 patterns, millions of candles) find no pattern that beats chance after costs. The Eye therefore never fires on a pattern by itself.</li>' +
       '<li><b>One tool per family.</b> Trend (EMA50 / ADX direction) + momentum (RSI and MACD counted ONCE — they are the same data) + volatility (Bollinger %B location). All three must agree.</li>' +
       '<li><b>Regime and the day first.</b> ADX above 20 = a real trend, tools work; below = ranging. The daily mode also asks price to stand on the trade side of the completed daily EMA50 — most losses in the app audit were taken against the day.</li>' +
@@ -292,21 +325,25 @@
 
   function render() {
     var el = page(); if (!el) return; css();
+    var _sy = 0, _msy = 0, _mn = null; try { _sy = window.scrollY || 0; _mn = document.querySelector('main'); _msy = _mn ? (_mn.scrollTop || 0) : 0; } catch (e) { }
     var h = heroHTML();
     h += '<div class="gt-h"><b>1</b>THE LIVE HUNT</div>' + pickHTML() +
-      '<button type="button" class="gt-go" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">◐</span> READING EVERY CANDLE…' : '👁️ HUNT THIS CHART') + '</button>' +
-      '<div class="gt-tip">Closed candles only — the last pattern must be confirmed by trend, momentum and volatility together.</div>';
+      '<div class="eye-autoRow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>' +
+      '<button type="button" class="gt-go" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">\u25d0</span> READING EVERY CANDLE\u2026' : 'HUNT THIS CHART NOW') + '</button>' +
+      '<div class="gt-tip">The Eye runs by itself (auto-live) - reopening this page, changing chart or timeframe, or a new candle starts the hunt. Closed candles only - the last pattern must be confirmed by trend, momentum and volatility together.</div>';
     if (G.busy) h += busyHTML();
-    if (G.err) h += '<div class="gt-err">⚠️ ' + esc(G.err) + '</div>';
+    if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     if (G.res && !G.busy) h += resHTML(G.res);
     h += proofHTML();
     h += howHTML();
-    if (G.hist.length) h += '<div class="gt-h"><b>🕘</b>RECENT HUNTS</div><div class="gt-card gt-hist">' + G.hist.slice(0, 8).map(function (x) {
-      return '<div><span>' + (x.verdict === 'SIGNAL' ? '👁️' : x.verdict === 'WAIT' ? '⏳' : '—') + ' ' + esc(x.sym) + ' ' + esc(String(x.tf || '').toUpperCase()) + '</span><span>' + esc(x.verdict) + '</span><span>' + esc(pretty(x.pattern)) + '</span><em>' + lag(x.at) + '</em></div>'; }).join('') + '</div>';
+    if (G.hist.length) h += '<div class="gt-h"><b>◆</b>RECENT HUNTS</div><div class="gt-card gt-hist">' + G.hist.slice(0, 8).map(function (x) {
+      return '<div><span>' + (x.verdict === 'SIGNAL' ? '◆' : x.verdict === 'WAIT' ? '◇' : '—') + ' ' + esc(x.sym) + ' ' + esc(String(x.tf || '').toUpperCase()) + '</span><span>' + esc(x.verdict) + '</span><span>' + esc(pretty(x.pattern)) + '</span><em>' + lag(x.at) + '</em></div>'; }).join('') + '</div>';
     h += thmHTML();
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
     if (sel && symList().indexOf(G.sym) < 0) G.sym = sel.value;
+    updAutoStat();
+    try { if (_sy && window.scrollTo) window.scrollTo(0, _sy); if (_mn && _msy && _mn.scrollTop !== _msy) _mn.scrollTop = _msy; } catch (e) { }
   }
 
   function bind(el) {
@@ -314,19 +351,37 @@
     el.addEventListener('click', function (ev) {
       var go = ev.target.closest && ev.target.closest('[data-eyego]');
       if (go) { hunt(); return; }
+      var au = ev.target.closest && ev.target.closest('[data-eyauto]');
+      if (au) { G.auto = !G.auto; try { localStorage.setItem('eyeofra.auto', G.auto ? '1' : '0'); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var tfb = ev.target.closest && ev.target.closest('[data-etf]');
-      if (tfb) { G.tf = tfb.getAttribute('data-etf'); try { localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); return; }
+      if (tfb) { G.tf = tfb.getAttribute('data-etf'); try { localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var thb = ev.target.closest && ev.target.closest('[data-eth]');
       if (thb) { try { localStorage.setItem('eyeofra.theme', thb.getAttribute('data-eth')); } catch (e) { } paint(el); paint(document.getElementById('eyeOrb')); render(); }
     });
     el.addEventListener('change', function (ev) {
-      if (ev.target && ev.target.id === 'eyeSym') { G.sym = ev.target.value; try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } }
+      if (ev.target && ev.target.id === 'eyeSym') { G.sym = ev.target.value; try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } if (G.auto && window.EYECORE) hunt(true); }
     });
   }
 
   window.EYEOFRA = { open: openEye, hunt: hunt };
   (function hookGo() { var f = window.PRIME_GO; if (typeof f !== 'function') { setTimeout(hookGo, 400); return; } if (f._eye) return;
     var g = function (k, o) { if (k === 'eye') { try { openEye(); } catch (e) { } return 'eye'; } return f.apply(this, arguments); }; g._eye = true; window.PRIME_GO = g; })();
-  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); } } catch (e) { console.error('[eyeofra]', e); } }
+  function autoDue() {
+    if (!G.auto || G.busy) return false;
+    if (G.lastTry && Date.now() - G.lastTry < (AUTO_MS[G.tf] || 180000)) return false;
+    if (!G.res || G.res.sym !== G.sym || G.res.tf !== G.tf) return true;
+    return Date.now() - G.res.at >= (AUTO_MS[G.tf] || 180000);
+  }
+  function updAutoStat() {
+    var el = document.getElementById('eyeAutoStat'); if (!el) return;
+    var t;
+    if (!G.auto) t = 'AUTO OFF - tap the pill to switch the Eye on';
+    else if (G.busy) t = 'AUTO-LIVE - reading every candle...';
+    else if (G.res) { var wait = (AUTO_MS[G.tf] || 180000) - (Date.now() - G.res.at); t = 'AUTO-LIVE - last hunt ' + new Date(G.res.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + (wait > 0 ? ' - next in ' + Math.ceil(wait / 1000) + 's' : ' - due now'); }
+    else if (G.err) t = 'AUTO-LIVE - tap HUNT THIS CHART NOW to retry';
+    else t = 'AUTO-LIVE - starting...';
+    if (el.textContent !== t) el.textContent = t;
+  }
+  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
 })();

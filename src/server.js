@@ -96,8 +96,12 @@ const FR = require('./lib/fvg-route');   // SENTINEL METALS (Nov 8): signals run
 
 const PORT = (process.env.PORT && +process.env.PORT > 0 ? +process.env.PORT : 0) || (process.env.SERVER_PORT && +process.env.SERVER_PORT > 0 ? +process.env.SERVER_PORT : 0) || 3000;   /* 2.1.51: Pterodactyl allocates SERVER_PORT */
 const STARTED = Date.now();
-const DATA = path.join(__dirname, 'data');
+const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');   /* owner Dec27: subscribers were asked for password again after every deploy — Railway's disk is wiped per deploy, so logins/settings saved in src/data vanished. DATA_DIR can point at a persistent volume; boot seeds missing files only, never overwrites */
 fs.mkdirSync(DATA, { recursive: true });
+try { const SNAP = path.join(__dirname, 'data'); if (path.resolve(DATA) !== path.resolve(SNAP)) { (function walk(d, r) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const rel = r ? r + '/' + e.name : e.name, dst = path.join(DATA, rel); if (e.isDirectory()) { fs.mkdirSync(dst, { recursive: true }); walk(path.join(d, e.name), rel); } else if (!fs.existsSync(dst)) fs.copyFileSync(path.join(d, e.name), dst); } })(SNAP, ''); } } catch (e) { console.error('data seed', e.message); }
+const SESS_ENV = process.env.SESS_SECRET || process.env.SESSION_SECRET || '';   /* signed stay-signed-in cookie secret (env survives deploys, disk does not) */
+const SESS_SECRET = SESS_ENV || (process.env.ASSISTANT_CODE ? 'sfx-sess:' + process.env.ASSISTANT_CODE : '');
+const SESS_ON = !!SESS_SECRET;
 const load = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return d; } };
 const save = (f, v) => { try { fs.writeFileSync(path.join(DATA, f), JSON.stringify(v)); } catch (e) { console.error('save', f, e.message); } };
 
@@ -1434,7 +1438,7 @@ const isOwnerReq = req => {
   return false;
 };
 /* clears a stale member-account cookie so the browser cannot sit on "member" while holding a valid owner key */
-const RESET_ACC = res => { try { res.setHeader('Set-Cookie', [`sfx_acc=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `sfx_mem=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`]); } catch (e) { } };
+const RESET_ACC = res => { try { res.setHeader('Set-Cookie', [`sfx_acc=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `sfx_mem=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `sfx_sess=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`]); } catch (e) { } };
 // ── v1.5.2 FORMING ALERTS (owner Nov 10: "alerts on a forming on a quality score from 60% upward"). Display alert only — never a
 // signal, never sent to cTrader. Once per setup (market + direction); re-arms when quality falls under 55 or the setup goes away.
 // Max 3 per market per Lagos day. Goes to the owner's phones + owner ntfy + members with Push alerts AND Forming fully unlocked.
@@ -1540,13 +1544,36 @@ try{const s=JSON.parse(localStorage.getItem('sfx.owKey')||'""');if(s)go(s,true)}
 </script></body></html>`;
 const MEM_COOKIE = 'sfx_mem', ACC_COOKIE = 'sfx_acc';
 /* v1.9.43 who is this phone: old code login → account with a working code → FREE account (Forming preview only) */
-function memOf(req) {
+function memOfLive(req) {
   /* v1.9.45: code-only login ended — everyone uses an account (old sfx_mem cookies are ignored) */
   const a = ACC.fromCookie(cookieOf(req, ACC_COOKIE)); if (!a) { const cm = MB.fromCookie(cookieOf(req, MEM_COOKIE)); return cm || null; }   /* v2.3.47 code-only login is back: the owner's code opens at once (one phone per code) */
   const needVer = MAIL.ready() && !a.ver, o = needVer ? {} : MB.ofAcc(a);
   if (o.m) { Object.defineProperty(o.m, '_acc', { value: a, configurable: true, writable: true, enumerable: false }); return o.m; }   /* never saved into members.json */
   return { id: 'a:' + a.id, free: true, needVer, _acc: a, name: a.fname ? a.fname + ' ' + a.lname : a.email.split('@')[0], email: a.email, code: null, feats: [], endpoints: [], why: o.why || '' };
 }
+/* 🔑 signed stay-signed-in cookie (owner Dec27: "subscribers are being asked for password over again") — a deploy wipes accounts.json/members.json, killing the stored-token cookies. At login the server also sets sfx_sess: an HMAC-signed snapshot (feats frozen at login, 30 days) keyed by an env secret that survives deploys. Live records always win when they exist (owner pause/feats/moves apply at once); the signed snapshot only fills in after a wipe. An account that still exists live but whose token no longer matches (logged in on another phone) is NOT resurrected. */
+const SESS_COOKIE = 'sfx_sess', SESS_TTL = 30 * 864e5;
+function sessMake(p) { if (!SESS_ON || !p) return ''; p.exp = Date.now() + SESS_TTL; const b = Buffer.from(JSON.stringify(p)).toString('base64url'); const sig = crypto.createHmac('sha256', SESS_SECRET).update(b).digest('hex'); return `${SESS_COOKIE}=${b}.${sig}; Path=/; Max-Age=${Math.round(SESS_TTL / 1000)}; HttpOnly; SameSite=Lax`; }
+function sessAcc(a) { const o = MB.ofAcc(a), m = o && o.m; return sessMake({ k: 'acc', id: a.id, email: a.email, name: a.fname ? a.fname + ' ' + a.lname : String(a.email || '').split('@')[0], code: (m && m.code) || a.code || null, feats: m ? (m.feats || []) : [], ver: !!a.ver, did: a.did || '', fname: a.fname || '', lname: a.lname || '', country: a.country || '', tel: a.tel || '', dob: a.dob || '', terms: a.terms || 0 }); }
+function sessMem(m) { return sessMake({ k: 'mem', id: m.id, code: m.code, name: m.name, feats: m.feats || [], did: m.did || '' }); }
+function sessRead(req) { try { if (!SESS_ON) return null; const v = cookieOf(req, SESS_COOKIE), i = v.lastIndexOf('.'); if (i < 1) return null; const b = v.slice(0, i), sig = v.slice(i + 1); const want = crypto.createHmac('sha256', SESS_SECRET).update(b).digest('hex'); const A = Buffer.from(want, 'hex'), B = Buffer.from(sig, 'hex'); if (A.length !== B.length || !crypto.timingSafeEqual(A, B)) return null; const p = JSON.parse(Buffer.from(b, 'base64url').toString('utf8')); return p && p.exp > Date.now() ? p : null; } catch (e) { return null; } }
+function sessUser(req) {
+  const p = sessRead(req); if (!p) return null;
+  if (p.k === 'mem') {
+    const live = MB.byCode(p.code);
+    if (live) { if (live.off || MB.expired(live) || (live.did && live.did !== p.did)) return null; return live; }
+    return { id: p.id, code: p.code, name: p.name || 'Member', feats: Array.isArray(p.feats) ? p.feats : [], did: p.did, endpoints: [], _sess: true };
+  }
+  if (p.k === 'acc') {
+    if (ACC.byId(p.id)) return null;   /* account exists live: a mismatched token means another phone took the login — never resurrect */
+    const needVer = MAIL.ready() && !p.ver;
+    const base = { id: 'a:' + p.id, _acc: { id: p.id, email: p.email, signed: true, ver: !!p.ver, fname: p.fname || '', lname: p.lname || '', country: p.country || '', tel: p.tel || '', dob: p.dob || '', terms: p.terms || 0 }, name: p.name || String(p.email || '').split('@')[0], email: p.email, code: p.code || null, endpoints: [] };
+    if (needVer) return { ...base, free: true, needVer: true, feats: [] };
+    return { ...base, feats: Array.isArray(p.feats) ? p.feats : [] };
+  }
+  return null;
+}
+function memOf(req) { return memOfLive(req) || sessUser(req); }
 /* v1.9.45 🎟 owner → "Send code": make a code, link it to the account (unlocks now) and email it */
 async function accSendCode(b, site) {
   const a = ACC.byId(String(b.id || '')); if (!a) throw new Error('unknown account');
@@ -1754,7 +1781,7 @@ async function unlock(req, res) {
     }
     const r = ACC.resetFinish(body.email, body.code, body.pw, String(body.did || ''), req.headers['user-agent']);
     if (!r.ok) { f.n++; if (f.n >= 8) { f.until = Date.now() + 15 * 60e3; f.n = 0; } lockFails.set(ip, f); return send(res, 403, { error: r.error }); }
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': [`${ACC_COOKIE}=${encodeURIComponent(r.cookie)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, `${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`] });
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': [`${ACC_COOKIE}=${encodeURIComponent(r.cookie)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, `${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, ...[sessAcc(r.a)].filter(Boolean)] });
     return res.end(JSON.stringify({ ok: true }));
   }
   if (body.op === 'signup' || body.op === 'login') {   // v1.9.43 email + password
@@ -1771,7 +1798,7 @@ async function unlock(req, res) {
       Push.sendOwner({ title: '👤 New sign-up: ' + who, body: `${who} · ${P.country || ''} · ${P.tel || ''} · ${r.a.email} · ${ACC.count()} accounts. Owner → Members → 🎟 Send code to unlock them.`, tag: 'crown', p: 4 }, owner.endpoints, owner.topic).catch(() => {});
       MAIL.notifyOwner('👤 New Prime sign-up: ' + who, ['Name: ' + (P.name || '—'), 'Email: ' + r.a.email, 'Phone number: ' + (P.tel || '—'), 'Country: ' + (P.country || '—'), 'Date of birth: ' + (P.dob ? P.dob + ' (' + P.age + ' years)' : '—'), 'Device: ' + r.a.phone, 'Time: ' + wat, 'Total accounts: ' + ACC.count(), '', 'They see the free 📒 Forming preview.', 'To unlock them: Owner panel → Members → 👤 Accounts → 🎟 Send code. Prime emails them the code and unlocks their account.']);
     }
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': [`${ACC_COOKIE}=${encodeURIComponent(r.cookie)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, `${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`] });
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': [`${ACC_COOKIE}=${encodeURIComponent(r.cookie)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, `${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, ...[sessAcc(r.a)].filter(Boolean)] });
     return res.end(JSON.stringify({ ok: true, verify: MAIL.ready() && !r.a.ver }));
   }
   if (typeof body.code === 'string' && body.code.trim()) {   // v1.5 member login — v1.9.45: ended, accounts only
@@ -1780,7 +1807,7 @@ async function unlock(req, res) {
     if (!r.ok) { if (/Wrong/.test(r.error)) { f.n++; if (f.n >= 6) { f.until = Date.now() + 15 * 60e3; f.n = 0; } lockFails.set(ip, f); } return send(res, 403, { error: r.error }); }
     lockFails.delete(ip);
     if (r.first) { ownerEvent({ kind: 'member', name: r.m.name, phone: r.m.phone }); Push.sendOwner({ title: '🎟 New phone logged in', body: `${r.m.name} · ${r.m.phone} · code ${r.m.code}. Unlock more sections in Owner panel → Member access.`, tag: 'crown', p: 4 }, owner.endpoints, owner.topic).catch(() => {}); }
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': `${MEM_COOKIE}=${encodeURIComponent(r.m.code + '|' + r.m.did)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax` });
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': [`${MEM_COOKIE}=${encodeURIComponent(r.m.code + '|' + r.m.did)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, ...[sessMem(r.m)].filter(Boolean)] });
     return res.end(JSON.stringify({ ok: true, name: r.m.name }));
   }
   if (!ownerOk(key)) { f.n++; if (f.n >= 6) { f.until = Date.now() + 15 * 60e3; f.n = 0; } lockFails.set(ip, f); return send(res, 403, { error: 'Wrong password' }); }
@@ -1909,7 +1936,7 @@ async function memberGate(req, res, url) {
   if (p === '/api/review' && req.method === 'POST') { const b = await readBody(req), r = V ? { error: 'View-only codes cannot post reviews' } : RV.add(m, b || {}, { p98: MB.has(m, 'p98') });
     if (r.ok && !r.later) Push.sendOwner({ tag: 'star', go: 'owner', p: 3, id: 'rv-' + r.id + '-' + Date.now(), title: `⭐ ${r.edited ? 'Review edited' : 'New review'} · ${'★'.repeat(r.stars)} from ${r.name}`, body: r.text.slice(0, 160) + ' — approve it in 👑 Owner panel › Members › ⭐ Reviews' }, owner.endpoints || [], owner.topic).catch(() => {});
     send(res, r.error ? 400 : 200, r); return true; }
-  if (p === '/api/me/logout') { if (m._acc) ACC.logout(m._acc); res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': [`${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `${ACC_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`] }); res.end('{"ok":true}'); return true; }
+  if (p === '/api/me/logout') { if (m._acc) ACC.logout(m._acc); res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': [`${MEM_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `${ACC_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`, `${SESS_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`] }); res.end('{"ok":true}'); return true; }
   if (m._acc && p === '/api/account/verify' && req.method === 'POST') {   // ✉️ 6-digit email code
     const b = await readBody(req), a = m._acc;
     if (b.op === 'send') { if (!MAIL.ready()) { send(res, 200, { ok: true, skip: true }); return true; } const v = ACC.newVerify(a); if (v.error) { send(res, 429, { error: v.error }); return true; }
@@ -3236,7 +3263,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>cTrader · Sentinel FX Prime</title><body style="background:#0b0b0c;color:#eee;font:16px system-ui;padding:28px;text-align:center"><div style="font-size:54px">${ok ? '✅' : '⚠️'}</div><h2 style="color:#f6cc4c">${ok ? 'Connected' : 'Not connected'}</h2><p style="line-height:1.5">${msg}</p><a href="/" style="display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#f6cc4c;color:#000;font-weight:700;text-decoration:none">Back to Sentinel FX Prime</a></body>`);
     }
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_ON ? 'env' : 'off', openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
     // Public, read-only, sanitized telemetry for the user's external status monitor.
     // No signals, account data, settings, logs, or credentials are included.
     if (url.pathname === '/api/agent-status' && req.method === 'GET') {
