@@ -310,6 +310,37 @@
     '#eyePage .eye2-lh-sym{font-size:19px}',
     '#eyePage .eye2-bannerWrap .eye2-banner{font-size:18px;white-space:nowrap}',
     '#eyePage .eye2-patbar>span{white-space:normal;overflow:visible;text-overflow:clip}',
+    '#eyePage .eye2-pair{border-radius:20px;border:2px solid #e6b800;background:linear-gradient(180deg,#151005,#000);box-shadow:0 0 20px rgba(255,200,0,.28),inset 0 1px 0 rgba(255,230,150,.35)}',
+    '#eyePage .eye2-herotx{align-self:center}',
+    '#eyePage .eye2-herotx h1{font-size:27px;font-style:italic}',
+    '#eyePage .eye2-livehunt{align-self:end;margin-bottom:10px}',
+    '#eyePage .eye2-globeimg{width:202px}',
+    '#eyePage .eye2-tf{font-size:15px;padding:15px 4px 12px}',
+    '#eyePage .eye2-thumb{width:54px;height:54px}',
+    '#eyePage .eye2-thumb img{width:86px;height:86px}',
+    '#eyePage .eye2-watchsub{margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px}',
+    '#eyePage .eye2-pilltx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+    '#eyePage .eye2-pillcell{min-width:0}',
+    '#eyePage .eye2-lockhd svg{width:36px;height:40px}',
+    '#eyePage .eye2-buybtn{font-size:14px;padding:12px 10px}',
+    '#eyePage .eye2-lev b{font-size:12px}',
+    '#eyePage .eye2-watchsym{font-size:16px}',
+    '#eyePage .eye2-pair{background:linear-gradient(180deg,#1e1506,#000 55%);box-shadow:0 0 22px rgba(255,200,0,.3),inset 0 1px 0 rgba(255,240,180,.45),inset 0 -2px 6px rgba(0,0,0,.8)}',
+    '#eyePage .eye2-card{background:linear-gradient(180deg,#171006,#000 45%);box-shadow:0 0 18px rgba(255,200,0,.22),0 14px 30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,240,180,.4),inset 0 -3px 10px rgba(0,0,0,.85)}',
+    '#eyePage .eye2-tf{background:linear-gradient(180deg,rgba(255,220,120,.20),rgba(0,0,0,0) 48%),#050505;box-shadow:inset 0 1px 0 rgba(255,240,180,.35),inset 0 -3px 8px rgba(0,0,0,.8),0 6px 14px rgba(0,0,0,.6)}',
+    '#eyePage .eye2-tf.on{background:linear-gradient(180deg,rgba(255,207,63,.28),rgba(0,0,0,0) 50%),#0a0802}',
+    '#eyePage .eye2-tf.tf4h{background:linear-gradient(180deg,rgba(41,182,255,.25),rgba(0,0,0,0) 50%),#020608}',
+    '#eyePage .eye2-buybtn{background:linear-gradient(180deg,rgba(255,220,120,.22),rgba(0,0,0,0) 50%),#000;box-shadow:0 0 16px rgba(255,207,63,.4),inset 0 1px 0 rgba(255,240,180,.4)}',
+    '#eyePage .eye2-livehunt{background:linear-gradient(180deg,#171006,#000 50%);box-shadow:0 0 18px rgba(255,200,0,.28),inset 0 1px 0 rgba(255,240,180,.4),inset 0 -3px 10px rgba(0,0,0,.85)}',
+    '#eyePage .eye2-pillcell{background:linear-gradient(180deg,rgba(255,220,120,.14),rgba(0,0,0,0) 55%),#050505;box-shadow:inset 0 1px 0 rgba(255,240,180,.3),0 4px 10px rgba(0,0,0,.6)}',
+    '#eyePage .eye2-lev>span{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,0) 60%),#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}',
+    '#eyePage .eye2-bannerWrap .eye2-banner{background:linear-gradient(180deg,rgba(255,220,120,.20),rgba(0,0,0,0) 45%),#000}',
+    '#eyePage .eye2-strip{background:linear-gradient(180deg,#171006,#000 55%);box-shadow:0 0 16px rgba(255,200,0,.2),inset 0 1px 0 rgba(255,240,180,.35)}',
+    '#eyePage .eye2-herotx h1{font-size:23px;white-space:nowrap}',
+    '#eyePage .eye2-watchsym{font-size:15px;white-space:normal}',
+    '#eyePage .eye2-pilltx{white-space:normal;overflow:visible;text-overflow:clip}',
+    '#eyePage .eye2-pillcell{font-size:10px}',
+    '#eyePage .eye2-globe{margin:0}',
     '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
     '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
     '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
@@ -528,15 +559,18 @@ function resWatchHTML() {
     var pill = lockSt === 'LOCKED' ? 'Locked' : lockSt === 'FORMING' ? 'Forming' : 'No Lock';
     var pillCls = lockSt === 'FORMING' ? ' warm' : '';
     var r = G.res;
-    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchframe"><div class="eye2-watchtop"><div class="eye2-thumb">' + '<img class="eye2-thumbimg" src="/eye-globe.jpg" alt="">' + '</div><div><div class="eye2-watchsym">' + esc(G.sym) + ' · ' + esc(G.tf.toUpperCase()) + '</div><div class="eye2-watchsub">Every close, hunted live · tap HUNT THIS CHART NOW</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-lev"><span><small>ENTRY</small><b>—</b></span><span class="r"><small>STOP</small><b>—</b></span><span class="g"><small>TARGET 1R</small><b>—</b></span><span><small>CONF</small><b>—</b></span></div></div><div class="eye2-patbar">' + IC.check + 'No hunt yet — the Eye reads every close by itself</div></div>';
+    var thumb = '<div class="eye2-thumb"><img class="eye2-thumbimg" src="/eye-globe.jpg" alt=""></div>';
+    var levDash = '<div class="eye2-lev"><span><small>ENTRY</small><b>\u2014</b></span><span class="r"><small>STOP</small><b>\u2014</b></span><span class="g"><small>TARGET 1R</small><b>\u2014</b></span><span><small>CONF</small><b>\u2014</b></span></div>';
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted live \u00b7 tap HUNT THIS CHART NOW</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
     var sub = best ? (pretty(best.pattern) + ' \u00b7 lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' \u00b7 ' + _hm) : ('No pattern on the last 40 closed candles \u00b7 ' + _hm);
-    var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern — the Eye keeps watching every close';
-    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchframe"><div class="eye2-watchtop"><div class="eye2-thumb">' + '<img class="eye2-thumbimg" src="/eye-globe.jpg" alt="">' + '</div><div><div class="eye2-watchsym">' + esc(r.sym) + ' · ' + esc(String(r.tf).toUpperCase()) + '</div><div class="eye2-watchsub">' + esc(sub) + '</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
-      '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '—') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '—') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '—') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '—') + '</b></span></div>' +
-      '</div><div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
+    var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern \u2014 the Eye keeps watching every close';
+    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
+      '<div class="eye2-watchsub">' + esc(sub) + '</div>' +
+      '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '\u2014') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '\u2014') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '\u2014') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '\u2014') + '</b></span></div></div>' +
+      '<div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
   }
   function resHTML(r) {
     var h = '', best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
@@ -806,7 +840,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
   }
   function checkboardHTML() {
     var r = G.res, row = stableRowFor(G.sym);
-    var ok = function (b) { return '<span class="eye2-pillcell' + (b ? '' : ' miss') + '">' + IC.check; };
+    var ok = function (b) { return '<span class="eye2-pillcell' + (b ? '' : ' miss') + '">' + IC.check + '<span class="eye2-pilltx">'; };
     var c1 = r ? String(r.tf).toUpperCase() === '4H' && !!row && row.bias4h ? row.bias4h === row.bias1h && row.bias4h === row.bias15m : false : false;
     var c2 = r ? !!(r.lv && r.lv.trendOk) : false;
     var sc = G.stable && G.stable.scanned ? G.stable.scanned : null;
@@ -830,7 +864,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var t9 = 'Focus: CONF ' + (r && r.best ? Math.round(r.best.conf.score / 3 * 100) + '%' : '—');
     var ready = !c6 && c1 && c2 && c4 && c5 && c7 && c9;
     return '<div class="eye2-card"><div style="display:flex;align-items:center;gap:8px;color:#f2c94c"><span style="display:flex">' + IC.clip + '</span><div><div style="font:900 15px Inter,system-ui,sans-serif;letter-spacing:1px">EYE SCAN BOARD</div><div style="color:#9c8f6d;font-size:10px;font-weight:700">The Eye decision</div></div><span class="eye2-scanstatus' + (c6 ? ' busy' : '') + '">' + IC.check + (ready ? 'All Systems Aligned' : c6 ? 'Scanning…' : 'Watching') + '</span></div>' +
-      '<div class="eye2-scanpills">' + ok(c1) + t1 + '</span>' + ok(c2) + t2 + '</span>' + ok(c3) + t3 + '</span>' + ok(c4) + t4 + '</span>' + ok(c5) + t5 + '</span>' + ok(c6) + t6 + '</span>' + ok(c7) + t7 + '</span>' + ok(c8) + t8 + '</span>' + ok(c9) + t9 + '</span></div></div>';
+      '<div class="eye2-scanpills">' + ok(c1) + t1 + '</span></span>' + ok(c2) + t2 + '</span></span>' + ok(c3) + t3 + '</span></span>' + ok(c4) + t4 + '</span></span>' + ok(c5) + t5 + '</span></span>' + ok(c6) + t6 + '</span></span>' + ok(c7) + t7 + '</span></span>' + ok(c8) + t8 + '</span></span>' + ok(c9) + t9 + '</span></span></div></div>';
   }
   function allMarketsHTML() {
     if (!G.uni || !G.uni.uni) return '';
