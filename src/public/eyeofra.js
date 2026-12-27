@@ -1,4 +1,4 @@
-/* v2.3.74 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -217,6 +217,81 @@
     '#eyePage .eye2-strip b{font-size:13px}',
     '#eyePage .eye2-stripC{text-align:center;color:#d9a521;font:900 12px Georgia,serif;letter-spacing:2px;white-space:nowrap}',
     '#eyePage .eye2-stripC small{letter-spacing:2.5px;margin-top:2px}',
+    '#eyePage{background:#000}',
+    '#eyePage .eye2-pair{border:2px solid #d4af37;background:linear-gradient(180deg,#0d0d0d,#000);box-shadow:0 0 18px rgba(255,200,0,.25),0 8px 24px rgba(0,0,0,.7)}',
+    '#eyePage .eye2-brand b{background:linear-gradient(180deg,#fff6bf,#ffc800 55%,#a67c00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 5px rgba(255,200,0,.35))}',
+    '#eyePage .eye2-herotx h1{background:linear-gradient(180deg,#fff8c9,#ffd21f 55%,#c99300);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 7px rgba(255,210,31,.45))}',
+    '#eyePage .eye2-herotx p{color:#fff}',
+    '#eyePage .eye2-livehunt{border:2px solid #d4af37;background:#000;box-shadow:0 0 16px rgba(255,200,0,.28),0 8px 20px rgba(0,0,0,.7)}',
+    '#eyePage .eye2-lh-hd{color:#ffcf3f;text-shadow:0 0 8px rgba(255,207,63,.55)}',
+    '#eyePage .eye2-lh-sig{color:#00e676}',
+    '#eyePage .eye2-lh-sig i{background:#00e676;box-shadow:0 0 9px #00e676}',
+    '#eyePage .eye2-tf{border:1.5px solid rgba(212,175,55,.65);background:#000;color:#f5edd5;box-shadow:inset 0 1px 0 rgba(255,220,120,.15)}',
+    '#eyePage .eye2-tf .eye2-tfic{color:#ffcf3f}',
+    '#eyePage .eye2-tf.on{border-color:#ffcf3f;color:#fff;box-shadow:0 0 18px rgba(255,207,63,.55),inset 0 0 14px rgba(255,207,63,.18)}',
+    '#eyePage .eye2-tf.tf4h{border-color:#29b6ff;color:#bfe9ff;box-shadow:0 0 14px rgba(41,182,255,.5)}',
+    '#eyePage .eye2-tf.tf4h .eye2-tfic{color:#29b6ff}',
+    '#eyePage .eye2-tf.tf4h.on{border-color:#29b6ff;color:#fff;box-shadow:0 0 22px rgba(41,182,255,.75),inset 0 0 14px rgba(41,182,255,.28)}',
+    '#eyePage .eye2-bannerWrap{background:linear-gradient(180deg,#ffe27a,#ffcf3f 45%,#a67c00);box-shadow:0 0 28px rgba(255,207,63,.5)}',
+    '#eyePage .eye2-bannerWrap .eye2-banner{background:#000;color:#ffcf3f;text-shadow:0 0 10px rgba(255,207,63,.65);font-size:19px;letter-spacing:2.5px}',
+    '#eyePage .eye2-card{border:2px solid #caa53d;background:linear-gradient(180deg,#0b0b0b,#000);box-shadow:0 0 16px rgba(255,200,0,.2),0 10px 26px rgba(0,0,0,.75)}',
+    '#eyePage .eye2-lockhd{color:#ffcf3f}',
+    '#eyePage .eye2-lockhd b{color:#ffcf3f;text-shadow:0 0 8px rgba(255,207,63,.5)}',
+    '#eyePage .eye2-lockst.ok{color:#00e676}',
+    '#eyePage .eye2-buybtn{border:2px solid #ffcf3f;background:#000;color:#ffcf3f;box-shadow:0 0 14px rgba(255,207,63,.35)}',
+    '#eyePage .eye2-watchhd{color:#ffcf3f;text-shadow:0 0 8px rgba(255,207,63,.45)}',
+    '#eyePage .eye2-watchframe{border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:10px;background:rgba(255,255,255,.02);margin-top:10px}',
+    '#eyePage .eye2-watchframe .eye2-watchtop{margin-top:0}',
+    '#eyePage .eye2-thumb{border:2px solid #d4af37;box-shadow:0 0 12px rgba(41,182,255,.35)}',
+    '#eyePage .eye2-thumb svg{width:66px;height:66px}',
+    '#eyePage .eye2-pillcell{border-color:rgba(212,175,55,.55);background:#050505;color:#fff}',
+    '#eyePage .eye2-pillcell svg{color:#ffcf3f}',
+    '#eyePage .eye2-patbar{border:2px solid #00e676;background:rgba(0,230,118,.10);box-shadow:0 0 12px rgba(0,230,118,.25)}',
+    '#eyePage .eye2-patbar svg{color:#00e676}',
+    '#eyePage .eye2-lev>span{border-color:rgba(212,175,55,.5);background:#000}',
+    '#eyePage .eye2-lev .g b{color:#00e676}',
+    '#eyePage .eye2-lev .r b{color:#ff5252}',
+    '#eyePage .eye2-scanstatus{color:#00e676}',
+    '#eyePage .eye2-strip{border:2px solid #caa53d;background:#000;box-shadow:0 0 14px rgba(255,200,0,.18)}',
+    '#eyePage .eye2-stripC{color:#ffcf3f;text-shadow:0 0 8px rgba(255,207,63,.5)}',
+    '#eyePage .eye2-stripL{color:#00e676}',
+    '#eyePage .eye2-stripR{color:#ffcf3f}',
+    '#eyePage .eye2-lockmini span{border-color:rgba(212,175,55,.4);background:#050505}',
+    '#eyePage .eye2-lockmini b{color:#ffcf3f}',
+    '#eyePage .eye2-chartbtn{border:2px solid #d4af37;background:#000;color:#ffcf3f;box-shadow:0 0 10px rgba(255,207,63,.3)}',
+    '#eyePage .eye2-price b{color:#00e676;text-shadow:0 0 8px rgba(0,230,118,.4)}',
+    '#eyePage .eye2-hero{grid-template-columns:.95fr 1.5fr 1.05fr}',
+    '#eyePage .eye2-globe{overflow:visible}',
+    '#eyePage .eye2-globe svg{width:204px;max-width:none;height:auto}',
+    '#eyePage .eye2-herotx h1{font-size:26px}',
+    '#eyePage .eye2-lockmini{font-size:9.5px}',
+    '#eyePage .eye2-watchsub{font-size:9px}',
+    '#eyePage .eye2-hero{grid-template-columns:.95fr 1.42fr 1.12fr}',
+    '#eyePage .eye2-globe svg{width:172px;max-width:none}',
+    '#eyePage .eye2-herotx p{letter-spacing:1.8px;font-size:8.5px}',
+    '#eyePage .eye2-watchsub{font-size:8.5px;letter-spacing:0}',
+    '#eyePage .eye2-watchsym{font-size:15px}',
+    '#eyePage .eye2-hero{grid-template-columns:.82fr 1.62fr 1.05fr;margin-top:6px}',
+    '#eyePage .eye2-globe{margin:0 -16px}',
+    '#eyePage .eye2-globeimg{width:238px;max-width:none;height:auto;display:block;-webkit-mask-image:radial-gradient(circle at 50% 44%,#000 57%,transparent 73%);mask-image:radial-gradient(circle at 50% 44%,#000 57%,transparent 73%)}',
+    '#eyePage .eye2-herotx h1{font-size:24px}',
+    '#eyePage .eye2-thumb img{width:74px;height:74px;object-fit:cover;object-position:50% 42%}',
+    '#eyePage .eye2-hero{grid-template-columns:.9fr 1.5fr 1.08fr}',
+    '#eyePage .eye2-globe{margin:0 -8px;position:relative;z-index:1}',
+    '#eyePage .eye2-globeimg{width:208px}',
+    '#eyePage .eye2-herotx,#eyePage .eye2-livehunt{position:relative;z-index:2}',
+    '#eyePage .eye2-hero{grid-template-columns:.9fr 1.45fr 1.05fr;gap:4px;margin-right:4px}',
+    '#eyePage .eye2-globeimg{width:196px}',
+    '#eyePage .eye2-globe{margin:0 -4px}',
+    '#eyePage .eye2-hero{grid-template-columns:.9fr 1.4fr 1.12fr}',
+    '#eyePage .eye2-livehunt{padding:10px 20px 10px 10px}',
+    '#eyePage .eye2-lh-hd{font-size:10px;letter-spacing:.6px}',
+    '#eyePage .eye2-lh-sym{font-size:17px}',
+    '#eyePage .eye2-globeimg{width:190px}',
+    '#eyePage .eye2-hero>*{min-width:0}',
+    '#eyePage .eye2-livehunt{overflow:hidden;min-width:0}',
+    '#eyePage .eye2-lh-hd{white-space:normal;font-size:9.5px;line-height:1.25}',
+    '#eyePage .eye2-lh-sym{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
     '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
     '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
@@ -369,10 +444,10 @@ function tkListEye() {
     var g = 'eye3g' + (sfx || 'h');
     return '<svg viewBox="0 0 240 190" aria-hidden="true"><defs>' +
       '<radialGradient id="' + g + 'sph" cx="42%" cy="36%" r="72%"><stop offset="0%" stop-color="#22355e"/><stop offset="55%" stop-color="#0a1226"/><stop offset="100%" stop-color="#04060d"/></radialGradient>' +
-      '<radialGradient id="' + g + 'iris" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#cfeaff"/><stop offset="45%" stop-color="#2f8cff"/><stop offset="100%" stop-color="#072a6e"/></radialGradient>' +
-      '<radialGradient id="' + g + 'halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2c94c" stop-opacity=".30"/><stop offset="100%" stop-color="#f2c94c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + g + 'iris" cx="42%" cy="38%" r="65%"><stop offset="0%" stop-color="#d9f4ff"/><stop offset="45%" stop-color="#00a2ff"/><stop offset="100%" stop-color="#0057d9"/></radialGradient>' +
+      '<radialGradient id="' + g + 'halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffc800" stop-opacity=".45"/><stop offset="100%" stop-color="#f2c94c" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="' + g + 'flr" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2c94c" stop-opacity=".55"/><stop offset="100%" stop-color="#f2c94c" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="' + g + 'gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#d9a521"/><stop offset="100%" stop-color="#8a6108"/></linearGradient></defs>' +
+      '<linearGradient id="' + g + 'gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3b0"/><stop offset="50%" stop-color="#ffc800"/><stop offset="100%" stop-color="#a67c00"/></linearGradient></defs>' +
       '<ellipse cx="120" cy="172" rx="92" ry="12" fill="url(#' + g + 'flr)"/>' +
       '<ellipse cx="120" cy="170" rx="72" ry="9" fill="none" stroke="url(#' + g + 'gold)" stroke-width="2" opacity=".85"/>' +
       '<ellipse cx="120" cy="94" rx="114" ry="32" fill="none" stroke="#b8860b" stroke-width="5" opacity=".5" transform="rotate(-14 120 94)"/>' +
@@ -410,7 +485,7 @@ function tkListEye() {
       '<button type="button" class="eye2-chartbtn" data-eyego="1" aria-label="Hunt this chart">' + IC.chart + '</button></div>';
     h += '<div class="eye2-hero">' +
       '<div class="eye2-herotx"><h1>THE EYE<br>SPEAKS</h1><p>EVERY SIGNAL<br>COUNTS</p></div>' +
-      '<div class="eye2-globe">' + eyeGlobeSVG('h') + '</div>' +
+      '<div class="eye2-globe"><img class="eye2-globeimg" src="/eye-globe.jpg" alt=""></div>' +
       '<button type="button" class="eye2-livehunt" data-eyego="1"><span class="eye2-lh-hd">' + IC.target + 'THE LIVE HUNT</span><span class="eye2-lh-sym">' + esc(lhSym) + '</span><span class="eye2-lh-sig' + (lhSig === 'SIGNAL' ? '' : ' wait') + '"><i></i>' + esc(lhSig) + '</span><span class="eye2-lh-ago">' + esc(lhAgo) + '</span><span class="eye2-lh-ch">›</span></button></div>';
     return h;
   }
@@ -435,14 +510,15 @@ function resWatchHTML() {
     var pill = lockSt === 'LOCKED' ? 'Locked' : lockSt === 'FORMING' ? 'Forming' : 'No Lock';
     var pillCls = lockSt === 'FORMING' ? ' warm' : '';
     var r = G.res;
-    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchtop"><div class="eye2-thumb">' + eyeGlobeSVG('t') + '</div><div><div class="eye2-watchsym">' + esc(G.sym) + ' · ' + esc(G.tf.toUpperCase()) + '</div><div class="eye2-watchsub">Every close, hunted live · tap HUNT THIS CHART NOW</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-lev"><span><small>ENTRY</small><b>—</b></span><span class="r"><small>STOP</small><b>—</b></span><span class="g"><small>TARGET 1R</small><b>—</b></span><span><small>CONF</small><b>—</b></span></div><div class="eye2-patbar">' + IC.check + 'No hunt yet — the Eye reads every close by itself</div></div>';
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchframe"><div class="eye2-watchtop"><div class="eye2-thumb">' + '<img class="eye2-thumbimg" src="/eye-globe.jpg" alt="">' + '</div><div><div class="eye2-watchsym">' + esc(G.sym) + ' · ' + esc(G.tf.toUpperCase()) + '</div><div class="eye2-watchsub">Every close, hunted live · tap HUNT THIS CHART NOW</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-lev"><span><small>ENTRY</small><b>—</b></span><span class="r"><small>STOP</small><b>—</b></span><span class="g"><small>TARGET 1R</small><b>—</b></span><span><small>CONF</small><b>—</b></span></div></div><div class="eye2-patbar">' + IC.check + 'No hunt yet — the Eye reads every close by itself</div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
-    var sub = best ? (pretty(best.pattern) + ' · lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' · hunted ' + lag(r.at)) : ('No pattern on the last 40 closed candles · hunted ' + lag(r.at));
+    var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
+    var sub = best ? (pretty(best.pattern) + ' \u00b7 lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' \u00b7 hunted ' + _hm) : ('No pattern on the last 40 closed candles \u00b7 hunted ' + _hm);
     var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern — the Eye keeps watching every close';
-    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchtop"><div class="eye2-thumb">' + eyeGlobeSVG('t') + '</div><div><div class="eye2-watchsym">' + esc(r.sym) + ' · ' + esc(String(r.tf).toUpperCase()) + '</div><div class="eye2-watchsub">' + esc(sub) + '</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
+    return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchframe"><div class="eye2-watchtop"><div class="eye2-thumb">' + '<img class="eye2-thumbimg" src="/eye-globe.jpg" alt="">' + '</div><div><div class="eye2-watchsym">' + esc(r.sym) + ' · ' + esc(String(r.tf).toUpperCase()) + '</div><div class="eye2-watchsub">' + esc(sub) + '</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
       '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '—') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '—') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '—') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '—') + '</b></span></div>' +
-      '<div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
+      '</div><div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
   }
   function resHTML(r) {
     var h = '', best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
