@@ -439,7 +439,7 @@ function resWatchHTML() {
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var sub = best ? (pretty(best.pattern) + ' · lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' · hunted ' + lag(r.at)) : ('No pattern on the last 40 closed candles · hunted ' + lag(r.at));
-    var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' - ' + best.ago + ' candle(s) ago' : 'No pattern — the Eye keeps watching every close';
+    var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern — the Eye keeps watching every close';
     return '<div class="eye2-card"><div class="eye2-watchhd">' + IC.eye + 'THE EYE IS WATCHING · 1</div><div class="eye2-watchtop"><div class="eye2-thumb">' + eyeGlobeSVG('t') + '</div><div><div class="eye2-watchsym">' + esc(r.sym) + ' · ' + esc(String(r.tf).toUpperCase()) + '</div><div class="eye2-watchsub">' + esc(sub) + '</div></div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
       '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '—') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '—') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '—') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '—') + '</b></span></div>' +
       '<div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
