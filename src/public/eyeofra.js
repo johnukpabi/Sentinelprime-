@@ -1,4 +1,4 @@
-/* v2.3.67 EYE OF RA - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.69 EYE OF RA - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -35,11 +35,12 @@
   var FALLBACK = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURGBP', 'EURJPY', 'GBPJPY', 'AUDJPY', 'CADJPY', 'CHFJPY', 'EURCAD', 'GBPCAD', 'EURAUD', 'GBPAUD', 'AUDNZD', 'NZDJPY', 'XAUUSD', 'XAGUSD', 'XPTUSD', 'XPDUSD', 'USOIL', 'UKOIL', 'NATGAS', 'BTCUSD', 'ETHUSD', 'SOLUSD', 'NAS100', 'SPX500', 'US30', 'UK100', 'GER40', 'JP225'];
   var TFS = [['5m', '5 MIN'], ['15m', '15 MIN'], ['1h', '1 HOUR'], ['4h', '4 HOUR']];
   function symList() {
+    try { if (G.uni && G.uni.uni && G.uni.uni.length) return G.uni.uni.map(function (u) { return u.sym; }); } catch (e) { }
     try { if (typeof SNAP !== 'undefined' && SNAP && SNAP.markets) { var k = Object.keys(SNAP.markets); if (k.length) return k.sort(); } } catch (e) { }
     return FALLBACK;
   }
 
-  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0 };
+  var G = { sym: 'EURUSD', tf: '4h', busy: false, err: '', res: null, hist: [], auto: true, autoTried: false, lastTry: 0, uni: null, uniBusy: false, stable: null, stableAt: 0, stableBusy: false };
   var AUTO_MS = { '5m': 120000, '15m': 180000, '1h': 300000, '4h': 600000 };
   G.tkI = 0; G.tkAt = 0;
   try { var s0 = localStorage.getItem('eyeofra.sym'); if (s0) G.sym = s0; var t0 = localStorage.getItem('eyeofra.tf'); if (TFS.some(function (x) { return x[0] === t0; })) G.tf = t0; if (localStorage.getItem('eyeofra.auto') === '0') G.auto = false; } catch (e) { }
@@ -119,7 +120,17 @@
     '#eyePage .al-row{cursor:pointer}',
     '#eyePage .eye-famMeters{margin:2px 0 10px}',
     '#eyePage.alv .alk{margin:18px 2px 10px}',
-    '#eyePage.alv .al-tt h1{background:linear-gradient(100deg,var(--ac2) 0%,var(--hl) 38%,var(--ac) 62%,var(--ac2) 100%);background-size:220% 100%}'
+    '#eyePage.alv .al-tt h1{background:linear-gradient(100deg,var(--ac2) 0%,var(--hl) 38%,var(--ac) 62%,var(--ac2) 100%);background-size:220% 100%}',
+    '#eyePage .eye-stCard.lock{border-color:#2bf07a;box-shadow:0 0 18px rgba(43,240,122,.25)}',
+    '#eyePage .eye-stCard.form{border-color:var(--ac)}',
+    '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
+    '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
+    '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
+    '#eyePage .eye-mkLab{margin:12px 0 6px;font:900 10px Inter,system-ui,sans-serif;letter-spacing:.14em;color:var(--mu)}',
+    '#eyePage .eye-mkGrid{display:flex;flex-wrap:wrap;gap:6px}',
+    '#eyePage .eye-mkChip{border:1.3px solid var(--line);background:var(--card2);color:var(--tx);border-radius:999px;padding:6px 10px;font:800 11px ui-monospace,monospace;cursor:pointer}',
+    '#eyePage .eye-mkChip.on{border-color:var(--ac);color:var(--ac);background:rgba(var(--glow),.14)}',
+    '#eyePage .eye-mkChip i{font-style:normal;margin-left:5px;font-size:8.5px;color:var(--ac2);letter-spacing:.08em}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -173,7 +184,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); if (window.EYECORE && autoDue()) hunt(true); }
+  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); if (window.EYECORE && autoDue()) hunt(true); }
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -185,8 +196,9 @@
     if (G.busy) return;
     if (!window.EYECORE) { G.err = 'Eye core is still loading — tap again in a second.'; render(); return; }
     G.busy = true; G.err = ''; G.lastTry = Date.now(); render();
-    var url = 'api/market?sym=' + encodeURIComponent(G.sym) + '&tf=' + encodeURIComponent(G.tf);
+    var url = 'api/eye/market?sym=' + encodeURIComponent(G.sym) + '&tf=' + encodeURIComponent(G.tf);
     fetch(url, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.error) throw new Error(j.error);
       var rows = ((j && j.candles) || []).filter(function (r) { return r && r.length >= 5 && r[9] !== 1; })
         .map(function (r) { return { t: r[0], o: r[1], h: r[2], l: r[3], c: r[4] }; });
       if (rows.length < 60) { G.err = 'Not enough closed candles for ' + G.sym + ' ' + G.tf + ' yet — the Eye needs at least 60 closed bars. Try another chart or timeframe.'; return; }
@@ -205,8 +217,8 @@
         var risk = Math.abs(entry - inv); if (!(risk > 0)) { inv = entry - best.side * (atr || entry * 0.001); risk = Math.abs(entry - inv); }
         lv = { entry: entry, inv: inv, tgt: entry + best.side * risk, risk: risk, atr: atr, patT: pb.t };
       }
-      G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, mini: rows.slice(-14), bestIdx: best ? best.index : -1, adxNow: ind.adx[rows.length - 1] };
-      var hv = { sym: G.sym, tf: G.tf, verdict: best && best.conf.pass ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() };
+      G.res = { at: Date.now(), sym: G.sym, tf: G.tf, bars: rows.length, best: best, list: dets, lv: lv, mini: rows.slice(-14), bestIdx: best ? best.index : -1, signalPass: !!(best && best.conf.pass && best.ago <= 2), adxNow: ind.adx[rows.length - 1] };
+      var hv = { sym: G.sym, tf: G.tf, verdict: best && best.conf.pass && best.ago <= 2 ? 'SIGNAL' : dets.length ? 'WAIT' : 'NONE', pattern: best ? best.pattern : '', at: Date.now() };
       var hTop = G.hist[0];
       if (!(hTop && hTop.sym === hv.sym && hTop.tf === hv.tf && hTop.pattern === hv.pattern && hTop.verdict === hv.verdict && Date.now() - hTop.at < 10 * 60e3)) G.hist.unshift(hv);
       saveHist();
@@ -221,6 +233,7 @@ function tkListEye() {
     L.push('WATCHING ' + G.sym + ' - ' + String(G.tf).toUpperCase());
     L.push(G.auto ? 'AUTO-LIVE - HUNTING BY ITSELF' : 'AUTO OFF - TAP THE PILL TO START');
     L.push('ONLY FULL CONFLUENCE OR SILENCE');
+    try { if (G.stable) L.push('LOCKED ' + (G.stable.locked ? G.stable.locked.length : 0) + ' · FORMING ' + (G.stable.forming ? G.stable.forming.length : 0) + ' · 4H+1H+15M MUST AGREE'); } catch (e) { }
     try { var C = window.EYE_DATA && window.EYE_DATA.combo; if (C && C.championPerfectTriple) L.push('BEST AFTER TRIPLE COST ' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% - n=' + C.championPerfectTriple.wfClosed); } catch (e) { }
     return L;
   }
@@ -274,12 +287,13 @@ function tkListEye() {
     var col = best && best.conf.pass ? '#2bf07a' : best ? '#e8b72c' : '#6b5a2a';
     var ring = '<div class="gt-ring" style="background:conic-gradient(' + col + ' ' + pct * 3.6 + 'deg,#1a170f 0)"><div><b>' + (best ? pct + '%' : '—') + '</b><small>CONFLUENCE</small></div></div>';
     var pill = best ? '<span class="gt-pill ' + (best.side > 0 ? 'b' : 's') + '">' + SD(best.side) + '</span>' : '';
-    if (best && best.conf.pass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>EYE SIGNAL · FULL CONFLUENCE</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' confirmed by all three families - research only.</span></div></div>';
+    if (best && r.signalPass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>FRESH PATTERN PASS · THIS TIMEFRAME ONLY</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' at the last close on this timeframe only - the EYE LOCK above decides the real signal. Research only.</span></div></div>';
     else if (best) {
       var miss = [];
       if (!best.conf.trend) miss.push('trend');
       if (!best.conf.momentum) miss.push('momentum');
       if (!best.conf.volatility) miss.push('volatility');
+      if (best.conf.pass) miss.push('pattern is ' + best.ago + ' candles old - stale');
       h += '<div class="gt-v wait">' + ring + '<div class="t"><i>PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' seen - ' + esc(miss.join(' + ') || 'checks') + ' missing. The Eye waits.</span></div></div>';
     } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>Nothing on the last 40 closed candles.</span></div></div>';
 
@@ -334,12 +348,13 @@ function candlesHTML(r) {
     if (!G.res || G.busy) return '';
     var r = G.res, best = r.best;
     var qT, qX;
-    if (best && best.conf.pass) { qT = 'WHY THE EYE FIRES'; qX = pretty(best.pattern) + ' on ' + r.sym + ' ' + String(r.tf).toUpperCase() + ' passed trend, momentum and volatility together at the close of ' + lag(best.t) + ' (Lagos). The levels are research only - the strict gate still decides any live trading.'; }
+    if (best && r.signalPass) { qT = 'WHY THE EYE FIRES (THIS TIMEFRAME)'; qX = pretty(best.pattern) + ' on ' + r.sym + ' ' + String(r.tf).toUpperCase() + ' passed trend, momentum and volatility together at the close of ' + lag(best.t) + ' (Lagos). The levels are research only - the strict gate still decides any live trading.'; }
     else if (best) {
       var miss = [];
       if (!best.conf.trend) miss.push('trend');
       if (!best.conf.momentum) miss.push('momentum');
       if (!best.conf.volatility) miss.push('volatility');
+      if (best.conf.pass) miss.push('pattern is ' + best.ago + ' candles old - stale');
       qT = 'WHY THE EYE WAITS';
       qX = pretty(best.pattern) + ' is on the chart, but the ' + miss.join(' + ') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. A pattern on sight alone is a coin-flip - the Eye waits for the whole family, then speaks.';
     } else { qT = 'THE EYE IS OPEN'; qX = 'No candlestick pattern on the last 40 closed candles of ' + r.sym + ' ' + String(r.tf).toUpperCase() + '. It keeps watching every close by itself - silence until the setup is whole.'; }
@@ -440,6 +455,65 @@ function candlesHTML(r) {
   function thmHTML() { var cur = thmKey(); return '<div class="gt-h"><b>4</b>EYE ROBES · UNIQUE TO EYE</div><div class="gt-thm">' + Object.keys(THM).map(function (k) { var t = THM[k];
     return '<button type="button" class="' + (k === cur ? 'on' : '') + '" data-eth="' + k + '"><i style="background:radial-gradient(circle,' + t.ac2 + ' 0 22%,' + t.bg2 + ' 26% 62%,' + t.ac + ' 66% 100%)"></i><b>' + t.n + '</b></button>'; }).join('') + '</div>'; }
 
+  function loadUni() {
+    if (G.uni || G.uniBusy) return;
+    G.uniBusy = true;
+    fetch('api/eye/universe', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.uni && j.uni.length) { G.uni = j; if (curTab() === 'eye') render(); }
+    }).catch(function () { }).finally(function () { G.uniBusy = false; });
+  }
+  function loadStable() {
+    if (G.stableBusy) return;
+    G.stableBusy = true;
+    fetch('api/eye/stable', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.rows) { G.stable = j; G.stableAt = Date.now(); if (curTab() === 'eye' && !document.hidden) render(); }
+    }).catch(function () { }).finally(function () { G.stableBusy = false; });
+  }
+  function stableRowFor(sym) {
+    if (!G.stable || !G.stable.rows) return null;
+    for (var i = 0; i < G.stable.rows.length; i++) if (G.stable.rows[i].sym === sym) return G.stable.rows[i];
+    return null;
+  }
+  function voteTxt(row) {
+    if (!row || !row.votes) return '—';
+    var parts = [];
+    ['4h', '1h', '15m'].forEach(function (tf) {
+      var v = row.votes[tf];
+      parts.push(tf.toUpperCase() + ' ' + (!v ? '…' : v.bias ? SD(v.bias) : v.pass ? SD(v.side) : 'WAIT'));
+    });
+    return parts.join(' · ');
+  }
+  function stableForSymHTML() {
+    var row = stableRowFor(G.sym);
+    if (!G.stable) return '<div class="gt-card eye-stCard"><div class="hd">EYE LOCK · ONE DECISION, NOT ONE TIMEFRAME</div><div class="sub">Reading 4H + 1H + 15m together for ' + esc(G.sym) + '…</div></div>';
+    if (!row) return '';
+    var st = row.state, cls = st === 'LOCKED' ? 'lock' : st === 'FORMING' ? 'form' : st === 'BLOCKED' ? 'block' : 'none';
+    var title = st === 'LOCKED' ? 'LOCKED SIGNAL' : st === 'FORMING' ? 'FORMING · STRONG — NOT LOCKED YET' : st === 'BLOCKED' ? 'BLOCKED — EYE SILENT' : st === 'PENDING' ? 'READING…' : 'NO LOCK';
+    var rows = '<div><b>Decision</b><span>' + (row.side ? SD(row.side) : '—') + ' ' + esc(row.sym || G.sym) + '</span></div>'
+      + '<div><b>Votes</b><span>' + esc(voteTxt(row)) + '</span></div>'
+      + '<div><b>Pattern</b><span>' + esc(row.pattern ? pretty(row.pattern) : '—') + (row.ago != null && row.ago >= 0 ? ' · ' + row.ago + ' candle(s) ago' : '') + '</span></div>';
+    if (st === 'LOCKED' || st === 'FORMING') rows += '<div><b>Confirmations</b><span>' + (row.confirmations || 0) + ' / 2 closes</span></div>';
+    if (st === 'LOCKED' && row.inv != null) rows += '<div><b>Invalidation</b><span>' + fx(row.inv, dpFor(row.inv)) + '</span></div>';
+    var why = (row.reasons || []).join(' · ');
+    return '<div class="gt-card eye-stCard ' + cls + '"><div class="hd">EYE LOCK · ' + esc(title) + '</div><div class="sub">One stable decision: 4H direction + 1H agreement + fresh 15m pattern, confirmed on the next close. Tapping timeframes never changes this lock.</div><div class="eye-ck">' + rows + '</div>' + (why ? '<div class="sub" style="margin-top:8px">' + esc(why) + '</div>' : '') + '</div>';
+  }
+  function stableBoardHTML() {
+    if (!G.stable) return '<div class="alk"><i></i>LOCKED + FORMING · EVERY MARKET</div><div class="gt-card"><div class="hd">EYE SCAN BOARD</div><div class="sub">Scanning all markets on 15m + 1H + 4H — one stable decision per market…</div></div>';
+    var L = G.stable.locked || [], F = G.stable.forming || [];
+    var h = '<div class="alk"><i></i>LOCKED + FORMING · <em>' + (L.length + F.length) + '</em></div><div class="gt-card eye-stBoard"><div class="hd">EYE SCAN BOARD · 4H+1H+15M</div><div class="sub">' + L.length + ' locked · ' + F.length + ' forming · scanned ' + (G.stable.scanned ? (G.stable.scanned['15m'] || 0) : 0) + '/' + (G.stable.total || '—') + ' markets' + (G.stable.scanning ? ' · scanning now…' : (G.stable.at ? ' · updated ' + eyeAgo(G.stable.at) : '')) + '</div>';
+    function rowBtn(x, cls) { return '<button type="button" class="eye-stRow ' + cls + '" data-eywatch="' + esc(x.sym) + '" data-eytf="15m"><b>' + esc(x.sym) + '</b><span>' + (x.side ? SD(x.side) : '') + ' · ' + esc(x.pattern ? pretty(x.pattern) : '') + '</span><em>' + (cls === 'lock' ? 'LOCKED' : 'FORMING') + ' · conf ' + (x.confirmations || 0) + '/2</em></button>'; }
+    if (!L.length && !F.length) h += '<div class="sub" style="margin-top:8px">Silence is correct right now — no market has 4H, 1H and 15m aligned with a fresh strong pattern yet. Forming setups appear here the moment they line up.</div>';
+    h += L.slice(0, 6).map(function (x) { return rowBtn(x, 'lock'); }).join('');
+    h += F.slice(0, 6).map(function (x) { return rowBtn(x, 'form'); }).join('');
+    return h + '</div>';
+  }
+  function allMarketsHTML() {
+    if (!G.uni || !G.uni.uni) return '';
+    var app = [], ex = [];
+    G.uni.uni.forEach(function (u) { (u.feed === 'extra' ? ex : app).push(u); });
+    function chips(L2, extra) { return L2.map(function (u) { return '<button type="button" class="eye-mkChip' + (u.sym === G.sym ? ' on' : '') + '" data-eysym="' + esc(u.sym) + '">' + esc(u.sym) + (extra ? '<i>EXTRA</i>' : '') + '</button>'; }).join(''); }
+    return '<div class="alk"><i></i>ALL MARKETS · <em>' + G.uni.total + '</em></div><div class="gt-card"><div class="hd">EVERY MARKET THE EYE SCANS</div><div class="sub">App markets plus extra instruments not on the app. Tap any market — the lock above stays one decision.</div><div class="eye-mkLab">APP MARKETS · ' + app.length + '</div><div class="eye-mkGrid">' + chips(app, false) + '</div><div class="eye-mkLab">EXTRA FEED · ' + ex.length + '</div><div class="eye-mkGrid">' + chips(ex, true) + '</div></div>';
+  }
   function render() {
     var el = page(); if (!el) return; css();
     var _sy = 0, _msy = 0, _mn = null; try { _sy = window.scrollY || 0; _mn = document.querySelector('main'); _msy = _mn ? (_mn.scrollTop || 0) : 0; } catch (e) { }
@@ -450,15 +524,18 @@ function candlesHTML(r) {
       '<div class="gt-tip">Auto-live: a new closed candle starts a new hunt. Tap HUNT to re-read now.</div>';
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
+    h += stableForSymHTML();
     if (G.res && !G.busy) h += resHTML(G.res);
     h += speaksHTML();
     h += watchHTML();
+    h += stableBoardHTML();
+    h += allMarketsHTML();
     h += proofHTML();
     h += howHTML();
     h += thmHTML();
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
-    if (sel && symList().indexOf(G.sym) < 0) G.sym = sel.value;
+    if (sel && G.uni && symList().indexOf(G.sym) < 0) G.sym = sel.value;
     updAutoStat();
     eyeCountUp(el);
     try { if (_sy && window.scrollTo) window.scrollTo(0, _sy); if (_mn && _msy && _mn.scrollTop !== _msy) _mn.scrollTop = _msy; } catch (e) { }
@@ -475,6 +552,8 @@ function candlesHTML(r) {
       if (au) { G.auto = !G.auto; try { localStorage.setItem('eyeofra.auto', G.auto ? '1' : '0'); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var tfb = ev.target.closest && ev.target.closest('[data-etf]');
       if (tfb) { G.tf = tfb.getAttribute('data-etf'); try { localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
+      var syb = ev.target.closest && ev.target.closest('[data-eysym]');
+      if (syb) { G.sym = syb.getAttribute('data-eysym'); try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var thb = ev.target.closest && ev.target.closest('[data-eth]');
       if (thb) { try { localStorage.setItem('eyeofra.theme', thb.getAttribute('data-eth')); } catch (e) { } paint(el); paint(document.getElementById('eyeOrb')); render(); }
     });
@@ -502,6 +581,6 @@ function candlesHTML(r) {
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
 })();
