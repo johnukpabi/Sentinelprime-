@@ -23,6 +23,8 @@ const ALLOW = {
    solely focus on what is going very strong with it" · "don't touch main Sentinel Prime signal board"):
    each folder keeps ONLY its big money-makers = strong instruments whose test profit is at least 60% of that folder's best instrument.
    🏦 Wall Street → gold only (gold +201R vs BTC +21R over all its strong rules). The ⚡ main Prime board is NOT filtered. */
+/* v2.3.61 owner 27 Dec: manual bench — 🏦 LWVB on gold is 0 wins from 2 live trades (−2.02R on the board); off for new signals until the owner says otherwise. Open trades (none) finish normally, and the research map itself is untouched. */
+if (ALLOW.WS.LWVB) ALLOW.WS.LWVB = ALLOW.WS.LWVB.filter(s => s !== 'XAUUSD');
 const FOCUS = null, BUILT0 = JSON.parse(JSON.stringify(ALLOW));   /* v2.0.14 owner Nov 26 "Something like Wall Street Gold and cryptos section — same applies to the other ones":
    the 60% cut is replaced by SECTIONS: every folder keeps exactly its STRONG instruments (strict rule above) and is labelled with the classes they form. */
 /* SECTION CUT: a folder keeps only the instrument classes (FOREX · METALS · OIL · CRYPTO) that earned at least 15% of its total test profit

@@ -275,7 +275,7 @@ window.SFX_DRESS = (function () {
         'linear-gradient(180deg,rgba(2,4,3,.55),rgba(1,3,2,.5))',
       barLine: 'rgba(226,193,124,.34)', cardLine: 'rgba(226,193,124,.30)', hair: 'rgba(247,225,175,.85)',
       extra: [
-        '.sfx-medal{position:fixed;right:5px;top:106px;width:52px;height:52px;z-index:5;pointer-events:none;opacity:.55}',
+        '.sfx-medal{position:fixed;right:10px;top:148px;width:48px;height:48px;z-index:6;pointer-events:none;opacity:.55}',
         '.sfx-flake{filter:drop-shadow(0 0 7px rgba(255,226,160,.4))}'
       ].join('\n')
     },

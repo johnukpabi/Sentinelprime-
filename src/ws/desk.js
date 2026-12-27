@@ -65,7 +65,8 @@ module.exports = function (o) {
      total < 0 → D7 becomes WATCH-ONLY (still shown, alerted and recorded with a 👀 tag, never in Forming / auto-trade). */
   const D7P = { since: Date.parse('2026-11-23T00:00:00Z'), days: 30 };
   function d7p(now = Date.now()) { const L = S.closed.concat(S.gone || []).filter(x => x.rule === 'D7' && (x.end || 0) >= D7P.since && !x.watchOnly), r = +L.reduce((a, x) => a + (+x.r || 0), 0).toFixed(2), until = D7P.since + D7P.days * DAY;
-    if (!S.d7 && now >= until) { S.d7 = { state: r < 0 ? 'watch' : 'ok', at: now, n: L.length, r }; save(); log('[WS] 7️⃣ D7 probation ended: ' + L.length + ' trades · ' + r + 'R → ' + (r < 0 ? 'WATCH-ONLY' : 'stays a normal rule')); }
+    if (now >= until) { const st = r < 0 ? 'watch' : 'ok';   /* v2.3.61 owner 27 Dec: the one-time verdict once saved n=0 while losing D7 trades sat in the book — recount from the book every scan and correct the verdict if the tally has changed */
+      if (!S.d7 || S.d7.state !== st || S.d7.n !== L.length || S.d7.r !== r) { const first = !S.d7; S.d7 = { state: st, at: (S.d7 && S.d7.at) || now, n: L.length, r }; save(); log('[WS] 7️⃣ D7 probation ' + (first ? 'ended' : 'recount corrected') + ': ' + L.length + ' trades · ' + r + 'R → ' + (st === 'watch' ? 'WATCH-ONLY' : 'stays a normal rule')); } }
     return { since: D7P.since, until, n: L.length, w: L.filter(x => x.r > 0).length, r, state: S.d7 ? S.d7.state : 'probation', decidedAt: S.d7 ? S.d7.at : null }; }
   function open(rule, sym, dir, entry, sl, tp, extra, t) {
     if (!ok(rule, sym) || S.open.some(x => x.rule === rule && x.sym === sym)) return; const risk = Math.abs(entry - sl); if (!(risk > 0) || risk < 2 * M.costOf(sym, entry)) return;
