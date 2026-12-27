@@ -1,0 +1,515 @@
+{
+ "EURUSD": {
+  "file": "EURUSD-4H.json",
+  "yahoo": "EURUSD=X",
+  "hourlyBars": 12204,
+  "bars": 3081,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "SPX500": {
+  "file": "SPX500-4H.json",
+  "yahoo": "^GSPC",
+  "hourlyBars": 3451,
+  "bars": 989,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "USOIL": {
+  "file": "USOIL-4H.json",
+  "yahoo": "CL=F",
+  "hourlyBars": 11266,
+  "bars": 2945,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "XAUUSD": {
+  "file": "XAUUSD-4H.json",
+  "yahoo": "GC=F",
+  "hourlyBars": 11361,
+  "bars": 2966,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "ASX200": {
+  "file": "ASX200-4H.json",
+  "yahoo": "^AXJO",
+  "hourlyBars": 3505,
+  "bars": 998,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-23"
+ },
+ "AUDCAD": {
+  "file": "AUDCAD-4H.json",
+  "yahoo": "AUDCAD=X",
+  "hourlyBars": 12273,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "AUDCHF": {
+  "file": "AUDCHF-4H.json",
+  "yahoo": "AUDCHF=X",
+  "hourlyBars": 12258,
+  "bars": 3092,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "AUDJPY": {
+  "file": "AUDJPY-4H.json",
+  "yahoo": "AUDJPY=X",
+  "hourlyBars": 12214,
+  "bars": 3080,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "AUDNZD": {
+  "file": "AUDNZD-4H.json",
+  "yahoo": "AUDNZD=X",
+  "hourlyBars": 12267,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "AUDUSD": {
+  "file": "AUDUSD-4H.json",
+  "yahoo": "AUDUSD=X",
+  "hourlyBars": 12275,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "CADCHF": {
+  "file": "CADCHF-4H.json",
+  "yahoo": "CADCHF=X",
+  "hourlyBars": 12237,
+  "bars": 3087,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "CADJPY": {
+  "file": "CADJPY-4H.json",
+  "yahoo": "CADJPY=X",
+  "hourlyBars": 12212,
+  "bars": 3081,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "CHFJPY": {
+  "file": "CHFJPY-4H.json",
+  "yahoo": "CHFJPY=X",
+  "hourlyBars": 12204,
+  "bars": 3079,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURAUD": {
+  "file": "EURAUD-4H.json",
+  "yahoo": "EURAUD=X",
+  "hourlyBars": 12231,
+  "bars": 3088,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURCAD": {
+  "file": "EURCAD-4H.json",
+  "yahoo": "EURCAD=X",
+  "hourlyBars": 12234,
+  "bars": 3088,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURCHF": {
+  "file": "EURCHF-4H.json",
+  "yahoo": "EURCHF=X",
+  "hourlyBars": 12210,
+  "bars": 3082,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURGBP": {
+  "file": "EURGBP-4H.json",
+  "yahoo": "EURGBP=X",
+  "hourlyBars": 12226,
+  "bars": 3086,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURJPY": {
+  "file": "EURJPY-4H.json",
+  "yahoo": "EURJPY=X",
+  "hourlyBars": 12224,
+  "bars": 3085,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURNOK": {
+  "file": "EURNOK-4H.json",
+  "yahoo": "EURNOK=X",
+  "hourlyBars": 12217,
+  "bars": 3082,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "EURNZD": {
+  "file": "EURNZD-4H.json",
+  "yahoo": "EURNZD=X",
+  "hourlyBars": 12235,
+  "bars": 3088,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURPLN": {
+  "file": "EURPLN-4H.json",
+  "yahoo": "EURPLN=X",
+  "hourlyBars": 12222,
+  "bars": 3084,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "EURSEK": {
+  "file": "EURSEK-4H.json",
+  "yahoo": "EURSEK=X",
+  "hourlyBars": 12249,
+  "bars": 3090,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "EURSGD": {
+  "file": "EURSGD-4H.json",
+  "yahoo": "EURSGD=X",
+  "hourlyBars": 12249,
+  "bars": 3087,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPAUD": {
+  "file": "GBPAUD-4H.json",
+  "yahoo": "GBPAUD=X",
+  "hourlyBars": 12269,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPCAD": {
+  "file": "GBPCAD-4H.json",
+  "yahoo": "GBPCAD=X",
+  "hourlyBars": 12270,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPCHF": {
+  "file": "GBPCHF-4H.json",
+  "yahoo": "GBPCHF=X",
+  "hourlyBars": 12225,
+  "bars": 3086,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPJPY": {
+  "file": "GBPJPY-4H.json",
+  "yahoo": "GBPJPY=X",
+  "hourlyBars": 12211,
+  "bars": 3080,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPNZD": {
+  "file": "GBPNZD-4H.json",
+  "yahoo": "GBPNZD=X",
+  "hourlyBars": 12260,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPSEK": {
+  "file": "GBPSEK-4H.json",
+  "yahoo": "GBPSEK=X",
+  "hourlyBars": 12238,
+  "bars": 3086,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GBPUSD": {
+  "file": "GBPUSD-4H.json",
+  "yahoo": "GBPUSD=X",
+  "hourlyBars": 12206,
+  "bars": 3081,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "GER40": {
+  "file": "GER40-4H.json",
+  "yahoo": "^GDAXI",
+  "hourlyBars": 4508,
+  "bars": 1004,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-23"
+ },
+ "HANGSENG": {
+  "file": "HANGSENG-4H.json",
+  "yahoo": "^HSI",
+  "hourlyBars": 3384,
+  "bars": 966,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-23"
+ },
+ "JP225": {
+  "file": "JP225-4H.json",
+  "yahoo": "^N225",
+  "hourlyBars": 3351,
+  "bars": 956,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "NAS100": {
+  "file": "NAS100-4H.json",
+  "yahoo": "^NDX",
+  "hourlyBars": 3450,
+  "bars": 989,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "NATGAS": {
+  "file": "NATGAS-4H.json",
+  "yahoo": "NG=F",
+  "hourlyBars": 11247,
+  "bars": 2937,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "NZDCAD": {
+  "file": "NZDCAD-4H.json",
+  "yahoo": "NZDCAD=X",
+  "hourlyBars": 12266,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "NZDCHF": {
+  "file": "NZDCHF-4H.json",
+  "yahoo": "NZDCHF=X",
+  "hourlyBars": 12271,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "NZDJPY": {
+  "file": "NZDJPY-4H.json",
+  "yahoo": "NZDJPY=X",
+  "hourlyBars": 12213,
+  "bars": 3080,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "NZDUSD": {
+  "file": "NZDUSD-4H.json",
+  "yahoo": "NZDUSD=X",
+  "hourlyBars": 12270,
+  "bars": 3095,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "RUSSELL2000": {
+  "file": "RUSSELL2000-4H.json",
+  "yahoo": "^RUT",
+  "hourlyBars": 3449,
+  "bars": 988,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "UK100": {
+  "file": "UK100-4H.json",
+  "yahoo": "^FTSE",
+  "hourlyBars": 4495,
+  "bars": 1000,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "UKOIL": {
+  "file": "UKOIL-4H.json",
+  "yahoo": "BZ=F",
+  "hourlyBars": 11322,
+  "bars": 2959,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "US30": {
+  "file": "US30-4H.json",
+  "yahoo": "^DJI",
+  "hourlyBars": 3450,
+  "bars": 989,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "USDCAD": {
+  "file": "USDCAD-4H.json",
+  "yahoo": "USDCAD=X",
+  "hourlyBars": 12277,
+  "bars": 3091,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDCHF": {
+  "file": "USDCHF-4H.json",
+  "yahoo": "USDCHF=X",
+  "hourlyBars": 12147,
+  "bars": 3038,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDHKD": {
+  "file": "USDHKD-4H.json",
+  "yahoo": "USDHKD=X",
+  "hourlyBars": 12318,
+  "bars": 3092,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDJPY": {
+  "file": "USDJPY-4H.json",
+  "yahoo": "USDJPY=X",
+  "hourlyBars": 12135,
+  "bars": 3035,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDMXN": {
+  "file": "USDMXN-4H.json",
+  "yahoo": "USDMXN=X",
+  "hourlyBars": 12213,
+  "bars": 3076,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDNOK": {
+  "file": "USDNOK-4H.json",
+  "yahoo": "USDNOK=X",
+  "hourlyBars": 12165,
+  "bars": 3054,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDSEK": {
+  "file": "USDSEK-4H.json",
+  "yahoo": "USDSEK=X",
+  "hourlyBars": 12078,
+  "bars": 3037,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDSGD": {
+  "file": "USDSGD-4H.json",
+  "yahoo": "USDSGD=X",
+  "hourlyBars": 12226,
+  "bars": 3080,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDTRY": {
+  "file": "USDTRY-4H.json",
+  "yahoo": "USDTRY=X",
+  "hourlyBars": 12226,
+  "bars": 3072,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "USDZAR": {
+  "file": "USDZAR-4H.json",
+  "yahoo": "USDZAR=X",
+  "hourlyBars": 12257,
+  "bars": 3086,
+  "years": 1.99,
+  "from": "2024-12-30",
+  "to": "2026-12-25"
+ },
+ "XAGUSD": {
+  "file": "XAGUSD-4H.json",
+  "yahoo": "SI=F",
+  "hourlyBars": 11353,
+  "bars": 2963,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "XCUUSD": {
+  "file": "XCUUSD-4H.json",
+  "yahoo": "HG=F",
+  "hourlyBars": 11350,
+  "bars": 2963,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "XPDUSD": {
+  "file": "XPDUSD-4H.json",
+  "yahoo": "PA=F",
+  "hourlyBars": 11332,
+  "bars": 2961,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ },
+ "XPTUSD": {
+  "file": "XPTUSD-4H.json",
+  "yahoo": "PL=F",
+  "hourlyBars": 11347,
+  "bars": 2963,
+  "years": 1.98,
+  "from": "2024-12-30",
+  "to": "2026-12-24"
+ }
+}

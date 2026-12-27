@@ -33,7 +33,7 @@ function laneOf(sym) {
   if (CRYPTO_BASES.has(base) || /USDT$/.test(sym)) return 'crypto';
   if (['XAUUSD', 'XAGUSD', 'XPTUSD', 'XPDUSD', 'XCUUSD'].includes(sym)) return 'metals';
   if (['USOIL', 'UKOIL', 'NATGAS'].includes(sym)) return 'energy';
-  if (['US500', 'NAS100', 'US30', 'UK100', 'GER40', 'JP225', 'ASX200', 'HK50', 'US2000'].includes(sym)) return 'indices';
+  if (['SPX500', 'US500', 'NAS100', 'US30', 'UK100', 'GER40', 'JP225', 'ASX200', 'HK50', 'HANGSENG', 'RUSSELL2000', 'US2000'].includes(sym)) return 'indices';
   return 'forex';
 }
 
@@ -141,15 +141,28 @@ const tPValueTwoSided = (t, df) => betai(df / 2, 0.5, df / (df + t * t));
 
 function main() {
   const REPORT = JSON.parse(fs.readFileSync(R('eyeofra-hunt100-report.json'), 'utf8'));
-  const datasets = REPORT.datasets.filter((d) => d.tf === '4H' || d.tf === 'H4');
-  console.log(`[gateaudit] champion universe: ${datasets.length} instruments (4H arsenal)`);
+  const datasets = REPORT.datasets.filter((d) => d.tf === '4H' || d.tf === 'H4')
+    .map((d) => ({ symbol: d.symbol, file: d.file, dir: 'eyeofra-data' }));
+  /* Non-crypto 4H lane data (Yahoo 1h aggregated to 4H, fetched 2026-12-27 by
+     tools/eyeofra-fetch4h-yahoo.js). These 4H series were NOT in the stage 1-3
+     selection pools (selection pool was crypto 4H + 1D), so trades on them are
+     a selection-untouched lane test for this fixed rule. History is ~2y (Yahoo
+     1h limit), unlike the crypto files' longer spans. */
+  try {
+    const man4 = JSON.parse(fs.readFileSync(R('eyeofra-data-4h-manifest.json'), 'utf8'));
+    for (const sym of Object.keys(man4).sort()) {
+      const v = man4[sym];
+      if (v && v.bars && v.file) datasets.push({ symbol: sym, file: v.file, dir: 'eyeofra-data-4h' });
+    }
+  } catch (e) { console.log('[gateaudit] no eyeofra-data-4h-manifest.json — crypto only'); }
+  console.log(`[gateaudit] champion universe: ${datasets.length} instruments (crypto 4H + non-crypto 4H)`);
 
   /* ---- Part A: duplicate / monotonic / gap audit on raw files ---- */
   let dupTotal = 0, monoBad = 0, gapBars = 0, totBars = 0, manifest = '';
   const laneSet = new Set();
   for (const ds of datasets) {
     laneSet.add(laneOf(ds.symbol));
-    const raw = fs.readFileSync(path.join(TOOLS, 'eyeofra-data', ds.file));
+    const raw = fs.readFileSync(path.join(TOOLS, ds.dir || 'eyeofra-data', ds.file));
     manifest += ds.file + ':' + sha(raw) + '\n';
     const bars = JSON.parse(raw.toString('utf8')).bars;
     totBars += bars.length;
@@ -166,7 +179,9 @@ function main() {
   const trades = [];
   let contained = 0, wfTrades = 0;
   for (const ds of datasets) {
-    const { symbol: sym, bars } = Hunt.loadDataset(ds.file);
+    const { symbol: sym, bars } = ds.dir === 'eyeofra-data-4h'
+      ? (() => { const j = JSON.parse(fs.readFileSync(path.join(TOOLS, ds.dir, ds.file), 'utf8')); return { symbol: j.symbol || ds.symbol, bars: j.bars }; })()
+      : Hunt.loadDataset(ds.file);
     const N = bars.length;
     const atrArr = Core.atr(bars, 14);
     const closes = Ind.closesOf(bars);
@@ -212,13 +227,13 @@ function main() {
 
   /* breakdowns */
   const byYear = new Map(), byLane = new Map(), byRegime = new Map();
-  const bump = (m, k, t) => { const r = m.get(k) || { tradeCount: 0, sum: 0 }; r.tradeCount++; r.sum += t.netTRIPLE; m.set(k, r); };
+  const bump = (m, k, t) => { const r = m.get(k) || { tradeCount: 0, sum: 0, wins: 0 }; r.tradeCount++; r.sum += t.netTRIPLE; if (t.netTRIPLE > 0) r.wins++; m.set(k, r); };
   for (const t of wf) {
     bump(byYear, t.year, t);
     bump(byLane, t.lane, t);
     bump(byRegime, t.adx != null && t.adx >= 20 ? 'TREND' : 'RANGE', t);
   }
-  const rowsOf = (m, keyName) => [...m.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([k, v]) => ({ [keyName]: k, tradeCount: v.tradeCount, expectancyR: +(v.sum / v.tradeCount).toFixed(4) }));
+  const rowsOf = (m, keyName) => [...m.entries()].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([k, v]) => ({ [keyName]: k, tradeCount: v.tradeCount, winRateTriple: +(v.wins / v.tradeCount).toFixed(4), expectancyR: +(v.sum / v.tradeCount).toFixed(4) }));
   const yearsRows = rowsOf(byYear, 'year'), laneRows = rowsOf(byLane, 'lane'), regimeRows = rowsOf(byRegime, 'regime');
   console.log('[gateaudit] byYear:', JSON.stringify(yearsRows));
   console.log('[gateaudit] byLane:', JSON.stringify(laneRows));
@@ -339,7 +354,7 @@ function main() {
   L.push(`- Gate: \`EYE_OF_RA_RESEARCH_GATE_v1\` run via src/lib/eyeofra/research-gate.js promotion() on a measured evidence record.`);
   L.push(`- **Verdict: ${verdict.pass ? 'PASS — SENTINEL_REVIEW_REQUIRED' : 'FAIL — RESEARCH_ONLY'}** · liveDeploymentAllowed = ${verdict.liveDeploymentAllowed}`);
   L.push(`- Champion: threeWhiteSoldiers 4H confST wideBankH_h240 pooled. WF: n=${wf.length}, winTRIPLE ${pct2(winT(wf))}, expTRIPLE ${mean >= 0 ? '+' : ''}${mean.toFixed(4)}R. Frozen last-35%: n=${te65.length}, winTRIPLE ${pct2(winT(te65))}, expTRIPLE ${te65.length ? (sum(te65, 'netTRIPLE') / te65.length).toFixed(4) : '—'}R.`);
-  L.push(`- Data audit: bars=${totBars}, duplicates=${dupTotal}, nonMonotonic=${monoBad}, gaps>6h=${gapBars}, lanes present=[${[...laneSet].join(', ')}] (the 18 arsenal 4H instruments are all crypto USDT pairs).`);
+  L.push(`- Data audit: bars=${totBars}, duplicates=${dupTotal}, nonMonotonic=${monoBad}, gaps>6h=${gapBars}, lanes present=[${[...laneSet].join(', ')}]. Crypto 4H from Binance arsenal; non-crypto 4H aggregated from Yahoo 1h (~2y per symbol, tools/eyeofra-fetch4h-yahoo.js) — those 4H series were not in the stage 1-3 selection pools.`);
   L.push(`- Statistics: candidate family searched = ${FAMILY}; champion t=${tStat.toFixed(3)} (n=${n}), raw p=${pRaw.toExponential(3)}, Bonferroni-adjusted p=${pBonf.toFixed(4)}; PBO-lite (CSCV S=4 on stored top sets, ${candMap.size} candidates, ${pboTrials} splits) = ${pboLite}.`);
   L.push(`- Fold containment: ${contained}/${wfTrades} WF trades exit inside their fold (horizon 240 bars crosses fold edges).`);
   L.push('');
@@ -349,7 +364,7 @@ function main() {
   L.push('');
   L.push('## Champion breakdowns (WF trades, expectancy TRIPLE)');
   L.push(`- Years: ${yearsRows.map((r) => `${r.year}: n=${r.tradeCount} ${r.expectancyR >= 0 ? '+' : ''}${r.expectancyR}R`).join(' · ')}`);
-  L.push(`- Lanes: ${laneRows.map((r) => `${r.lane}: n=${r.tradeCount} ${r.expectancyR >= 0 ? '+' : ''}${r.expectancyR}R`).join(' · ')}`);
+  L.push(`- Lanes: ${laneRows.map((r) => `${r.lane}: n=${r.tradeCount} winT=${(r.winRateTriple * 100).toFixed(1)}% ${r.expectancyR >= 0 ? '+' : ''}${r.expectancyR}R`).join(' · ')}`);
   L.push(`- Regimes: ${regimeRows.map((r) => `${r.regime}: n=${r.tradeCount} ${r.expectancyR >= 0 ? '+' : ''}${r.expectancyR}R`).join(' · ')}`);
   L.push('');
   L.push('_Research only. Evidence: tools/eyeofra-gateaudit-evidence.json. Generated by tools/eyeofra-gateaudit.js._');

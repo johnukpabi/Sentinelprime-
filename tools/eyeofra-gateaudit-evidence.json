@@ -9,12 +9,16 @@
    "candidateLedgerHash": "49067a24ba44c87af967de5d"
   },
   "data": {
-   "sourceManifestHash": "77f90f8aeda15c294f49323e",
+   "sourceManifestHash": "d86d306f7c2a31f0a8b0c189",
    "completeBarsOnly": true,
    "duplicateGapAuditPassed": true,
    "pointInTimeAvailabilityAudited": true,
    "lanes": [
-    "crypto"
+    "crypto",
+    "energy",
+    "forex",
+    "indices",
+    "metals"
    ]
   },
   "replay": {
@@ -26,52 +30,52 @@
    "conservative_same_bar_stop_first": true,
    "locked_plan_non_repaint": true,
    "lifecycle_state_replay": true,
-   "totalClosedDecisions": 99
+   "totalClosedDecisions": 172
   },
   "oos": {
    "frozenAfterSelection": false,
    "selectionManifestHash": "49067a24ba44c87af967de5d",
    "noUnselectedCandidateEvaluated": false,
-   "winRate": 0.9783,
-   "expectancyR": 0.0648,
-   "tradeCount": 46
+   "winRate": 0.9342,
+   "expectancyR": 0.0366,
+   "tradeCount": 76
   },
   "walkForward": [
    {
     "trainEnd": "2018-03-04",
     "testStart": "2021-06-09",
-    "testEnd": "2023-04-15",
+    "testEnd": "2026-01-09",
     "parametersFrozenBeforeTest": false,
-    "purgedTrainingLabelOverlapExcluded": true,
-    "testLabelsFullyContained": true,
-    "netExpectancyR": 0.0734
+    "purgedTrainingLabelOverlapExcluded": false,
+    "testLabelsFullyContained": false,
+    "netExpectancyR": 0.0793
    },
    {
     "trainEnd": "2018-03-04",
     "testStart": "2023-01-20",
-    "testEnd": "2024-11-27",
+    "testEnd": "2026-05-06",
     "parametersFrozenBeforeTest": false,
-    "purgedTrainingLabelOverlapExcluded": true,
-    "testLabelsFullyContained": true,
-    "netExpectancyR": 0.1166
+    "purgedTrainingLabelOverlapExcluded": false,
+    "testLabelsFullyContained": false,
+    "netExpectancyR": 0.1066
    },
    {
     "trainEnd": "2018-03-04",
     "testStart": "2024-07-09",
-    "testEnd": "2025-12-02",
+    "testEnd": "2026-08-14",
     "parametersFrozenBeforeTest": false,
-    "purgedTrainingLabelOverlapExcluded": true,
-    "testLabelsFullyContained": true,
-    "netExpectancyR": 0.0765
+    "purgedTrainingLabelOverlapExcluded": false,
+    "testLabelsFullyContained": false,
+    "netExpectancyR": 0.0553
    },
    {
     "trainEnd": "2018-03-04",
     "testStart": "2025-09-20",
-    "testEnd": "2026-12-12",
+    "testEnd": "2026-12-16",
     "parametersFrozenBeforeTest": false,
-    "purgedTrainingLabelOverlapExcluded": true,
-    "testLabelsFullyContained": true,
-    "netExpectancyR": 0.0314
+    "purgedTrainingLabelOverlapExcluded": false,
+    "testLabelsFullyContained": false,
+    "netExpectancyR": -0.0026
    }
   ],
   "breakdowns": {
@@ -79,66 +83,99 @@
     {
      "year": 2021,
      "tradeCount": 3,
+     "winRateTriple": 1,
      "expectancyR": 0.1444
     },
     {
      "year": 2022,
      "tradeCount": 13,
+     "winRateTriple": 1,
      "expectancyR": 0.067
     },
     {
      "year": 2023,
      "tradeCount": 11,
+     "winRateTriple": 1,
      "expectancyR": 0.0644
     },
     {
      "year": 2024,
      "tradeCount": 7,
+     "winRateTriple": 1,
      "expectancyR": 0.1608
     },
     {
      "year": 2025,
-     "tradeCount": 21,
-     "expectancyR": 0.0785
+     "tradeCount": 30,
+     "winRateTriple": 1,
+     "expectancyR": 0.0737
     },
     {
      "year": 2026,
-     "tradeCount": 19,
-     "expectancyR": 0.0137
+     "tradeCount": 47,
+     "winRateTriple": 0.8936,
+     "expectancyR": 0.0144
     }
    ],
    "lanes": [
     {
      "lane": "crypto",
      "tradeCount": 74,
+     "winRateTriple": 0.9865,
      "expectancyR": 0.0682
+    },
+    {
+     "lane": "energy",
+     "tradeCount": 2,
+     "winRateTriple": 1,
+     "expectancyR": 0.021
+    },
+    {
+     "lane": "forex",
+     "tradeCount": 14,
+     "winRateTriple": 0.7857,
+     "expectancyR": -0.0195
+    },
+    {
+     "lane": "indices",
+     "tradeCount": 11,
+     "winRateTriple": 1,
+     "expectancyR": 0.0938
+    },
+    {
+     "lane": "metals",
+     "tradeCount": 10,
+     "winRateTriple": 0.9,
+     "expectancyR": 0.0176
     }
    ],
    "regimes": [
     {
      "regime": "RANGE",
-     "tradeCount": 24,
-     "expectancyR": 0.0134
+     "tradeCount": 41,
+     "winRateTriple": 0.9268,
+     "expectancyR": 0.0024
     },
     {
      "regime": "TREND",
-     "tradeCount": 50,
-     "expectancyR": 0.0945
+     "tradeCount": 70,
+     "winRateTriple": 0.9714,
+     "expectancyR": 0.0846
     }
    ]
   },
   "costSensitivity": [
    {
     "condition": "base",
-    "netExpectancyR": 0.0936
+    "netExpectancyR": 0.0812
    },
    {
     "condition": "double",
-    "netExpectancyR": 0.0809
+    "netExpectancyR": 0.0677
    },
    {
     "condition": "triple",
-    "netExpectancyR": 0.0682
+    "netExpectancyR": 0.0543
    }
   ],
   "statistics": {
@@ -158,18 +195,12 @@
  "verdict": {
   "pass": false,
   "errors": [
-   "data.lanes must include forex",
-   "data.lanes must include metals",
-   "data.lanes must include energy",
-   "data.lanes must include indices",
    "oos.frozenAfterSelection must be true",
    "oos.noUnselectedCandidateEvaluated must be true",
    "oos.winRate is below 0.98",
    "every walkForward fold must freeze selection before its test window",
-   "breakdowns.lanes must include forex",
-   "breakdowns.lanes must include metals",
-   "breakdowns.lanes must include energy",
-   "breakdowns.lanes must include indices",
+   "every walkForward fold must purge training labels that overlap its test window",
+   "every walkForward fold must exclude outcomes that realise after its test window",
    "statistics.spaConsistentPValue exceeds 0.05",
    "statistics.searchFamilyTestedJointly must be true"
   ],
