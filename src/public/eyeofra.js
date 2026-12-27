@@ -358,6 +358,53 @@
     '#eyePage .eye2-tf{text-shadow:0 1px 4px #000,0 0 7px #000}',
     '#eyePage .eye2-bannerWrap .eye2-banner{font-size:17px;letter-spacing:1.6px}',
     '#eyePage .eye4-scanboard .eye2-pillcell svg{display:inline-flex}',
+    '#eyePage{background-image:url(/eye4-bg.jpg)!important;background-size:100% 100%;background-position:center top;background-color:#caa53d!important}',
+    'body.eye4gold main{background-image:url(/eye4-bg.jpg)!important;background-size:100% 100%;background-position:center top;background-color:#caa53d!important}',
+    '#eyePage .eye2-herotx h1{background:none;color:#1c0e00;-webkit-text-fill-color:#1c0e00;filter:none;text-shadow:0 1px 0 rgba(255,242,190,.7)}',
+    '#eyePage .eye2-herotx p{color:#332000}',
+    '#eyePage .eye2-autorow{color:#2e1c00}',
+    '#eyePage .eye2-autorow>span{color:#2e1c00}',
+    '#eyePage .alk{color:#241600}',
+    '#eyePage .eye2-globeimg{-webkit-mask-image:radial-gradient(ellipse 48% 46% at 50% 50%,#000 60%,transparent 74%);mask-image:radial-gradient(ellipse 48% 46% at 50% 50%,#000 60%,transparent 74%)}',
+    '#eyePage .eye2-herotx h1{font-size:20px}',
+    '#eyePage .eye2-herotx h1{background:linear-gradient(180deg,#fff6c9 0%,#f7c948 38%,#b57e00 62%,#ffe98a 82%,#8a5a00 100%);-webkit-background-clip:text;background-clip:text;color:#8a5a00;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px rgba(43,24,0,.5);filter:drop-shadow(0 1px 0 rgba(43,24,0,.85)) drop-shadow(0 2px 3px rgba(43,24,0,.4)) drop-shadow(0 0 10px rgba(255,214,64,.35))}',
+    '#eyePage .eye2-herotx p{color:#96660a;font-weight:900;text-shadow:0 1px 0 rgba(255,244,190,.85),0 0 6px rgba(255,236,170,.45)}',
+    '#eyePage .eye2-autorow>span{color:#7a5200;font-weight:800;text-shadow:0 1px 0 rgba(255,244,190,.75)}',
+    '#eyePage .alk{color:#7a5200;text-shadow:0 1px 0 rgba(255,244,190,.8)}',
+    '#eyePage .gt-h{color:#7a5200;text-shadow:0 1px 0 rgba(255,244,190,.8)}',
+    '#eyePage .gt-tip{color:#7a5200;font-weight:700;text-shadow:0 1px 0 rgba(255,244,190,.75)}',
+    '#eyePage .gt-card .hd{background:linear-gradient(180deg,#fff3c4,#f2c94c 55%,#c99300);-webkit-background-clip:text;background-clip:text;color:#f2c94c;-webkit-text-fill-color:transparent}',
+    '#eyePage .eye2-watchsub{color:#e3aa2e}',
+    '#eyePage .eye2-herotx h1{background:linear-gradient(180deg,#fff6c9 0%,#eab308 30%,#92600a 55%,#d4a017 75%,#6e4700 100%);-webkit-background-clip:text;background-clip:text;color:#92600a;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(43,24,0,.75);filter:drop-shadow(0 1px 0 rgba(43,24,0,.9)) drop-shadow(0 2px 4px rgba(43,24,0,.5)) drop-shadow(0 0 10px rgba(255,214,64,.3))}',
+    '#eyePage .eye2-herotx p{color:#6e4700!important}',
+    '#eyePage .eye2-autorow>span{color:#6e4700!important}',
+    '#eyePage .alk{color:#6e4700!important}',
+    '#eyePage .gt-h{color:#6e4700!important}',
+    '#eyePage .gt-tip{color:#6e4700!important}',
+    '#eyePage .eye2-symsel{color:#ffcf3f;text-shadow:0 0 9px rgba(255,200,0,.5)}',
+    '#eyePage .eye2-symtx small{color:#f0c75e}',
+    '#eyePage .eye2-brand b{background:linear-gradient(180deg,#fff6c9,#ffd21f 45%,#b8860b 78%,#ffe98a);-webkit-background-clip:text;background-clip:text;color:#ffd21f;-webkit-text-fill-color:transparent;letter-spacing:1px;filter:drop-shadow(0 0 6px rgba(255,200,0,.45))}',
+    '#eyePage .eye2-brand small{color:#f0c75e}',
+    '#eyePage .eye2-lh-hd{color:#ffd968;text-shadow:0 0 10px rgba(255,200,0,.55)}',
+    '#eyePage .eye2-lh-sym{background:linear-gradient(180deg,#fff6c9,#ffd21f 45%,#b8860b 78%,#ffe98a);-webkit-background-clip:text;background-clip:text;color:#ffd21f;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 7px rgba(255,200,0,.4))}',
+    '#eyePage .eye2-lh-ago{color:#e8b64c}',
+    '#eyePage .eye-autoPill{color:#e8b64c}',
+    '#eyePage .eye-autoPill.on{color:#ffd968;text-shadow:0 0 9px rgba(255,200,0,.55)}',
+    '#eyePage .eye2-herotx h1{background:none;color:#7a5200;-webkit-text-fill-color:#7a5200;-webkit-text-stroke:0;filter:none;text-shadow:none}',
+    '#eyePage .eye2-herotx p{text-shadow:none}',
+    '#eyePage .eye2-autorow>span{text-shadow:none}',
+    '#eyePage .alk{text-shadow:none}',
+    '#eyePage .gt-h{text-shadow:none}',
+    '#eyePage .gt-tip{text-shadow:none}',
+    '#eyePage .eye2-symsel{color:#f6d47c;text-shadow:none;font-weight:900;letter-spacing:.3px}',
+    '#eyePage .eye2-symtx small{color:#c9a959;text-shadow:none}',
+    '#eyePage .eye2-brand b{background:none;color:#f2c94c;-webkit-text-fill-color:#f2c94c;filter:none;letter-spacing:2px}',
+    '#eyePage .eye2-brand small{color:#c9a959;letter-spacing:2.2px}',
+    '#eyePage .eye2-lh-hd{color:#e8b64c;text-shadow:none;letter-spacing:1.8px}',
+    '#eyePage .eye2-lh-sym{background:none;color:#f6d47c;-webkit-text-fill-color:#f6d47c;filter:none;text-shadow:none}',
+    '#eyePage .eye2-lh-ago{color:#a98f57}',
+    '#eyePage .eye-autoPill.on{color:#ffd968;text-shadow:none}',
+    '#eyePage .gt-card .hd{background:none;color:#f2c94c;-webkit-text-fill-color:#f2c94c}',
     '#eyePage .eye-stRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;color:var(--tx);cursor:pointer;font:800 12px Inter,system-ui,sans-serif}',
     '#eyePage .eye-stRow b{color:var(--hl)}#eyePage .eye-stRow span{flex:1;color:var(--mu)}#eyePage .eye-stRow em{font-style:normal;color:var(--ac)}',
     '#eyePage .eye-stRow.lock{border-color:#2bf07a;background:rgba(43,240,122,.08)}#eyePage .eye-stRow.lock em{color:#2bf07a}',
@@ -422,7 +469,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); page(); render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && autoDue()) hunt(true); }
+  function openEye() { css(); try { document.body.classList.add('eye4gold'); } catch (e) { } var _epg = page(); try { if (_epg) { _epg.style.backgroundImage = 'url(/eye4-bg.jpg)'; _epg.style.backgroundSize = '100% 100%'; _epg.style.backgroundColor = '#caa53d'; } var _mng = document.querySelector('main'); if (_mng) { _mng.style.backgroundImage = 'url(/eye4-bg.jpg)'; _mng.style.backgroundSize = '100% 100%'; _mng.style.backgroundColor = '#caa53d'; } } catch (e) { } render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && autoDue()) hunt(true); }
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -960,6 +1007,6 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { try { var _isEye = curTab() === 'eye'; document.body.classList.toggle('eye4gold', _isEye); var _mn = document.querySelector('main'); if (_mn) { _mn.style.backgroundImage = _isEye ? 'url(/eye4-bg.jpg)' : ''; _mn.style.backgroundSize = _isEye ? '100% 100%' : ''; _mn.style.backgroundColor = _isEye ? '#caa53d' : ''; } var _ep = document.getElementById('eyePage'); if (_ep && _isEye) { _ep.style.backgroundImage = 'url(/eye4-bg.jpg)'; _ep.style.backgroundSize = '100% 100%'; _ep.style.backgroundColor = '#caa53d'; } } catch (e) { } if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (!G.autoTried && G.auto && window.EYECORE && !document.hidden) { G.autoTried = true; hunt(true); } } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
 })();
