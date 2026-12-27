@@ -1,4 +1,4 @@
-/* v2.3.66 EYE OF RA - same alive interface as Anubis, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.67 EYE OF RA - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -117,7 +117,9 @@
     '#eyePage .eye-candles{margin-top:10px;border:1px solid rgba(var(--glow),.3);border-radius:14px;background:rgba(0,0,0,.35);padding:8px 6px 4px}',
     '#eyePage .eye-candles .cap{display:flex;justify-content:space-between;gap:8px;font:800 9px Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--mu);padding:0 4px 4px}',
     '#eyePage .al-row{cursor:pointer}',
-    '#eyePage .eye-famMeters{margin:2px 0 10px}'
+    '#eyePage .eye-famMeters{margin:2px 0 10px}',
+    '#eyePage.alv .alk{margin:18px 2px 10px}',
+    '#eyePage.alv .al-tt h1{background:linear-gradient(100deg,var(--ac2) 0%,var(--hl) 38%,var(--ac) 62%,var(--ac2) 100%);background-size:220% 100%}'
   ].join('\n');
   function css() {
     if (document.getElementById('eyeCss')) return true;
@@ -230,6 +232,7 @@ function tkListEye() {
   }
   function eyeCountUp(el) {
     if (!el || typeof requestAnimationFrame !== 'function' || !el.querySelectorAll) return;
+    if (G.cntDone) return; G.cntDone = true;
     el.querySelectorAll('[data-cnt]').forEach(function (b) {
       var n = +b.getAttribute('data-cnt') || 0;
       if (!n) { b.textContent = '0'; return; }
@@ -239,9 +242,6 @@ function tkListEye() {
   }
   function heroHTML() {
     var D = null; try { D = window.EYE_DATA; } catch (e) { }
-    var C = D && D.combo;
-    var chips = '<span>BTC <b>15m - 1H - 4H - 1D</b></span><span><b>5</b> EXIT PLANS</span><span>SEQUENTIAL <b>DESK</b></span><span>RESEARCH ONLY</span>';
-    if (C && C.championPerfectTriple) chips += '<span>BEST AFTER TRIPLE COST <b>' + (C.championPerfectTriple.wfWinTriple * 100).toFixed(2) + '% - n=' + C.championPerfectTriple.wfClosed + '</b></span>';
     var sigN = 0, waitN = 0;
     G.hist.forEach(function (x) { if (x.verdict === 'SIGNAL') sigN++; else if (x.verdict === 'WAIT') waitN++; });
     var h = '<div class="al-hero"><div class="al-halo">' +
@@ -253,7 +253,6 @@ function tkListEye() {
       '<div class="al-tk"><i></i><span id="eyeTk">' + esc(tkMsg(0)) + '</span></div>' +
       '<div class="lx-pills"><span><i class="c"></i>AUTO-LIVE \u00b7 24/7</span><span><i class="g"></i>EVERY CANDLE CLOSE</span><span><i class="v"></i>RESEARCH ONLY</span></div></div></div>';
     h += '<div class="al-hud"><div><b data-cnt="' + G.hist.length + '">' + G.hist.length + '</b><span>CHARTS SCANNED</span></div><div><b data-cnt="' + sigN + '">' + sigN + '</b><span>EYE SIGNALS</span></div><div><b data-cnt="' + waitN + '">' + waitN + '</b><span>WAITING</span></div></div>';
-    h += '<div class="eye-chips center">' + chips + '</div>';
     return h;
   }
   function pickHTML() {
@@ -275,14 +274,14 @@ function tkListEye() {
     var col = best && best.conf.pass ? '#2bf07a' : best ? '#e8b72c' : '#6b5a2a';
     var ring = '<div class="gt-ring" style="background:conic-gradient(' + col + ' ' + pct * 3.6 + 'deg,#1a170f 0)"><div><b>' + (best ? pct + '%' : '—') + '</b><small>CONFLUENCE</small></div></div>';
     var pill = best ? '<span class="gt-pill ' + (best.side > 0 ? 'b' : 's') + '">' + SD(best.side) + '</span>' : '';
-    if (best && best.conf.pass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>EYE SIGNAL · FULL CONFLUENCE</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' confirmed by all three families. Research signal — the strict gate still decides any live trading.</span></div></div>';
+    if (best && best.conf.pass) h += '<div class="gt-v goat">' + ring + '<div class="t"><i>EYE SIGNAL · FULL CONFLUENCE</i><b>' + pill + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' confirmed by all three families - research only.</span></div></div>';
     else if (best) {
       var miss = [];
       if (!best.conf.trend) miss.push('trend');
       if (!best.conf.momentum) miss.push('momentum');
       if (!best.conf.volatility) miss.push('volatility');
-      h += '<div class="gt-v wait">' + ring + '<div class="t"><i>PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' is there, but the ' + esc(miss.join(' + ') || 'checks') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. The Eye waits.</span></div></div>';
-    } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>No candlestick pattern on the last 40 closed candles.</span></div></div>';
+      h += '<div class="gt-v wait">' + ring + '<div class="t"><i>PATTERN SEEN · CONFLUENCE INCOMPLETE — WAIT</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>' + esc(pretty(best.pattern)) + ' seen - ' + esc(miss.join(' + ') || 'checks') + ' missing. The Eye waits.</span></div></div>';
+    } else h += '<div class="gt-v no98">' + ring + '<div class="t"><i>NO PATTERN</i><b>' + esc(r.sym) + ' · ' + esc(r.tf.toUpperCase()) + '</b><span>Nothing on the last 40 closed candles.</span></div></div>';
 
     if (best && r.lv) {
       var dp = dpFor(r.lv.entry);
@@ -334,8 +333,6 @@ function candlesHTML(r) {
   function speaksHTML() {
     if (!G.res || G.busy) return '';
     var r = G.res, best = r.best;
-    var sig = 0, wait = 0;
-    G.hist.forEach(function (x) { if (x.verdict === 'SIGNAL') sig++; else if (x.verdict === 'WAIT') wait++; });
     var qT, qX;
     if (best && best.conf.pass) { qT = 'WHY THE EYE FIRES'; qX = pretty(best.pattern) + ' on ' + r.sym + ' ' + String(r.tf).toUpperCase() + ' passed trend, momentum and volatility together at the close of ' + lag(best.t) + ' (Lagos). The levels are research only - the strict gate still decides any live trading.'; }
     else if (best) {
@@ -346,9 +343,8 @@ function candlesHTML(r) {
       qT = 'WHY THE EYE WAITS';
       qX = pretty(best.pattern) + ' is on the chart, but the ' + miss.join(' + ') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. A pattern on sight alone is a coin-flip - the Eye waits for the whole family, then speaks.';
     } else { qT = 'THE EYE IS OPEN'; qX = 'No candlestick pattern on the last 40 closed candles of ' + r.sym + ' ' + String(r.tf).toUpperCase() + '. It keeps watching every close by itself - silence until the setup is whole.'; }
-    var h = '<div class="alk"><i></i>THE HALL OF THE EYE</div><div class="as-fold"><div class="as-fr">\u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726 \u25c6 \u2726</div>' +
+    var h = '<div class="alk"><i></i>THE HALL OF THE EYE</div><div class="as-fold">' +
       '<div class="as-hd as-ban"><div class="as-beam"></div><div class="as-halo"><i class="r2"></i><i class="r1"></i><div class="eye-medal eye-emblem">' + emblem('var(--ac)', 'var(--ac2)', 64) + '</div></div><h3 class="as-h">THE EYE SPEAKS</h3><p class="as-sub">EVERY HUNT, ON RECORD</p><span class="as-whoc">AUTO-LIVE \u00b7 CLOSED CANDLES ONLY</span><div class="as-ank"><span>\u25c6</span><span>\u2726</span><span>\u25c6</span></div></div>' +
-      '<div class="as-st"><div><em>' + G.hist.length + '</em><span>HUNTS ON RECORD</span></div><div><em>' + sig + '</em><span>EYE SIGNALS</span></div><div><em>' + wait + '</em><span>WAITING</span></div></div>' +
       '<div class="as-scr"><b>' + qT + '</b><p>\u201c' + esc(qX) + '\u201d</p></div>' +
       '<div class="as-kg"><i>\u25c6</i><div><b>THE EYE\'S ASSURANCE</b><span>Every bar judged at its close, plans sealed the instant they form, n standing beside every %. Nothing is believed until it survives triple cost.</span></div></div>';
     var seen = {}, mk = [];
@@ -360,7 +356,7 @@ function candlesHTML(r) {
   }
   function watchHTML() {
     if (!G.hist.length) return '';
-    var L = G.hist.slice(0, 8);
+    var L = G.hist.slice(0, 5);
     var h = '<div class="alk"><i></i>THE EYE IS WATCHING \u00b7 <em>' + L.length + '</em></div><div class="al-wt">';
     h += L.map(function (x) {
       var sig = x.verdict === 'SIGNAL', wait = x.verdict === 'WAIT';
@@ -419,7 +415,7 @@ function candlesHTML(r) {
       var ex = r.expTRIPLE == null ? '—' : (r.expTRIPLE >= 0 ? '+' : '') + r.expTRIPLE.toFixed(3) + 'R';
       return '<div class="' + (i === 0 ? 'best' : '') + '"><i>' + patIcon(r.pattern) + '</i><b>' + esc(pretty(r.pattern)) + ' · ' + esc(r.mode.toUpperCase()) + '</b><em>' + win + '</em><small>EXPECTANCY ' + ex + ' TRIPLE COST · n=' + r.closed + '</small><span>' + esc(r.sym) + ' ' + esc(r.tf) + ' · candle-by-candle, sealed 1R plans</span></div>';
     }).join('') + '</div>';
-    if (D.club && D.club.length) h += '<div class="gt-card"><div class="hd">THE 100.00% CLUB · FROZEN TEST</div><div class="sub">' + D.clubTotal + ' combos at 100.00% win on untouched test data (' + D.candidatesTested + ' tried, ' + D.club20plus + ' with 20+ test trades) · biggest test samples · research only — the strict gate still decides live trading.</div><div class="eye-ck">' + D.club.slice(0, 6).map(function (c) {
+    if (D.club && D.club.length) h += '<div class="gt-card"><div class="hd">THE 100.00% CLUB · FROZEN TEST</div><div class="sub">' + D.clubTotal + ' combos at 100.00% win on untouched test data (' + D.candidatesTested + ' tried, ' + D.club20plus + ' with 20+ test trades) · biggest test samples · research only — the strict gate still decides live trading.</div><div class="eye-ck">' + D.club.slice(0, 4).map(function (c) {
       var ex2 = c.testExpTRIPLE == null ? '—' : (c.testExpTRIPLE >= 0 ? '+' : '') + (+c.testExpTRIPLE).toFixed(3) + 'R';
       return '<div><b>' + esc(c.symbol) + ' ' + esc(c.tf) + ' · ' + esc(pretty(c.pattern)) + ' ' + esc(String(c.mode).toUpperCase()) + ' ' + c.planR + 'R</b><span class="ok">' + c.testClosed + '/' + c.testClosed + ' test · exp TRIPLE ' + ex2 + '</span></div>';
     }).join('') + '</div></div>';
@@ -451,7 +447,7 @@ function candlesHTML(r) {
     h += '<div class="gt-h"><b>1</b>THE LIVE HUNT</div>' + pickHTML() +
       '<div class="eye-autoRow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>' +
       '<button type="button" class="gt-go" data-eyego="1"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? '<span class="gt-spin">\u25d0</span> READING EVERY CANDLE\u2026' : 'HUNT THIS CHART NOW') + '</button>' +
-      '<div class="gt-tip">The Eye runs by itself (auto-live) - reopening this page, changing chart or timeframe, or a new candle starts the hunt. Closed candles only - the last pattern must be confirmed by trend, momentum and volatility together.</div>';
+      '<div class="gt-tip">Auto-live: a new closed candle starts a new hunt. Tap HUNT to re-read now.</div>';
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     if (G.res && !G.busy) h += resHTML(G.res);
