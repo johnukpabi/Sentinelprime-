@@ -1,5 +1,5 @@
 // SENTINEL FX PRIME service worker: app-shell cache + signal push notifications.
-const CACHE = 'sentinel-fxprime-v2-2-5';   /* v2.3.79: fresh app shell so the John key self-restore reaches phones at once */
+const CACHE = 'sentinel-fxprime-v2-2-6';   /* v2.3.81: fresh app shell so the Eye LIVE SIGNAL push handler reaches phones at once */
 const SHELL = ['/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 /* v2.2.04: the Christmas dresser must never be frozen by this cache */
 const NEVER_CACHE = /\/(?:dress|xmas|reviews|mp|lotpro|goat)\.js/i;
@@ -33,6 +33,7 @@ self.addEventListener('push', e => {
       else if (s && s.wyw) { title = s.title || '🧲 Wyckoff early warning'; body = s.body || ''; tag = s.id || 'wyw'; url = '/?tab=isd'; }   // v1.9.53b
       else if (s && s.ka) { title = s.title || '🤖 Key Level Agents'; body = s.body || ''; tag = s.id || 'ka'; url = '/?tab=agents'; }   // v1.9.29
       else if (s && s.edge) { title = s.title || '💠 PRIME X'; body = s.body || ''; tag = s.id || 'edge'; url = '/?tab=edge'; }   // v1.9.22
+      else if (s && s.eye) { title = s.title || '👁 EYE LIVE SIGNAL'; body = s.body || ''; tag = s.id || 'eye'; url = '/?tab=eye'; }   /* v2.3.81 owner Dec28: Eye LOCKED = everything agrees, pushed live */
       else if (s && s.owner) { title = s.title || '👑 Owner update'; body = s.body || ''; tag = s.id || 'owner'; url = '/?tab=owner'; }
       else if (s && s.forming) { title = `🧩 FORMING · ${s.dir} ${s.sym} · Quality ${s.pq}/100`; body = `${s.rel ? '🕒 Released ' + new Date(s.rel).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' WAT · ' : ''}NOT A SIGNAL · price now ${s.now}${s.pend ? ` · ${s.dir} only if price comes back ${s.pend.toUpperCase()} to ${s.entry}` : ' · at the entry'}\nEntry ${s.entry} · ⛔ SL ${s.sl} · TP1 ${s.tp1} · ${s.fam} ${s.pct}%\nWait for the real signal before entering.`; tag = 'form-' + s.sym; url = '/?tab=forming&sym=' + encodeURIComponent(s.sym); }
       else if (s && s.brief) { title = s.title || '☀️ Daily Briefing'; body = s.body || ''; tag = s.id || 'brief'; url = '/?tab=analysis'; }

@@ -191,6 +191,7 @@
     '#eyePage .eye2-patbar{margin-top:9px;border:1.5px solid #2bf07a;border-radius:999px;padding:7px 10px;color:#eafff2;font:800 9px Inter,system-ui,sans-serif;display:flex;gap:7px;align-items:center;background:rgba(43,240,122,.08)}',
     '#eyePage .eye2-patbar>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '#eyePage .eye2-patbar svg{color:#2bf07a;flex:none}',
+    '#eyePage .eye2-livesig{margin-top:9px;border:1.5px solid #2bf07a;border-radius:14px;padding:9px 12px;color:#04160a;background:linear-gradient(180deg,#3dff8e,#17c964);font:900 12px Inter,system-ui,sans-serif;text-align:center;letter-spacing:.4px}',   /* v2.3.81 owner Dec28 LIVE: fresh full pass + strength + LOCKED agreeing = everything */
     '#eyePage .eye2-scanpills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;align-items:start}',
     '#eyePage .eye2-pillcell{align-self:start;height:auto}',
     '#eyePage .eye2-card .eye-ck>div{background:rgba(0,0,0,.4);border:1px solid rgba(242,201,76,.35);border-radius:10px;color:#e8e2d2}',
@@ -656,6 +657,7 @@ function resWatchHTML() {
     var levDash = '<div class="eye2-lev"><span><small>ENTRY</small><b>\u2014</b></span><span class="r"><small>STOP</small><b>\u2014</b></span><span class="g"><small>TARGET 1R</small><b>\u2014</b></span><span><small>CONF</small><b>\u2014</b></span></div>';
     if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted automatically \u00b7 AUTO-LIVE ON</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
+    var liveSig = !!(best && best.conf.pass && best.ago <= 2 && best.strength >= 0.65 && row && row.state === 'LOCKED' && row.side === best.side);   /* v2.3.81 owner Dec28: everything — fresh full-confluence pattern at high strength AND the stable lock agrees. Only then LIVE SIGNAL (same lock the server pushes). */
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
     var sub = best ? (pretty(best.pattern) + ' \u00b7 lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' \u00b7 ' + _hm) : ('No pattern on the last 40 closed candles \u00b7 ' + _hm);
@@ -663,6 +665,7 @@ function resWatchHTML() {
     return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
       '<div class="eye2-watchsub">' + esc(sub) + '</div>' +
       '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '\u2014') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '\u2014') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '\u2014') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '\u2014') + '</b></span></div></div>' +
+      (liveSig ? '<div class="eye2-livesig">👁 LIVE SIGNAL · ' + (best.side > 0 ? 'BUY' : 'SELL') + ' ' + esc(r.sym) + ' ' + esc(String(r.tf).toUpperCase()) + ' — EVERYTHING AGREES · LOCKED</div>' : '') +
       '<div class="eye2-patbar">' + IC.check + '<span>' + esc(bar) + '</span></div></div>';
   }
   function resHTML(r) {

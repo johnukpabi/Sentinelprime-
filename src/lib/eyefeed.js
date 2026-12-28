@@ -10,7 +10,11 @@
    on the next 15m close before it locks. Once locked it stays locked until the
    pattern extreme is broken, the higher timeframes flip, or it expires — so the
    signal can never flicker between timeframes. FORMING = lining up, not locked.
-   Research only; live gate unchanged. */
+   Owner order 2026-12-28 ("remove it from research only and push it live" + "Everything"):
+   a fully LOCKED setup — fresh strong 15m pattern, all confluence families, 4H+1H+15m
+   aligned and confirmed on the next close — is pushed to the owner's phone once per
+   lock. Nothing looser ever pushes. (Research promotion gate still says not proven;
+   this live push is the owner's explicit decision over that gate.) */
 'use strict';
 const CORE = require('../public/eyeofra-core');
 
@@ -49,7 +53,7 @@ const UA = { 'User-Agent': 'Mozilla/5.0 SentinelPrimeEye/1.0' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LOCK_LIFE = 6 * 3600e3;   /* a locked 15m setup lives at most 6h */
 
-function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null, log = () => {} } = {}) {
+function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null, onLocked = null, log = () => {} } = {}) {
   const appUni = MARKETS.map(m => ({ sym: m.sym, name: m.name || m.sym, cls: m.cls || '', feed: 'app' }));
   const exUni = EXTRA.filter(e => !BY[e.sym]).map(e => ({ sym: e.sym, name: e.name, cls: e.cls, feed: 'extra' }));
   const UNI = appUni.concat(exUni);
@@ -197,7 +201,7 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
       const conf = Object.keys(obs.bars).length;
       if (conf >= 2 && !obs.lockedAt) obs.lockedAt = now;
       return {
-        ...base, state: obs.lockedAt ? 'LOCKED' : 'FORMING', side, pattern: entry.pattern, patT: entry.patT,
+        ...base, state: obs.lockedAt ? 'LOCKED' : 'FORMING', side, pattern: entry.pattern, patT: entry.patT, close: r15.close,
         ago: entry.ago, strength: entry.strength, score: entry.score, confirmations: conf,
         since: obs.lockedAt || obs.firstAt, expiresAt: obs.expiresAt, inv: invOf(side, obs.patHigh, obs.patLow),
         reasons: obs.lockedAt ? ['locked — held until invalidation or expiry, never by timeframe tap'] : ['strong forming — alive for one more 15m close to lock'],
@@ -207,7 +211,7 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
     /* hold an existing lock steady: brief pattern ageing must not flicker it off */
     if (obs && obs.lockedAt && side === obs.side && r1.bias === obs.side) {
       return {
-        ...base, state: 'LOCKED', side: obs.side, pattern: obs.pattern, patT: obs.patT, ago: r15.ago,
+        ...base, state: 'LOCKED', side: obs.side, pattern: obs.pattern, patT: obs.patT, close: r15.close, ago: r15.ago,
         strength: r15.strength || 0, score: r15.score || 0, confirmations: Object.keys(obs.bars).length,
         since: obs.lockedAt, expiresAt: obs.expiresAt, inv: invOf(obs.side, obs.patHigh, obs.patLow),
         reasons: ['locked signal held — breaks only if the pattern extreme breaks'],
@@ -241,6 +245,26 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
       rows,
     };
   }
+
+  /* LIVE push watcher (owner Dec28): once per LOCKED setup (sym|side|pattern bar),
+     fire onLocked. LOCKED already means everything agrees and confirmed — see assessStable. */
+  const notified = new Map();
+  function watchLocked() {
+    try {
+      const now = Date.now();
+      for (const [k, at] of notified) if (now - at > LOCK_LIFE * 2) notified.delete(k);
+      const locked = getStable().locked || [];
+      for (const r of locked) {
+        const key = r.sym + '|' + r.side + '|' + r.patT;
+        if (notified.has(key)) continue;
+        notified.set(key, now);
+        log('[EYEFEED] LIVE LOCK ' + r.sym + ' side ' + r.side + ' ' + (r.pattern || '') + ' strength ' + r.strength);
+        if (onLocked) { try { onLocked(r); } catch (e) { log('[EYEFEED] onLocked: ' + e.message); } }
+      }
+    } catch (e) { log('[EYEFEED] watch: ' + e.message); }
+  }
+  const watchTimer = setInterval(watchLocked, 60e3);
+  if (watchTimer.unref) watchTimer.unref();
 
   return {
     universe() { return { uni: UNI, total: UNI.length, app: appUni.length, extra: exUni.length, at: Date.now() }; },
