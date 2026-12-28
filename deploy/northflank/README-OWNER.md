@@ -10,6 +10,10 @@ rates (CPU $0.01667/vCPU-hour, RAM $0.00833/GB-hour), plus a 1 GiB persistent vo
 it should show the sandbox credit covering everything. If anything bills to your
 card, tell me immediately and I'll shrink the service.
 
+**You never push updates.** After this one-time setup, every code update is pushed
+by me to GitHub and Northflank redeploys automatically — no uploads, no SSH, and
+no weekly renewals on your side.
+
 > 🔒 Never send anyone (including me) your card details, passwords, or the OANDA token.
 > The token only gets pasted into Northflank's environment-variable boxes.
 
