@@ -1,0 +1,17 @@
+# Caddy reverse proxy examples. bootstrap.sh writes /etc/caddy/Caddyfile
+# from these patterns automatically; this file is documentation.
+
+# --- With a domain (recommended): automatic HTTPS via Let's Encrypt -------
+# Example generated when DOMAIN=sentinelng.duckdns.org is given:
+#
+# sentinelng.duckdns.org {
+# 	reverse_proxy 127.0.0.1:3000
+# }
+
+# --- Without a domain yet: plain HTTP on the server's public IP -----------
+# Example generated when no DOMAIN is given (temporary — the app's own
+# login lock still protects it, but add a domain for HTTPS as soon as you can):
+#
+# :80 {
+# 	reverse_proxy 127.0.0.1:3000
+# }

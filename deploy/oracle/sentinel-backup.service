@@ -1,0 +1,15 @@
+[Unit]
+Description=SentinelFXPrime nightly data backup
+
+[Service]
+Type=oneshot
+User=sentinel
+Group=sentinel
+Environment=SENTINEL_DATA_DIR=/var/lib/sentinel/data
+Environment=BACKUP_DIR=/var/lib/sentinel/backups
+ExecStart=/usr/bin/bash /opt/sentinel/deploy/oracle/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sentinel/backups
