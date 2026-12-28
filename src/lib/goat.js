@@ -531,8 +531,19 @@ function create({ dataDir, oc = null, normSym, BY = {}, priceOf = () => null, ca
     const L = loadT().filter(mine), st = k => { const M = L.filter(x => !k ? x.E !== 'S' : x.E === k); return { w: M.filter(x => x.t1).length, l: M.filter(x => x.res === 'SL').length, cut: M.filter(x => x.res === 'EXIT').length, run: M.filter(x => !x.res && !x.t1).length }; };
     return { hist: H, trades: L.slice(0, 25), stats: { all: st(), A: st('A'), B: st('B'), C: st('C'), S: st('S') } };
   }
+  /* v2.3.83 owner Dec28 ("Anubis is clearing its won history — I think it is your fault"): anubis-trades.json lives in server DATA, which Railway wipes on EVERY deploy, so each update emptied the win history. The owner's phone now keeps its own backup copy (goat.js localStorage) and posts back trades the server no longer has after a wipe; restoreTrades merges them by id (server copy wins for ids it still has — the 20s tracker owns those). */
+  function restoreTrades(by, arr) {
+    const L = loadT(), seen = new Set(L.map(x => x.id)); let added = 0;
+    for (const x of (Array.isArray(arr) ? arr : [])) {
+      if (!x || !x.id || seen.has(String(x.id)) || !x.sym || !isFinite(x.at)) continue;
+      const t = { id: String(x.id).slice(0, 40), at: +x.at, sym: String(x.sym).slice(0, 20), style: STYLES[x.style] ? x.style : 'day', E: ['A', 'B', 'C', 'D', 'S'].includes(x.E) ? x.E : 'A', side: x.side > 0 ? 1 : -1, entry: +x.entry || 0, sl: +x.sl || 0, p1: +x.p1 || 0, tp: x.tp != null ? +x.tp : null, dp: x.dp != null ? +x.dp : 5, t1: x.t1 || null, t2: x.t2 || null, res: ['SL', 'TP1', 'TP2', 'EXIT'].includes(x.res) ? x.res : null, end: x.end || null, wid: x.wid || null, by: x.by || by || null };
+      L.unshift(t); seen.add(t.id); added++;
+    }
+    if (added) saveT(L);
+    return { added, total: loadT().length };
+  }
   const hist = () => histAll().hist;
   /* v2.3.38 no auto-seeding: Anubis watches ONLY the pictures that are uploaded */
-  return { scan, hist, histAll, watchAll, unwatch, shot, absorb, formC, eyeSyms, STYLES, HUNT, _w: { addWatch, sweepWatch, huntSweep, huntC, snArm, snSweep } };
+  return { scan, hist, histAll, restoreTrades, watchAll, unwatch, shot, absorb, formC, eyeSyms, STYLES, HUNT, _w: { addWatch, sweepWatch, huntSweep, huntC, snArm, snSweep } };
 }
 module.exports = { create, STYLES };

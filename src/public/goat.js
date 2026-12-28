@@ -264,7 +264,28 @@
       .catch(function (e) { clearInterval(stepT); G.busy = false; G.err = (e && e.message) || 'scan failed'; render(); });
   }
   var histAt = 0, histSig = '';
-  function loadHist(force) { if (!force && Date.now() - histAt < 60e3) return; histAt = Date.now(); fetch('api/lotpro/goathist?did=' + encodeURIComponent(DIDQ), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.hist) { var hs = JSON.stringify([j.hist, j.trades || [], j.stats || null]); G.hist = j.hist; G.tr = j.trades || []; G.st = j.stats || null; if (hs !== histSig) { histSig = hs; if (!G.busy && curTab() === 'goat') render(); } } }).catch(function () { }); }
+  function stOf(L) { var f = function (k) { var M = (L || []).filter(function (x) { return !k ? x.E !== 'S' : x.E === k; }); return { w: M.filter(function (x) { return x.t1; }).length, l: M.filter(function (x) { return x.res === 'SL'; }).length, cut: M.filter(function (x) { return x.res === 'EXIT'; }).length, run: M.filter(function (x) { return !x.res && !x.t1; }).length }; }; return { all: f(), A: f('A'), B: f('B'), C: f('C'), S: f('S') }; }   /* v2.3.83: won/lost counts recomputed from the merged trade list so a deploy wipe can never zero the board */
+  function loadHist(force) {
+    if (!force && Date.now() - histAt < 60e3) return; histAt = Date.now();
+    try { var bk0 = JSON.parse(localStorage.getItem('anubis.trades.v1') || '[]'); if (bk0.length && !G.tr) { G.tr = bk0; G.st = stOf(bk0); } } catch (e) { }   /* v2.3.83: phone backup shows instantly — win history never flashes empty after an update */
+    fetch('api/lotpro/goathist?did=' + encodeURIComponent(DIDQ), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.hist) {
+        var srv = j.trades || [], bak = [];
+        try { bak = JSON.parse(localStorage.getItem('anubis.trades.v1') || '[]'); } catch (e) { }
+        var byId = {};
+        (Array.isArray(bak) ? bak : []).forEach(function (x) { if (x && x.id) byId[x.id] = x; });
+        srv.forEach(function (x) { if (x && x.id) byId[x.id] = x; });   /* server copy wins — the live tracker owns open trades */
+        var merged = Object.keys(byId).map(function (k) { return byId[k]; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).slice(0, 300);
+        try { localStorage.setItem('anubis.trades.v1', JSON.stringify(merged)); } catch (e) { }
+        var srvIds = {}; srv.forEach(function (x) { srvIds[x.id] = 1; });
+        var missing = merged.filter(function (x) { return !srvIds[x.id]; });
+        if (missing.length) fetch('api/lotpro/goathist/restore?did=' + encodeURIComponent(DIDQ), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ did: DIDQ, trades: missing }) }).catch(function () { });   /* v2.3.83: put back what a deploy wipe took (server merges by id; restored open trades resume tracking) */
+        var hs = JSON.stringify([j.hist, merged]);
+        G.hist = j.hist; G.tr = merged; G.st = stOf(merged);
+        if (hs !== histSig) { histSig = hs; if (!G.busy && curTab() === 'goat') render(); }
+      }
+    }).catch(function () { });
+  }
 
   /* ===================== ⚖️ ANUBIS · ALIVE (v2.3.33) ===================== */
   var ALV = [
