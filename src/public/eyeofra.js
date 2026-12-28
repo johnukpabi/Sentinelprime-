@@ -1,4 +1,4 @@
-/* v2.3.85 FULLY-AUTOMATIC DISPLAY (owner Dec28: "why do I have to tap before it comes up — it should be like Anubis, why is it still manual"): the WATCHING board now renders the server's own stable rows for ALL 74 markets (never tap-history), and the hero lock card auto-follows the best LOCKED/FORMING market. Taps only inspect; nothing populates by tap anymore. Below: v2.3.84 EYE AUTO-FOUND board (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs that pattern): server tracker creates a tracked find the moment a market LOCKS, board shows LIVE/WON/STOPPED with entry·stop·target, no tapping. — below: v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.86 SAME INTERFACE AS ANUBIS (owner Dec28, checked the app first): page rebuilt in Anubis's order/anatomy — medallion hero + hud tiles, YOUR MARKET input, stacked verdict, evidence, scan-board proof, triple-gaze (scales slot), hall of words (always present + tiles), ONE watching board (👁 EYE FOUND · 📷 ALL MARKETS · ✓ FINISHED FINDS, Anubis row anatomy), forward tracker mounted in the win-history slot. Eye skin (CSS is Anubis's own, re-scoped), same skeleton. Below: v2.3.85 FULLY-AUTOMATIC DISPLAY (owner Dec28: "why do I have to tap before it comes up — it should be like Anubis, why is it still manual"): the WATCHING board now renders the server's own stable rows for ALL 74 markets (never tap-history), and the hero lock card auto-follows the best LOCKED/FORMING market. Taps only inspect; nothing populates by tap anymore. Below: v2.3.84 EYE AUTO-FOUND board (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs that pattern): server tracker creates a tracked find the moment a market LOCKS, board shows LIVE/WON/STOPPED with entry·stop·target, no tapping. — below: v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -161,7 +161,8 @@
     '#eyePage .eye2-tf.on .eye2-tfic{color:#37c8ff}',
     '#eyePage .eye2-banner{width:calc(100% - 8px);margin:12px 4px 0;border:2px solid #d9a521;border-radius:999px;background:linear-gradient(180deg,#261a06,#080503);color:#f2c94c;font:900 18px Inter,system-ui,sans-serif;letter-spacing:2px;padding:13px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 18px rgba(217,165,33,.35),inset 0 1px 0 rgba(255,215,120,.35)}',
     '#eyePage .eye2-autorow{display:flex;align-items:center;gap:8px;margin:8px 6px 0}',
-    '#eyePage .eye2-duo{display:grid;grid-template-columns:.92fr 1.28fr;gap:8px;margin:12px 4px 0;align-items:start}',
+    '#eyePage .eye2-duo{display:block;margin:12px 4px 0}',   /* v2.3.86: stacked full-width verdict cards like Anubis (was side-by-side duo) */
+    '#eyePage .eye2-duo>*{margin-top:10px}#eyePage .eye2-duo>*:first-child{margin-top:0}',
     '#eyePage .eye2-duo>*{min-width:0}',
     '#eyePage .eye2-card{min-width:0;border:1px solid rgba(242,201,76,.55);border-radius:18px;background:linear-gradient(180deg,#140f05,#050403);padding:12px;color:#eee6d2;box-shadow:0 8px 22px rgba(0,0,0,.5)}',
     '#eyePage .eye2-lockhd{display:flex;gap:9px;align-items:center;color:#d9a521}',
@@ -565,7 +566,7 @@ function tkListEye() {
   function updTicker() {
     var el = document.getElementById('eyeTk'); if (!el) return;
     var now = Date.now();
-    if (now - (G.tkAt || 0) > 4500) { G.tkAt = now; G.tkI = ((G.tkI || 0) + 1) % 20; var t = tkMsg(G.tkI); if (el.textContent !== t) el.textContent = t; }
+    if (now - (G.tkAt || 0) > 4500 || !el.textContent) { G.tkAt = now; G.tkI = ((G.tkI || 0) + 1) % 20; var t = tkMsg(G.tkI); if (el.textContent !== t) el.textContent = t; }   /* v2.3.86: hero pill refills instantly after a re-render wipes it */
   }
   function eyeCountUp(el) {
     if (!el || typeof requestAnimationFrame !== 'function' || !el.querySelectorAll) return;
@@ -616,23 +617,20 @@ function tkListEye() {
       '<g fill="#f2c94c"><circle cx="30" cy="122" r="3.5"/><circle cx="210" cy="62" r="3.5"/><circle cx="36" cy="40" r="2"/><circle cx="206" cy="34" r="2"/><circle cx="218" cy="120" r="2"/><circle cx="24" cy="142" r="2"/></g>' +
       '</svg>';
   }
-  function heroHTML() {
-    var syms = symList(), cur = syms.indexOf(G.sym) >= 0 ? G.sym : syms[0];
-    var r = G.res, best = r ? r.best : null, row = stableRowFor(G.sym);
-    var px = r && r.lv ? fx(r.lv.entry, dpFor(r.lv.entry)) : (row && row.px != null ? fx(row.px, dpFor(row.px)) : '—');
-    var lhSym = r ? r.sym : G.sym, lhTf = r ? String(r.tf).toUpperCase() : G.tf.toUpperCase();
-    var lhSig = r ? (r.signalPass ? 'SIGNAL' : best ? 'WAIT' : 'NO PATTERN') : 'WAITING';
-    var lhAgo = r ? (best ? lhTf + ' · ' + eyeAgo(best.t) : lhTf + ' · ' + eyeAgo(r.at)) : lhTf + ' · every close';
-    var coinMap = { EUR: '\u20ac', GBP: '\u00a3', JPY: '\u00a5' };
-    var coinCh = coinMap[(G.sym || '').slice(0, 3)] || (G.sym || '?').charAt(0);
-    var symName = '';
-    if (G.uni && G.uni.uni) { for (var ui = 0; ui < G.uni.uni.length; ui++) { if (G.uni.uni[ui].sym === G.sym) { symName = G.uni.uni[ui].name || ''; break; } } }
-    var h = '<div class="eye2-hero">' +   /* v2.3.78 owner 27 Dec: selector bar removed — the Eye works automatically, no manual pick-one-chart hunt at the top */
-      '<div class="eye2-herotx"><h1>THE EYE<br>SPEAKS</h1><p>EVERY SIGNAL<br>COUNTS</p></div>' +
-      '<div class="eye2-globe"><img class="eye2-globeimg" src="/eye-globe.jpg" alt=""></div></div>';   /* v2.3.78: THE LIVE HUNT card removed — research-only Eye never presents a SIGNAL at the top; automatic scanning + Eye Lock/Watching/Scan Board below carry the story */
+    function heroHTML() {   /* v2.3.86: Anubis hero anatomy (owner Dec28 "make the eye to have same interface with Anubis", checked the app first) — halo ring with circular text, portrait medallion, gaze beam, giant wordmark, ticker pill (eyeTk — updTicker types into it), lx pills, 3-tile hud with count-up. Eye skin, Anubis skeleton. */
+    var F = G.fnds || {}, rowsN = (G.stable && G.stable.rows) ? G.stable.rows.length : ((G.uni && G.uni.total) || 74);
+    var parts = '', i;
+    for (i = 0; i < 14; i++) parts += '<i style="left:' + (4 + i * 6.8).toFixed(1) + '%;animation-delay:' + (i * 0.7).toFixed(1) + 's"></i>';
+    var h = '<div class="al-hero"><div class="al-halo"><svg class="al-r1" viewBox="0 0 320 320"><defs><path id="eyeCP" d="M160,160 m-146,0 a146,146 0 1,1 292,0 a146,146 0 1,1 -292,0"/></defs><circle cx="160" cy="160" r="155" fill="none" stroke="#f2c94c" stroke-opacity=".5"/><text font-size="13" font-family="AnbCinzel,Georgia,serif" font-weight="700" fill="#f2c94c" fill-opacity=".9" letter-spacing="3"><textPath href="#eyeCP">☥ SEER OF PATTERNS ✦ GUARDIAN OF THE LOCK ✦ 74 MARKETS ✦ CLOSED CANDLES ONLY ✦ </textPath></text></svg>' +
+      '<svg class="al-r2" viewBox="0 0 320 320"><circle cx="160" cy="160" r="134" fill="none" stroke="#f2c94c" stroke-opacity=".6" stroke-width="3" stroke-dasharray="2 9 30 9" stroke-linecap="round"/><circle cx="160" cy="160" r="142" fill="none" stroke="#1fe0cf" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1 5"/></svg></div>' +
+      '<div class="lx-ray"></div><div class="lx-emb">' + parts + '</div><div class="lx-floor"></div>' +
+      '<div class="al-pt"><img src="/eye-globe.jpg" alt=""><div class="al-eye"></div></div><div class="al-gz"></div>' +
+      '<div class="al-tt"><h1 style="font-size:46px;letter-spacing:7px;background:linear-gradient(180deg,#7a5514,#3d2703 58%,#66460c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(255,243,196,.65)) drop-shadow(0 0 14px rgba(120,85,15,.4))">EYE OF RA</h1><p>THE SEER · SEES ALL · LOCKS ONLY</p><div class="al-tk"><i></i><span id="eyeTk"></span></div>' +
+      '<div class="lx-pills"><span><i class="c"></i>EYE OPEN · 24/7</span><span><i class="g"></i>EVERY CANDLE CLOSE</span><span><i class="v"></i>4H + 1H + 15M</span></div></div></div>';
+    h += '<div class="al-hud"><div><b class="alj" data-cnt="' + rowsN + '">' + rowsN + '</b><span>👁 WATCHING</span></div><div><b class="alj" data-cnt="' + (F.wins || 0) + '">' + (F.wins || 0) + '</b><span>✓ WON</span></div><div><b class="alj" data-cnt="' + (F.losses || 0) + '">' + (F.losses || 0) + '</b><span>✕ LOST</span></div></div>';
     return h;
   }
-  function pickHTML() {
+function pickHTML() {
     return '<div class="eye2-tfrow">' + TFS.map(function (x) {
       var ic = x[0] === '4h' ? IC.home : IC.bars;
       return '<button type="button" class="eye2-tf' + (x[0] === '4h' ? ' tf4h' : '') + (G.tf === x[0] ? ' on' : '') + '" data-etf="' + x[0] + '"><span class="eye2-tfic">' + ic + '</span>' + x[1] + '<small>' + (x[0] === '4h' ? 'Pattern Home' : 'Closed Bars') + '</small></button>';
@@ -655,14 +653,14 @@ function resWatchHTML() {
     var r = G.res;
     var thumb = '<div class="eye2-thumb"><img class="eye2-thumbimg" src="/eye-globe.jpg" alt=""></div>';
     var levDash = '<div class="eye2-lev"><span><small>ENTRY</small><b>\u2014</b></span><span class="r"><small>STOP</small><b>\u2014</b></span><span class="g"><small>TARGET 1R</small><b>\u2014</b></span><span><small>CONF</small><b>\u2014</b></span></div>';
-    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted automatically \u00b7 AUTO-LIVE ON</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
+    if (!r) return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE\'S CURRENT GAZE</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(G.sym) + ' \u00b7 ' + esc(G.tf.toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div><div class="eye2-watchsub">Every close, hunted automatically \u00b7 AUTO-LIVE ON</div>' + levDash + '</div><div class="eye2-patbar">' + IC.check + '<span>No hunt yet \u2014 the Eye reads every close by itself</span></div></div>';
     var best = r.best, pct = best ? Math.round(best.conf.score / 3 * 100) : 0;
     var liveSig = !!(best && best.conf.pass && best.ago <= 2 && best.strength >= 0.65 && row && row.state === 'LOCKED' && row.side === best.side);   /* v2.3.81 owner Dec28: everything — fresh full-confluence pattern at high strength AND the stable lock agrees. Only then LIVE SIGNAL (same lock the server pushes). */
     var dp = r.lv ? dpFor(r.lv.entry) : 2;
     var _d = new Date(r.at), _hm = ('0' + _d.getHours()).slice(-2) + ':' + ('0' + _d.getMinutes()).slice(-2);
     var sub = best ? (pretty(best.pattern) + ' \u00b7 lock ' + (lockSt ? lockSt.toLowerCase() : 'none') + ' \u00b7 ' + _hm) : ('No pattern on the last 40 closed candles \u00b7 ' + _hm);
     var bar = best ? 'Pattern: ' + pretty(best.pattern).toUpperCase() + ' \u00b7 ' + best.ago + ' candle(s) ago' : 'No pattern \u2014 the Eye keeps watching every close';
-    return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE IS WATCHING \u00b7 1</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
+    return '<div class="eye2-card"><div class="eye2-watchhd"><img class="eye4-emblem" src="/eye4-eyeicon.jpg" alt="">' + 'THE EYE\'S CURRENT GAZE</div><div class="eye2-watchframe"><div class="eye2-watchtop">' + thumb + '<div class="eye2-watchsym">' + esc(r.sym) + ' \u00b7 ' + esc(String(r.tf).toUpperCase()) + '</div><span class="eye2-pill' + pillCls + '">' + pill + '</span></div>' +
       '<div class="eye2-watchsub">' + esc(sub) + '</div>' +
       '<div class="eye2-lev"><span><small>ENTRY</small><b>' + (r.lv ? fx(r.lv.entry, dp) : '\u2014') + '</b></span><span class="r"><small>STOP</small><b>' + (r.lv ? fx(r.lv.inv, dp) : '\u2014') + '</b></span><span class="g"><small>TARGET 1R</small><b>' + (r.lv ? fx(r.lv.tgt, dp) : '\u2014') + '</b></span><span><small>CONF</small><b>' + (best ? pct + '%' : '\u2014') + '</b></span></div></div>' +
       (liveSig ? '<div class="eye2-livesig">👁 LIVE SIGNAL · ' + (best.side > 0 ? 'BUY' : 'SELL') + ' ' + esc(r.sym) + ' ' + esc(String(r.tf).toUpperCase()) + ' — EVERYTHING AGREES · LOCKED</div>' : '') +
@@ -720,9 +718,14 @@ function candlesHTML(r) {
     var hh = Math.round(m / 60);
     return hh < 24 ? hh + 'h ago' : Math.round(hh / 24) + 'd ago';
   }
+  function gazeCardHTML() {   /* v2.3.86: the Eye's scales-equivalent — Anubis has THE SCALES OF TRUTH proof card here; the Eye shows its triple gaze with live votes for the current market */
+    var row = stableRowFor(G.sym);
+    var cell = function (lbl, tf) { var v = row && row.votes ? row.votes[tf] : null; var d = v ? (v.bias ? v.bias : (v.pass ? v.side : 0)) : 0; return '<span><small>' + lbl + '</small><b style="font-weight:400;color:' + (d ? '#2bf07a' : '#ff5a6e') + '">' + (d ? SD(d) : '—') + '</b></span>'; };
+    return '<div class="alk"><i></i>THE TRIPLE GAZE</div><div class="gt-card"><div class="hd">ONE LOCK · THREE GAZES</div><div class="sub">4H sets the direction · 1H must agree · a fresh 15m pattern must still be alive at the next close. All three — or silence. Now looking at ' + esc(G.sym) + ':</div><div class="al-lv4">' + cell('4H DIRECTION', '4h') + cell('1H AGREEMENT', '1h') + cell('15M PATTERN', '15m') + '</div></div>';
+  }
   function speaksHTML() {
-    if (!G.res || G.busy) return '';
-    var r = G.res, best = r.best;
+    if (G.busy) return '';   /* v2.3.86: hall always present like Anubis spoke — empty state included, never a missing section */
+    var r = G.res || null, best = r ? r.best : null;
     var qT, qX;
     if (best && r.signalPass) { qT = 'WHY THE EYE FIRES (THIS TIMEFRAME)'; qX = pretty(best.pattern) + ' on ' + r.sym + ' ' + String(r.tf).toUpperCase() + ' passed trend, momentum and volatility together at the close of ' + lag(best.t) + ' (Lagos). The levels are research only - the strict gate still decides any live trading.'; }
     else if (best) {
@@ -733,9 +736,11 @@ function candlesHTML(r) {
       if (best.conf.pass) miss.push('pattern is ' + best.ago + ' candles old - stale');
       qT = 'WHY THE EYE WAITS';
       qX = pretty(best.pattern) + ' is on the chart, but the ' + miss.join(' + ') + ' famil' + (miss.length === 1 ? 'y is' : 'ies are') + ' not aligned. A pattern on sight alone is a coin-flip - the Eye waits for the whole family, then speaks.';
-    } else { qT = 'THE EYE IS OPEN'; qX = 'No candlestick pattern on the last 40 closed candles of ' + r.sym + ' ' + String(r.tf).toUpperCase() + '. It keeps watching every close by itself - silence until the setup is whole.'; }
+    } else if (!r) { qT = 'THE EYE HAS NOT SPOKEN YET'; qX = 'The Eye is watching all 74 markets by itself, every candle close. The moment a market locks, its words land here — newest on top, kept in order.'; }
+    else { qT = 'THE EYE IS OPEN'; qX = 'No candlestick pattern on the last 40 closed candles of ' + r.sym + ' ' + String(r.tf).toUpperCase() + '. It keeps watching every close by itself - silence until the setup is whole.'; }
     var h = '<div class="alk"><i></i>THE HALL OF THE EYE</div><div class="as-fold">' +
       '<div class="as-hd as-ban"><div class="as-beam"></div><div class="as-halo"><i class="r2"></i><i class="r1"></i><div class="eye-medal eye-emblem">' + emblem('var(--ac)', 'var(--ac2)', 64) + '</div></div><h3 class="as-h">THE EYE SPEAKS</h3><p class="as-sub">EVERY HUNT, ON RECORD</p><span class="as-whoc">AUTO-LIVE \u00b7 CLOSED CANDLES ONLY</span><div class="as-ank"><span>\u25c6</span><span>\u2726</span><span>\u25c6</span></div></div>' +
+      '<div class="al-hud" style="margin:12px 0 4px"><div><b class="alj" data-cnt="' + ((G.uni && G.uni.total) || 74) + '">' + ((G.uni && G.uni.total) || 74) + '</b><span>MARKETS SCANNED</span></div><div><b class="alj" data-cnt="' + (G.fnds ? (G.fnds.live || 0) : 0) + '">' + (G.fnds ? (G.fnds.live || 0) : 0) + '</b><span>RUNNING FINDS</span></div><div><b>' + (G.fnds ? (G.fnds.wins || 0) : 0) + ' · ' + (G.fnds ? (G.fnds.losses || 0) : 0) + '</b><span>WON · LOST</span></div></div>' +
       '<div class="as-scr"><b>' + qT + '</b><p>\u201c' + esc(qX) + '\u201d</p></div>' +
       '<div class="as-kg"><i>\u25c6</i><div><b>THE EYE\'S ASSURANCE</b><span>Every bar judged at its close, plans sealed the instant they form, n standing beside every %. Nothing is believed until it survives triple cost.</span></div></div>';
     var seen = {}, mk = [];
@@ -745,16 +750,40 @@ function candlesHTML(r) {
     }).join('') + '</div>';
     return h + '</div>';
   }
-  function watchHTML() {   /* v2.3.85 owner Dec28: "why do I have to tap before it comes up — it should be like Anubis, why is it still manual": this board was fed by G.hist (markets HE tapped/hunted — hence ETH stuck at 20h old). Now it renders the SERVER's own stable rows for all 74 markets (state · pattern · votes · server scan time), refreshed by the 45s poll. Nothing waits for a tap; tapping a row only inspects that market. */
+    function watchHTML() {   /* v2.3.86 owner Dec28: "make the eye to have same interface with Anubis" (checked the app first) — Anubis runs ONE watching board: his found (live) · your charts · finished finds, with section headers. The Eye now does the same: 👁 EYE FOUND live finds on top, then 📷 ALL 74 server-scanned markets in Anubis row anatomy (▲BUY·SYM bold line, status chip, 👁 scanned line, ENTRY/STOP/TARGET strip on locks), then ✓ finished finds. The separate LOCKED+FORMING and AUTO-FOUND boards are retired into this one board. */
     if (!G.stable || !G.stable.rows) return '';
+    var F = G.fnds || { finds: [], live: 0, wins: 0, losses: 0 };
+    var liveF = (F.finds || []).filter(function (f) { return !f.done; });
+    var doneF = (F.finds || []).filter(function (f) { return f.done; });
     var rank = { 'LOCKED': 0, 'FORMING': 1, 'BLOCKED': 2, 'PENDING': 3 };
     var L = G.stable.rows.slice().sort(function (a, b) {
       var ra = rank[a.state] != null ? rank[a.state] : 4, rb = rank[b.state] != null ? rank[b.state] : 4;
       if (ra !== rb) return ra - rb;
       return (b.strength || 0) - (a.strength || 0);
     });
-    var h = '<div class="alk"><i></i>THE EYE IS WATCHING \u00b7 <em>' + L.length + '</em></div><div class="al-wt eye-srvRows">';
-    h += '<div class="al-sub" style="padding:2px 4px 8px">Every market below is updated by the Eye\'s own server scans \u2014 nothing here waits for you to tap. ' + (G.stable.locked ? G.stable.locked.length : 0) + ' locked \u00b7 ' + (G.stable.forming ? G.stable.forming.length : 0) + ' forming right now. Tap one only to inspect it.</div>';
+    var sec = function (t, n, c) { return '<div class="al-sec" style="--c:' + c + '"><b>' + t + '</b><span>' + n + '</span></div>'; };
+    var lv4 = function (e, s, t, conf) {
+      var dp = dpFor(e);
+      return '<div class="al-lv4"><span><small>ENTRY</small>' + fx(e, dp) + '</span><span><small>STOP</small><b style="font-weight:400;color:#ff6b7d">' + fx(s, dp) + '</b></span><span><small>TARGET 1R</small><b style="font-weight:400;color:#2bf07a">' + fx(t, dp) + '</b></span><span><small>CONF</small>' + conf + '</span></div>';
+    };
+    var findRow = function (f) {
+      var chip, cls = 'al-th';
+      if (!f.done) { chip = '<span class="al-ch al-cr2">👁 EYE FOUND · LIVE</span>'; cls += ' amb'; }
+      else if (f.res === 'TP1') { chip = '<span class="al-ch al-ct">✓ WON · TP1</span>'; cls += ' grn'; }
+      else if (f.res === 'STOPPED') { chip = '<span class="al-ch al-cx">✕ STOPPED</span>'; cls += ' off'; }
+      else { chip = '<span class="al-ch al-cw">EXPIRED</span>'; cls += ' off'; }
+      var sd = f.side > 0 ? '<b class="al-b">▲ BUY · ' + esc(f.sym) + '</b>' : f.side < 0 ? '<b class="al-s">▼ SELL · ' + esc(f.sym) + '</b>' : '<b class="al-n">' + esc(f.sym) + '</b>';
+      var h = '<div class="al-row" data-eywatch="' + esc(f.sym) + '" data-eytf="15m"><div class="' + cls + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt">' + sd + chip + '</div>' +
+        '<div class="al-sub"><i class="as-who af" style="margin:0 6px 4px 0">👁 EYE FOUND</i>' + esc(f.pattern ? pretty(f.pattern) : 'pattern') + ' · found ' + lag(f.at) + (f.done ? ' · ' + (f.res === 'TP1' ? 'TP1 ✓ ' : f.res === 'STOPPED' ? 'stopped ' : 'expired ') + lag(f.done) : '') + '</div>' +
+        '<div class="al-rd"><b>👁 Found by the Eye ' + lag(f.at) + ' · ' + eyeAgo(f.at) + '</b>' + (f.done ? 'Closed ' + lag(f.done) + ' — ' + (f.res === 'TP1' ? 'target hit.' : f.res === 'STOPPED' ? 'stop hit.' : 'ran out of time.') : 'Tracked every minute to TP1 or stop — no tap needed.') + '</div>' +
+        lv4(f.entry, f.stop, f.target, (f.confirmations || 0) + '/2');
+      if (!f.done) h += '<div class="al-act"><span class="al-call">👁 EYE FOUND IT · WATCHING TO TP1 OR STOP</span></div>';
+      return h + '</div></div>';
+    };
+    var h = '<div class="alk"><i></i>THE EYE IS WATCHING · <em>' + L.length + '</em></div><div class="al-wt eye-srvRows">';
+    h += '<div class="al-sub" style="padding:2px 4px 8px">One board, like Anubis: his finds on top, every market under his eye below — all updated by the server itself. Tap one only to inspect it.</div>';
+    if (liveF.length) h += sec('👁 EYE FOUND · LOCKS ONLY', liveF.length + ' LIVE', '#f2c94c') + liveF.map(findRow).join('');
+    h += sec('📷 ALL MARKETS', L.length + ' · SERVER-SCANNED EVERY CLOSE', '#1fe0cf');
     h += L.map(function (r) {
       var chip, thumb = 'al-th';
       if (r.state === 'LOCKED') { chip = '<span class="al-ch al-ct">LOCKED</span>'; thumb = 'al-th grn'; }
@@ -762,14 +791,23 @@ function candlesHTML(r) {
       else if (r.state === 'BLOCKED') { chip = '<span class="al-ch al-cw">BLOCKED</span>'; }
       else if (r.state === 'PENDING') { chip = '<span class="al-ch al-cw">SCANNING</span>'; }
       else { chip = '<span class="al-ch al-cw">NO LOCK</span>'; }
+      var sd = r.side > 0 ? '<b class="al-b">▲ BUY · ' + esc(r.sym) + '</b>' : r.side < 0 ? '<b class="al-s">▼ SELL · ' + esc(r.sym) + '</b>' : '<b class="al-n">' + esc(r.sym) + '</b>';
+      var ex = r.feed === 'extra' ? '<span class="al-ch al-cw">EXTRA</span>' : '';
       var at = r.scansAt && r.scansAt['15m'];
-      var sideTxt = r.side > 0 ? 'BUY \u00b7 ' : r.side < 0 ? 'SELL \u00b7 ' : '';
-      var confTxt = (r.state === 'LOCKED' || r.state === 'FORMING') ? ' \u00b7 conf ' + (r.confirmations || 0) + '/2' : '';
-      return '<div class="al-row" data-eywatch="' + esc(r.sym) + '" data-eytf="15m"><div class="' + thumb + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt"><b class="al-n">' + esc(r.sym) + (r.feed === 'extra' ? ' <span class="al-ch al-cw">EXTRA</span>' : '') + '</b>' + chip + '</div><div class="al-sub">' + esc(sideTxt + (r.pattern ? pretty(r.pattern) : 'no pattern yet')) + confTxt + ' \u00b7 ' + esc(voteTxt(r)) + ' \u00b7 scanned ' + (at ? eyeAgo(at) : 'waiting\u2026') + '</div></div></div>';
+      var why = (r.reasons && r.reasons[0]) ? String(r.reasons[0]).slice(0, 110) : '';
+      var lv = '';
+      if ((r.state === 'LOCKED' || r.state === 'FORMING') && r.close != null && r.inv != null && r.side && ((r.side > 0 && r.inv < r.close) || (r.side < 0 && r.inv > r.close))) {   /* sane geometry only — a fresh forming pattern can already have broken (inv past price); never draw ENTRY/STOP backwards */
+        var tgt = r.close + r.side * Math.abs(r.close - r.inv);
+        lv = lv4(r.close, r.inv, tgt, (r.confirmations || 0) + '/2');
+      }
+      return '<div class="al-row" data-eywatch="' + esc(r.sym) + '" data-eytf="15m"><div class="' + thumb + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt">' + sd + ex + chip + '</div>' +
+        '<div class="al-rd"><b>👁 Scanned by the Eye ' + (at ? lag(at) + ' · ' + eyeAgo(at) : 'first scan running…') + '</b>' + esc((r.pattern ? pretty(r.pattern) + ' · ' : '') + why) + '</div>' +
+        '<div class="al-sub">' + esc(voteTxt(r)) + ' · 15m scanned ' + (at ? eyeAgo(at) : 'waiting…') + '</div>' + lv + '</div></div>';
     }).join('');
+    if (doneF.length) h += sec('✓ HIS FINISHED FINDS', doneF.length + ' · LAST 24H', '#9aa3d6') + doneF.map(findRow).join('');
     return h + '</div>';
   }
-  function pctOr(v) { return v == null ? '—' : (v * 100).toFixed(2) + '%'; }
+function pctOr(v) { return v == null ? '—' : (v * 100).toFixed(2) + '%'; }
   function expOr(v) { return v == null ? '—' : (v >= 0 ? '+' : '') + (+v).toFixed(4) + 'R'; }
   function comboHTML(D) {
     var C = D && D.combo; if (!C) return '';
@@ -999,25 +1037,29 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     var el = page(); if (!el) return; css();
     if (!G.balTried) { G.balTried = 1; try { loadBal(); } catch (e) { } }
     var _sy = 0, _msy = 0, _mn = null; try { _sy = window.scrollY || 0; _mn = document.querySelector('main'); _msy = _mn ? (_mn.scrollTop || 0) : 0; } catch (e) { }
+    /* v2.3.86 owner Dec28: "make the eye to have same interface with Anubis" — page rebuilt in Anubis's exact order (checked the app first):
+       medallion hero+hud → YOUR MARKET input → verdict (stacked) → evidence → scan-board proof → triple-gaze (scales slot) → hall of words →
+       ONE watching board (found · all markets · finished) → forward tracker (win-history slot) → balance strip → market chips → how. */
     var h = heroHTML();
-    h += pickHTML() +
-      '<div class="eye2-autorow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>';   /* v2.3.78: manual HUNT banner removed — hunts fire automatically on the AUTO-LIVE cadence (busyHTML below still shows while reading) */
+    h += '<div class="alk"><i></i>YOUR MARKET</div>' + pickHTML() +
+      '<div class="eye2-autorow"><button type="button" class="eye-autoPill' + (G.auto ? ' on' : '') + '" data-eyauto="1"><i></i>' + (G.auto ? 'AUTO-LIVE ON' : 'AUTO OFF') + '</button><span id="eyeAutoStat" class="eye-autoStat"></span></div>';
     if (G.busy) h += busyHTML();
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     h += '<div class="eye2-duo">' + stableForSymHTML() + resWatchHTML() + '</div>';
-    h += checkboardHTML();
-    h += stableBoardHTML();   /* v2.3.82 owner Dec28: all-market lock board back on screen — the Eye watches 74 at once, the display must say so (hidden in the Dec27 tidy; owner saw "only btc and eth") */
-    h += findsBoardHTML();   /* v2.3.84 owner Dec28: Anubis pattern — the Eye's own auto-found board; finds appear by themselves, tracked to TP1/stop */
-    h += '<div class="eye2-strip"><span class="eye2-stripL"><span style="color:#ffcf3f;font-size:17px;font-weight:900">\u25b2</span><span><small>Account Balance</small><b id="eyeBal">' + esc(balTxt()) + '</b></span></span><span class="eye2-stripC">SENTINEL PRIME<small>TRADE \u00b7 ANALYSE \u00b7 WIN</small></span><span class="eye2-stripR">' + IC.check + '<span><small>Status</small><b>Online</b></span></span></div>';
     if (G.res && !G.busy) h += resHTML(G.res);
+    h += checkboardHTML();
+    h += gazeCardHTML();
     h += speaksHTML();
     h += watchHTML();
+    h += forwardBoardHTML();   /* mounted at last — defined and loaded since v2.3.75 but never rendered; takes Anubis's win-history slot */
+    h += '<div class="eye2-strip"><span class="eye2-stripL"><span style="color:#ffcf3f;font-size:17px;font-weight:900">\u25b2</span><span><small>Account Balance</small><b id="eyeBal">' + esc(balTxt()) + '</b></span></span><span class="eye2-stripC">SENTINEL PRIME<small>TRADE \u00b7 ANALYSE \u00b7 WIN</small></span><span class="eye2-stripR">' + IC.check + '<span><small>Status</small><b>Online</b></span></span></div>';
     h += allMarketsHTML();   /* v2.3.82 owner Dec28: every watched market as tappable chips (app markets + extra feed) — display matches the watch */
     h += howHTML(); // discipline notes last
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
     if (sel && G.uni && symList().indexOf(G.sym) < 0) G.sym = sel.value;
     updAutoStat();
+    updTicker();   /* v2.3.86: refill hero ticker pill on every render (innerHTML rebuild wipes it) */
     eyeCountUp(el);
     try { if (_sy && window.scrollTo) window.scrollTo(0, _sy); if (_mn && _msy && _mn.scrollTop !== _msy) _mn.scrollTop = _msy; } catch (e) { }
   }
