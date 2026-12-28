@@ -1,0 +1,14 @@
+.git
+# NEVER ship local builder memory / secrets into an image
+BUILDER_MEMORY.md
+.env
+.env.*
+*.pem
+*.key
+tools/
+prime/
+node_modules/
+backups/
+src/public/eye4-*.jpg
+sentinel-prime-recovery-*.js
+*.log
