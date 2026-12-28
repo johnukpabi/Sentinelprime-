@@ -1,4 +1,4 @@
-/* v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.84 EYE AUTO-FOUND board (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs that pattern): server tracker creates a tracked find the moment a market LOCKS, board shows LIVE/WON/STOPPED with entry·stop·target, no tapping. — below: v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -505,7 +505,7 @@
     if (anchor && anchor.parentNode === m && e.nextSibling !== anchor.nextSibling) m.insertBefore(e, anchor.nextSibling);
     else if (!anchor && e.parentNode !== m) m.insertBefore(e, m.firstChild);
   }
-  function openEye() { css(); try { document.body.classList.add('eye4gold'); } catch (e) { } var _epg = page(); try { if (_epg) { _epg.style.backgroundImage = 'url(/eye4-bg.jpg)'; _epg.style.backgroundSize = '100% 100%'; _epg.style.backgroundColor = '#caa53d'; } var _mng = document.querySelector('main'); if (_mng) { _mng.style.backgroundImage = 'url(/eye4-bg.jpg)'; _mng.style.backgroundSize = '100% 100%'; _mng.style.backgroundColor = '#caa53d'; } } catch (e) { } render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadForward(); if (window.EYECORE && G.auto) hunt(true); }   /* v2.3.76 owner 27 Dec: like Anubis on open (loadWatch(true)) — opening the Eye always scans fresh when AUTO-LIVE is on, no 10-minute wait */
+  function openEye() { css(); try { document.body.classList.add('eye4gold'); } catch (e) { } var _epg = page(); try { if (_epg) { _epg.style.backgroundImage = 'url(/eye4-bg.jpg)'; _epg.style.backgroundSize = '100% 100%'; _epg.style.backgroundColor = '#caa53d'; } var _mng = document.querySelector('main'); if (_mng) { _mng.style.backgroundImage = 'url(/eye4-bg.jpg)'; _mng.style.backgroundSize = '100% 100%'; _mng.style.backgroundColor = '#caa53d'; } } catch (e) { } render(); if (typeof window.setTab === 'function') window.setTab('eye'); loadUni(); loadStable(); loadFinds(); loadForward(); if (window.EYECORE && G.auto) hunt(true); }   /* v2.3.76 owner 27 Dec: like Anubis on open (loadWatch(true)) — opening the Eye always scans fresh when AUTO-LIVE is on, no 10-minute wait */
 
   /* ── the live hunt ── */
   function atr14(bars) {
@@ -909,6 +909,29 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     try { var w = window.MECT && window.MECT.balance != null ? window.MECT.balance : (window.OW && window.OW.ct && window.OW.ct.balance != null ? window.OW.ct.balance : null); if (w != null) { show(w); return; } } catch (e) { }
     fetch('api/me/ctrader/status', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ct && j.ct.balance != null) show(j.ct.balance); }).catch(function () { });
   }
+  function loadFinds() {   /* v2.3.84: the Eye's own auto-found board (Anubis pattern) — server tracker, no tapping */
+    if (G.fndsBusy) return;
+    G.fndsBusy = true;
+    fetch('api/eye/finds?limit=30', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.finds) { G.fnds = j; G.fndsAt = Date.now(); if (curTab() === 'eye' && !document.hidden) render(); }
+    }).catch(function () { }).finally(function () { G.fndsBusy = false; });
+  }
+  function findsBoardHTML() {
+    var F = G.fnds;
+    var h = '<div class="alk"><i></i>EYE AUTO-FOUND · <em>' + (F ? (F.live || 0) : 0) + ' LIVE</em></div><div class="gt-card eye-stBoard"><div class="hd">THE EYE FINDS BY ITSELF</div>';
+    if (!F) return h + '<div class="sub">Reading the Eye\'s own finds…</div></div>';
+    h += '<div class="sub">Like Anubis: the Eye hunts all ' + (F.total != null ? '74' : '') + ' markets by itself — when a pattern locks, the find lands here with entry, stop and target, and the Eye tracks it to TP1 or stop. ' + (F.wins || 0) + ' won · ' + (F.losses || 0) + ' stopped so far.</div>';
+    var list = F.finds || [];
+    if (!list.length) h += '<div class="sub" style="margin-top:8px">No find yet this session — the Eye is scanning closed candles right now. The first lock appears here automatically; you do not need to tap anything.</div>';
+    h += list.map(function (f) {
+      var dp = dpFor(f.entry);
+      var st = f.done ? (f.res === 'TP1' ? '<span class="al-ch al-ct">WON · TP1</span>' : f.res === 'STOPPED' ? '<span class="al-ch al-cw">STOPPED</span>' : '<span class="al-ch al-cw">EXPIRED</span>') : '<span class="al-ch al-cr2">LIVE</span>';
+      var doneTxt = f.done ? ' · ' + lag(f.done) : '';
+      return '<div class="eye-ck" style="margin-top:6px"><div><b>' + esc(f.sym) + ' ' + (f.side > 0 ? 'BUY' : 'SELL') + ' · ' + esc(f.pattern ? pretty(f.pattern) : 'pattern') + '</b><span>found ' + lag(f.at) + ' · ' + eyeAgo(f.at) + doneTxt + '</span></div><span style="display:flex;gap:4px;align-items:center">' + st + '</span>' +
+        '<div class="al-lv4"><span><small>ENTRY</small>' + fx(f.entry, dp) + '</span><span><small>STOP</small>' + fx(f.stop, dp) + '</span><span><small>TARGET 1R</small>' + fx(f.target, dp) + '</span><span><small>CONF</small>' + (f.confirmations || 0) + '/2</span></div></div>';
+    }).join('');
+    return h + '</div>';
+  }
   function loadForward() {
     if (G.fwdBusy) return;
     G.fwdBusy = true;
@@ -981,6 +1004,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     h += '<div class="eye2-duo">' + stableForSymHTML() + resWatchHTML() + '</div>';
     h += checkboardHTML();
     h += stableBoardHTML();   /* v2.3.82 owner Dec28: all-market lock board back on screen — the Eye watches 74 at once, the display must say so (hidden in the Dec27 tidy; owner saw "only btc and eth") */
+    h += findsBoardHTML();   /* v2.3.84 owner Dec28: Anubis pattern — the Eye's own auto-found board; finds appear by themselves, tracked to TP1/stop */
     h += '<div class="eye2-strip"><span class="eye2-stripL"><span style="color:#ffcf3f;font-size:17px;font-weight:900">\u25b2</span><span><small>Account Balance</small><b id="eyeBal">' + esc(balTxt()) + '</b></span></span><span class="eye2-stripC">SENTINEL PRIME<small>TRADE \u00b7 ANALYSE \u00b7 WIN</small></span><span class="eye2-stripR">' + IC.check + '<span><small>Status</small><b>Online</b></span></span></div>';
     if (G.res && !G.busy) h += resHTML(G.res);
     h += speaksHTML();
@@ -1036,7 +1060,7 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     else t = 'AUTO-LIVE - starting...';
     if (el.textContent !== t) el.textContent = t;
   }
-  function tick() { try { try { var _isEye = curTab() === 'eye'; document.body.classList.toggle('eye4gold', _isEye); var _mn = document.querySelector('main'); if (_mn) { _mn.style.backgroundImage = _isEye ? 'url(/eye4-bg.jpg)' : ''; _mn.style.backgroundSize = _isEye ? '100% 100%' : ''; _mn.style.backgroundColor = _isEye ? '#caa53d' : ''; } var _ep = document.getElementById('eyePage'); if (_ep && _isEye) { _ep.style.backgroundImage = 'url(/eye4-bg.jpg)'; _ep.style.backgroundSize = '100% 100%'; _ep.style.backgroundColor = '#caa53d'; } } catch (e) { } if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (G.auto && window.EYECORE && !document.hidden && autoDue()) { hunt(true); }   /* v2.3.76: background scans keep running on every tab when due, like Anubis watch polling — not just once at load */ } catch (e) { console.error('[eyeofra]', e); } }
+  function tick() { try { try { var _isEye = curTab() === 'eye'; document.body.classList.toggle('eye4gold', _isEye); var _mn = document.querySelector('main'); if (_mn) { _mn.style.backgroundImage = _isEye ? 'url(/eye4-bg.jpg)' : ''; _mn.style.backgroundSize = _isEye ? '100% 100%' : ''; _mn.style.backgroundColor = _isEye ? '#caa53d' : ''; } var _ep = document.getElementById('eyePage'); if (_ep && _isEye) { _ep.style.backgroundImage = 'url(/eye4-bg.jpg)'; _ep.style.backgroundSize = '100% 100%'; _ep.style.backgroundColor = '#caa53d'; } } catch (e) { } if (!canEye()) return; var ok = css(); home(); page(); if (curTab() === 'eye') { var e = document.getElementById('eyePage'); if (e && (!ok || !e.innerHTML)) render(); if (!document.hidden && window.EYECORE && autoDue()) { hunt(true); return; } updAutoStat(); updTicker(); if (!G.uni && !G.uniBusy) loadUni(); if (Date.now() - (G.stableAt || 0) > 45000) loadStable(); if (Date.now() - (G.fndsAt || 0) > 45000) loadFinds(); if (Date.now() - (G.fwdAt || 0) > 60000) loadForward(); } else if (G.auto && window.EYECORE && !document.hidden && autoDue()) { hunt(true); }   /* v2.3.76: background scans keep running on every tab when due, like Anubis watch polling — not just once at load */ } catch (e) { console.error('[eyeofra]', e); } }
   setTimeout(tick, 700); setInterval(tick, 2500);
   document.addEventListener('visibilitychange', function () { try { if (!document.hidden && G.auto && window.EYECORE && curTab() === 'eye' && !G.busy) hunt(true); } catch (e) { } });   /* v2.3.76: coming back to the app with the Eye open scans fresh at once, like Anubis loadWatch(true) on visible */
 })();

@@ -222,6 +222,7 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
     return {
       ...base, state: forming ? 'FORMING' : 'NONE', side: side || r15.side || 0,
       pattern: entry ? entry.pattern : (r15.pattern || ''), patT: entry ? entry.patT : r15.patT,
+      close: r15.close, inv: entry ? invOf(side, entry.patHigh, entry.patLow) : null,
       ago: r15.ago, strength: r15.strength || 0, score: r15.score || 0,
       confirmations: obs && obs.side === side ? Object.keys(obs.bars).length : 0,
       reasons: missing.slice(0, 3),
@@ -266,6 +267,48 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
   const watchTimer = setInterval(watchLocked, 60e3);
   if (watchTimer.unref) watchTimer.unref();
 
+  /* ── v2.3.84 AUTO-FIND tracker (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs
+     that pattern). Anubis runs server-side: huntSweep fires a find the moment a setup completes, then a tracker
+     every 20s follows price to TP1/SL/outcome and the find lives on its board until done. The Eye's server
+     sweeps already scanned all 74 markets, but a LOCKED only flashed in a tap-to-open board and died with the
+     next rescan. Now every LOCKED creates a persistent TRACKED find (entry/stop/target from the pattern's own
+     geometry) that the tracker follows every 60s — TP1, stopped-out, or 24h timeout — exactly the Anubis
+     found()+tracker pattern, computed from live closes already in memory (no extra fetches). */
+  const FINDS = [];   /* in-memory, session-lifetime (create() destructures its options — no opts object) */
+  function trackFinds() {
+    const now = Date.now();
+    for (const f of FINDS) {
+      if (f.done) continue;
+      const st = state.rowOf(f.sym), ls = st && st.lastScan;
+      if (!ls || ls.close == null) continue;
+      const px = ls.close;
+      if (f.target != null && ((f.side > 0 && px >= f.target) || (f.side < 0 && px <= f.target))) { f.done = now; f.res = 'TP1'; f.donePx = px; continue; }
+      if (f.stop != null && ((f.side > 0 && px <= f.stop) || (f.side < 0 && px >= f.stop))) { f.done = now; f.res = 'STOPPED'; f.donePx = px; continue; }
+      if (now - f.at > 24 * 3600e3) { f.done = now; f.res = 'EXPIRED'; f.donePx = px; }
+    }
+    /* trim like Anubis: keep live finds + newest 12 done finds within 24h */
+    const keep = new Set(FINDS.filter(f => !f.done).map(f => f.id));
+    FINDS.filter(f => f.done && Date.now() - f.done < 24 * 3600e3).slice(0, 12).forEach(f => keep.add(f.id));
+    for (let i = FINDS.length - 1; i >= 0; i--) if (!keep.has(FINDS[i].id)) FINDS.splice(i, 1);
+  }
+  function watcherFinds() {
+    const now = Date.now();
+    const L = state.locked.rows || [];
+    for (const r of L) {
+      if (!r.sym || !r.side) continue;
+      if (FINDS.some(f => !f.done && f.sym === r.sym)) continue;   /* one live find per market — Anubis's foundLive guard */
+      const risk = r.inv != null ? Math.abs(r.close - r.inv) : 0;
+      FINDS.unshift({ id: String(now) + r.sym, sym: r.sym, feed: r.feed || 'app', side: r.side, pattern: r.pattern, patT: r.patT,
+        at: now, ago: r.ago, strength: r.strength, confirmations: r.confirmations,
+        entry: r.close, stop: r.inv, target: (r.inv != null && risk > 0) ? r.close + r.side * risk : null,
+        votes: r.votes || null, src: 'server-lock' });
+      if (FINDS.length > 200) FINDS.length = 200;
+    }
+    trackFinds();
+  }
+  const findTimer = setInterval(() => { try { watcherFinds(); } catch (e) {} }, 60000);   /* Anubis tracks every 20s; Eye closes are 15m+ so 60s is plenty */
+  if (findTimer.unref) findTimer.unref();
+
   return {
     universe() { return { uni: UNI, total: UNI.length, app: appUni.length, extra: exUni.length, at: Date.now() }; },
     async detail(sym, tf) {
@@ -290,6 +333,15 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
       return { tf, at: st.at || null, scanning: !!st.scanning, scanned: st.rows.length, total: UNI.length, hits, rows: st.rows };
     },
     getStable,
+    getFinds(limit) {
+      trackFinds();
+      const L = FINDS.slice(0, Math.min(Math.max(limit || 30, 1), 100));
+      return { at: Date.now(), finds: L, total: FINDS.length,
+        live: FINDS.filter(f => !f.done).length,
+        wins: FINDS.filter(f => f.res === 'TP1').length,
+        losses: FINDS.filter(f => f.res === 'STOPPED').length,
+        rules: { stable: '4H+1H+15m agree · fresh strong 15m pattern · same pattern bar still alive at a later close' } };
+    },
   };
 }
 module.exports = { create, EXTRA };
