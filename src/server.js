@@ -1610,6 +1610,7 @@ function lockGate(req, res, url) {      // returns true when the request was ans
     return false;
   }
   if (url.pathname.startsWith('/api/owner/') && req.method === 'POST') return false;   /* v2.1.35: /api/owner/* validates body.key itself & sets sfx_own */
+  if (url.pathname === '/api/hello' && req.method === 'POST') return false;   /* v2.3.80 owner Dec28: hello validates body.okey itself — it must reach the handler after a deploy wipe or the owner's phone can never re-enrol/re-register its alerts (notifications dead until manual password login) */
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/gs/api/')) { send(res, 401, { error: 'locked', locked: true }); return true; }
   const why = (cookieOf(req, MEM_COOKIE) && !cookieOf(req, ACC_COOKIE) ? (MB.whyInvalid(cookieOf(req, MEM_COOKIE)) || '') : ACC.whyInvalid(cookieOf(req, ACC_COOKIE))).replace(/[<>&"]/g, '');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, must-revalidate', 'X-Lock-Page': '1' }); res.end(LOCK_PAGE2.replace('%%WHY%%', why)); return true;
@@ -3468,9 +3469,11 @@ const server = http.createServer(async (req, res) => {
         let isOwner = false;
         if (body.okey) {   // the owner's phone quietly re-registers for owner alerts (server updates wipe the list)
           const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim(), t = tries[ip] = tries[ip] && Date.now() - tries[ip].at < 15 * 60e3 ? tries[ip] : { n: 0, at: Date.now() };
-          if (t.n < 8 && ownerOk(body.okey) && odevOk(req)) { isOwner = true; owner.topic = ownerTopic(body.okey); body.owner = true; if (typeof body.endpoint === 'string' && /^https:\/\//.test(body.endpoint) && !owner.endpoints.includes(body.endpoint)) { owner.endpoints.push(body.endpoint); owner.endpoints = owner.endpoints.slice(-10); }
-            /* A hello keeps alerts alive only after the device has already been cryptographically enrolled. */
-          } else if (t.n < 8 && ownerOk(body.okey)) { body.owner = false; ownerTried(body.did, req, 'app'); try { res.setHeader('Set-Cookie', `${LOCK_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`); } catch (e) { } }
+          const okKey = ownerOk(body.okey), enrolled = okKey && !odevOk(req) && redeemOwnerEnroll(req, body.did);   /* v2.3.80 owner Dec28: on a fresh/wiped server (odevSet=0) the owner's own phone re-enrols itself with its saved key — the same first-device bootstrap as explicit login — instead of dead-ending at ODEV_NO, clearing its saved key and losing alerts after every deploy */
+          if (t.n < 8 && okKey && (odevOk(req) || enrolled)) { isOwner = true; owner.topic = ownerTopic(body.okey); body.owner = true; if (enrolled) { try { res.setHeader('Set-Cookie', [odevCk(ownDid(body.did)), `${LOCK_COOKIE}=${encodeURIComponent(String(body.okey).trim().toUpperCase())}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`, oenrollClear()]); } catch (e) { } }
+            if (typeof body.endpoint === 'string' && /^https:\/\//.test(body.endpoint) && !owner.endpoints.includes(body.endpoint)) { owner.endpoints.push(body.endpoint); owner.endpoints = owner.endpoints.slice(-10); }
+            /* A hello keeps alerts alive only after the device has already been cryptographically enrolled (or just re-enrolled above on a fresh server). */
+          } else if (t.n < 8 && okKey) { body.owner = false; ownerTried(body.did, req, 'app'); try { res.setHeader('Set-Cookie', `${LOCK_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`); } catch (e) { } }
           else { t.n++; body.owner = false; }
         } else body.owner = false;
         if (isOwner && typeof body.ctBk === 'string') CT.restore(body.ctBk, body.okey);
