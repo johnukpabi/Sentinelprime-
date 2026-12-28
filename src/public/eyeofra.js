@@ -1,4 +1,4 @@
-/* v2.3.84 EYE AUTO-FOUND board (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs that pattern): server tracker creates a tracked find the moment a market LOCKS, board shows LIVE/WON/STOPPED with entry·stop·target, no tapping. — below: v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
+/* v2.3.85 FULLY-AUTOMATIC DISPLAY (owner Dec28: "why do I have to tap before it comes up — it should be like Anubis, why is it still manual"): the WATCHING board now renders the server's own stable rows for ALL 74 markets (never tap-history), and the hero lock card auto-follows the best LOCKED/FORMING market. Taps only inspect; nothing populates by tap anymore. Below: v2.3.84 EYE AUTO-FOUND board (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs that pattern): server tracker creates a tracked find the moment a market LOCKS, board shows LIVE/WON/STOPPED with entry·stop·target, no tapping. — below: v2.3.75 EYE OF RA — forward tracker LIVE in app (owner Dec27: remove from research, goes live; check app first always) + v2.3.71 base - tidy one-flow layout on the Anubis alive interface, better: halo hero + ticker + HUD, Eye-speaks hall, watching rows, candlestick evidence strip (owner Dec27: subscribers password loop fixed server-side; Eye runs automatically; interface rebuilt premium, no emoji) — unique in-app page (research only): Eye's own Wedjat sun-disc identity inside the app furniture (navy cards · cyan/amber · mono numbers), richer than Anubis — live hunt + combined BTC proof (perfect-after-triple, sequential desk, family meters).
    Live hunt: closed candles from /api/market → 21 named patterns (eyeofra-core.js) × one-per-family
    confluence (trend · momentum · volatility · ADX regime). Proof: candle-by-candle backtest sheet
    (eyeofra-data.js, from tools/eyeofra-backtest.js). Research only — liveDeploymentAllowed=false. */
@@ -745,34 +745,27 @@ function candlesHTML(r) {
     }).join('') + '</div>';
     return h + '</div>';
   }
-  function watchHTML() {
-    if (!G.hist.length) return '';
-    var seen = {}, L = [];
-    G.hist.forEach(function (x) { if (!seen[x.sym]) { seen[x.sym] = 1; L.push(x); } });
-    L = L.slice(0, 5);
-    var h = '<div class="alk"><i></i>THE EYE IS WATCHING \u00b7 <em>' + L.length + '</em></div><div class="al-wt">';
-    h += L.map(function (x) {
-      var st = stableRowFor(x.sym), chip, thumb;
-      if (st && st.state === 'LOCKED') { chip = '<span class="al-ch al-ct">LOCKED</span>'; thumb = 'al-th grn'; }
-      else if (st && st.state === 'FORMING') { chip = '<span class="al-ch al-cr2">FORMING</span>'; thumb = 'al-th amb'; }
-      else if (st && st.state === 'BLOCKED') { chip = '<span class="al-ch al-cw">BLOCKED</span>'; thumb = 'al-th'; }
-      else if (st && st.state === 'PENDING') { chip = '<span class="al-ch al-cw">SCANNING</span>'; thumb = 'al-th'; }
-      else if (st) { chip = '<span class="al-ch al-cw">NO LOCK</span>'; thumb = 'al-th'; }
-      else {
-        var sig = x.verdict === 'SIGNAL', wait = x.verdict === 'WAIT';
-        chip = sig ? '<span class="al-ch al-ct">EYE SIGNAL</span>' : wait ? '<span class="al-ch al-cr2">WAIT</span>' : '<span class="al-ch al-cw">WATCHING</span>';
-        thumb = 'al-th' + (sig ? ' grn' : wait ? ' amb' : '');
-      }
-      var cur = !!(G.res && G.res.sym === x.sym && G.res.tf === x.tf && !G.busy);
-      var lv = '';
-      if (cur && G.res.lv) {
-        var dp = dpFor(G.res.lv.entry);
-        var confV = '-';
-        if (G.res.best) confV = G.res.best.conf.pass ? (G.res.signalPass ? Math.round(G.res.best.conf.score / 3 * 100) + '%' : 'STALE') : Math.round(G.res.best.conf.score / 3 * 100) + '%';
-        lv = '<div class="al-lv4"><span><small>ENTRY</small>' + fx(G.res.lv.entry, dp) + '</span><span><small>STOP</small>' + fx(G.res.lv.inv, dp) + '</span><span><small>TARGET 1R</small>' + fx(G.res.lv.tgt, dp) + '</span><span><small>CONF</small>' + confV + '</span></div>';
-      }
-      var lockTxt = st ? ' \u00b7 lock ' + st.state.toLowerCase() : '';
-      return '<div class="al-row" data-eywatch="' + esc(x.sym) + '" data-eytf="' + esc(x.tf || '') + '"><div class="' + thumb + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt"><b class="al-n">' + esc(x.sym) + ' \u00b7 ' + esc(String(x.tf || '').toUpperCase()) + '</b>' + chip + '</div><div class="al-sub">' + esc(x.pattern ? pretty(x.pattern) : 'no pattern') + lockTxt + ' \u00b7 hunted ' + lag(x.at) + ' \u00b7 ' + eyeAgo(x.at) + '</div>' + lv + '</div></div>';
+  function watchHTML() {   /* v2.3.85 owner Dec28: "why do I have to tap before it comes up — it should be like Anubis, why is it still manual": this board was fed by G.hist (markets HE tapped/hunted — hence ETH stuck at 20h old). Now it renders the SERVER's own stable rows for all 74 markets (state · pattern · votes · server scan time), refreshed by the 45s poll. Nothing waits for a tap; tapping a row only inspects that market. */
+    if (!G.stable || !G.stable.rows) return '';
+    var rank = { 'LOCKED': 0, 'FORMING': 1, 'BLOCKED': 2, 'PENDING': 3 };
+    var L = G.stable.rows.slice().sort(function (a, b) {
+      var ra = rank[a.state] != null ? rank[a.state] : 4, rb = rank[b.state] != null ? rank[b.state] : 4;
+      if (ra !== rb) return ra - rb;
+      return (b.strength || 0) - (a.strength || 0);
+    });
+    var h = '<div class="alk"><i></i>THE EYE IS WATCHING \u00b7 <em>' + L.length + '</em></div><div class="al-wt eye-srvRows">';
+    h += '<div class="al-sub" style="padding:2px 4px 8px">Every market below is updated by the Eye\'s own server scans \u2014 nothing here waits for you to tap. ' + (G.stable.locked ? G.stable.locked.length : 0) + ' locked \u00b7 ' + (G.stable.forming ? G.stable.forming.length : 0) + ' forming right now. Tap one only to inspect it.</div>';
+    h += L.map(function (r) {
+      var chip, thumb = 'al-th';
+      if (r.state === 'LOCKED') { chip = '<span class="al-ch al-ct">LOCKED</span>'; thumb = 'al-th grn'; }
+      else if (r.state === 'FORMING') { chip = '<span class="al-ch al-cr2">FORMING</span>'; thumb = 'al-th amb'; }
+      else if (r.state === 'BLOCKED') { chip = '<span class="al-ch al-cw">BLOCKED</span>'; }
+      else if (r.state === 'PENDING') { chip = '<span class="al-ch al-cw">SCANNING</span>'; }
+      else { chip = '<span class="al-ch al-cw">NO LOCK</span>'; }
+      var at = r.scansAt && r.scansAt['15m'];
+      var sideTxt = r.side > 0 ? 'BUY \u00b7 ' : r.side < 0 ? 'SELL \u00b7 ' : '';
+      var confTxt = (r.state === 'LOCKED' || r.state === 'FORMING') ? ' \u00b7 conf ' + (r.confirmations || 0) + '/2' : '';
+      return '<div class="al-row" data-eywatch="' + esc(r.sym) + '" data-eytf="15m"><div class="' + thumb + '"><img src="holo-orb-g.jpg" alt="" loading="lazy"></div><div><div class="al-rt"><b class="al-n">' + esc(r.sym) + (r.feed === 'extra' ? ' <span class="al-ch al-cw">EXTRA</span>' : '') + '</b>' + chip + '</div><div class="al-sub">' + esc(sideTxt + (r.pattern ? pretty(r.pattern) : 'no pattern yet')) + confTxt + ' \u00b7 ' + esc(voteTxt(r)) + ' \u00b7 scanned ' + (at ? eyeAgo(at) : 'waiting\u2026') + '</div></div></div>';
     }).join('');
     return h + '</div>';
   }
@@ -855,7 +848,17 @@ function candlesHTML(r) {
     if (G.stableBusy) return;
     G.stableBusy = true;
     fetch('api/eye/stable', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.rows) { G.stable = j; G.stableAt = Date.now(); if (curTab() === 'eye' && !document.hidden) render(); }
+      if (j && j.rows) { G.stable = j; G.stableAt = Date.now();
+        /* v2.3.85: hero follows the server by itself — if the shown market has nothing (missing/PENDING/NO LOCK without a pattern) */
+        /* and some other market is LOCKED (else FORMING), the Eye switches to it with no tap. A market the owner just tapped */
+        /* to inspect (userPickAt < 2m) or one holding a real state is never overridden. */
+        var cur = stableRowFor(G.sym);
+        var interesting = cur && (cur.state === 'LOCKED' || cur.state === 'FORMING' || cur.state === 'BLOCKED');   /* a NONE row can still carry a weak/stale pattern field — that is still "nothing", so the hero follows the server */
+        if (!interesting && Date.now() - (G.userPickAt || 0) > 120000) {
+          var top = (j.locked && j.locked[0]) || (j.forming && j.forming[0]) || null;
+          if (top && top.sym !== G.sym) { G.sym = top.sym; try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } }
+        }
+        if (curTab() === 'eye' && !document.hidden) render(); }
     }).catch(function () { }).finally(function () { G.stableBusy = false; });
   }
   function stableRowFor(sym) {
@@ -1025,18 +1028,18 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
       var go = ev.target.closest && ev.target.closest('[data-eyego]');
       if (go) { hunt(); return; }
       var wt = ev.target.closest && ev.target.closest('[data-eywatch]');
-      if (wt) { G.sym = wt.getAttribute('data-eywatch'); var wtf = wt.getAttribute('data-eytf'); if (wtf && TFS.some(function (x) { return x[0] === wtf; })) G.tf = wtf; try { localStorage.setItem('eyeofra.sym', G.sym); localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
+      if (wt) { G.sym = wt.getAttribute('data-eywatch'); G.userPickAt = Date.now(); var wtf = wt.getAttribute('data-eytf'); if (wtf && TFS.some(function (x) { return x[0] === wtf; })) G.tf = wtf; try { localStorage.setItem('eyeofra.sym', G.sym); localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var au = ev.target.closest && ev.target.closest('[data-eyauto]');
       if (au) { G.auto = !G.auto; try { localStorage.setItem('eyeofra.auto', G.auto ? '1' : '0'); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var tfb = ev.target.closest && ev.target.closest('[data-etf]');
       if (tfb) { G.tf = tfb.getAttribute('data-etf'); try { localStorage.setItem('eyeofra.tf', G.tf); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var syb = ev.target.closest && ev.target.closest('[data-eysym]');
-      if (syb) { G.sym = syb.getAttribute('data-eysym'); try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
+      if (syb) { G.sym = syb.getAttribute('data-eysym'); G.userPickAt = Date.now(); try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } render(); if (G.auto && window.EYECORE) hunt(true); return; }
       var thb = ev.target.closest && ev.target.closest('[data-eth]');
       if (thb) { try { localStorage.setItem('eyeofra.theme', thb.getAttribute('data-eth')); } catch (e) { } paint(el); paint(document.getElementById('eyeOrb')); render(); }
     });
     el.addEventListener('change', function (ev) {
-      if (ev.target && ev.target.id === 'eyeSym') { G.sym = ev.target.value; try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } if (G.auto && window.EYECORE) hunt(true); }
+      if (ev.target && ev.target.id === 'eyeSym') { G.sym = ev.target.value; G.userPickAt = Date.now(); try { localStorage.setItem('eyeofra.sym', G.sym); } catch (e) { } if (G.auto && window.EYECORE) hunt(true); }
     });
   }
 

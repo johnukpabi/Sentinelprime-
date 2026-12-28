@@ -1,5 +1,5 @@
 // SENTINEL FX PRIME service worker: app-shell cache + signal push notifications.
-const CACHE = 'sentinel-fxprime-v2-2-9';   /* v2.3.84: fresh app shell so the Eye auto-find board (Anubis pattern) reaches phones at once */
+const CACHE = 'sentinel-fxprime-v2-2-10';   /* v2.3.85: fresh app shell so the fully-automatic Eye display (server-fed boards, no tap-to-populate) reaches phones at once */
 const SHELL = ['/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 /* v2.2.04: the Christmas dresser must never be frozen by this cache */
 const NEVER_CACHE = /\/(?:dress|xmas|reviews|mp|lotpro|goat)\.js/i;
