@@ -54,7 +54,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LOCK_LIFE = 6 * 3600e3;   /* a locked 15m setup lives at most 6h */
 
 function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null, onLocked = null, log = () => {} } = {}) {
-  const appUni = MARKETS.map(m => ({ sym: m.sym, name: m.name || m.sym, cls: m.cls || '', feed: 'app' }));
+  /* v2.3.87 owner Dec28: "Remove synthetics from eye" — the 18 Deriv synthetics (cls 'synthetic': Volatility family, Boom, Crash, Jump, Step)
+     stay on the trading desk but the Eye never scans, locks or lists them. Universe 74 -> 56. */
+  const isSynth = m => (m && m.cls === 'synthetic') || /^(V\d|BOOM|CRASH|JUMP|STEP)/.test((m && m.sym) || '');
+  const appUni = MARKETS.filter(m => !isSynth(m)).map(m => ({ sym: m.sym, name: m.name || m.sym, cls: m.cls || '', feed: 'app' }));
   const exUni = EXTRA.filter(e => !BY[e.sym]).map(e => ({ sym: e.sym, name: e.name, cls: e.cls, feed: 'extra' }));
   const UNI = appUni.concat(exUni);
   const yCache = {};   /* sym|tf -> {at, rows} closed bars only */
@@ -270,7 +273,7 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
   /* ── v2.3.84 AUTO-FIND tracker (owner Dec28: learn how Anubis scans and automatically finds — the Eye needs
      that pattern). Anubis runs server-side: huntSweep fires a find the moment a setup completes, then a tracker
      every 20s follows price to TP1/SL/outcome and the find lives on its board until done. The Eye's server
-     sweeps already scanned all 74 markets, but a LOCKED only flashed in a tap-to-open board and died with the
+     sweeps already scanned every market, but a LOCKED only flashed in a tap-to-open board and died with the
      next rescan. Now every LOCKED creates a persistent TRACKED find (entry/stop/target from the pattern's own
      geometry) that the tracker follows every 60s — TP1, stopped-out, or 24h timeout — exactly the Anubis
      found()+tracker pattern, computed from live closes already in memory (no extra fetches). */
