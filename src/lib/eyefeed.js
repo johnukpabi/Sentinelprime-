@@ -167,6 +167,10 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
       return { ...base, state: 'PENDING', side: 0, reasons: ['waiting for ' + miss.join(' · ')] };
     }
     const now = Date.now();
+    /* v2.3.88 owner Dec28 "do the best": Eye session gate — same protection Anubis has, window sized for the Eye:
+       8:00–22:00 Lagos (London open → New York close, covers both DST seasons; dead Asia hours excluded).
+       Outside: no new FORMING/LOCKED and no finds/pushes; a lock already earned keeps holding to invalidation/expiry. */
+    const inSes = (((new Date(now).getUTCHours() + 1) % 24) >= 8) && (((new Date(now).getUTCHours() + 1) % 24) < 22);
     const invOf = (side, hi, lo) => side > 0 ? lo : hi;
     const broken = (side, hi, lo, px) => side > 0 ? (lo != null && px < lo) : (hi != null && px > hi);
     let obs = stableObs[u.sym] || null;
@@ -196,7 +200,7 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
     /* confirmation: the SAME setup (same pattern bar) still alive on a later 15m close */
     const continuing = !!(obs && entry && obs.patT === entry.patT && side === obs.side && aligned && confirm1h && !oppositeFresh);
 
-    if (candidate || continuing) {
+    if ((candidate || continuing) && inSes) {   /* v2.3.88: session gate — no new locks in dead hours */
       if (!obs || obs.side !== side || obs.patT !== entry.patT) {
         obs = stableObs[u.sym] = { side, patT: entry.patT, pattern: entry.pattern, firstAt: now, lockedAt: 0, expiresAt: now + LOCK_LIFE, bars: {}, patHigh: entry.patHigh, patLow: entry.patLow };
       }
@@ -223,12 +227,12 @@ function create({ MARKETS = [], BY = {}, wsCandles = null, payloadCandles = null
 
     const forming = side !== 0 && r1.bias === side && !!entry && entry.strength >= 0.65;
     return {
-      ...base, state: forming ? 'FORMING' : 'NONE', side: side || r15.side || 0,
+      ...base, state: (forming && inSes) ? 'FORMING' : 'NONE', side: side || r15.side || 0,
       pattern: entry ? entry.pattern : (r15.pattern || ''), patT: entry ? entry.patT : r15.patT,
       close: r15.close, inv: entry ? invOf(side, entry.patHigh, entry.patLow) : null,
       ago: r15.ago, strength: r15.strength || 0, score: r15.score || 0,
       confirmations: obs && obs.side === side ? Object.keys(obs.bars).length : 0,
-      reasons: missing.slice(0, 3),
+      reasons: inSes ? missing.slice(0, 3) : ['outside tested session (8:00–22:00 Lagos) — thin market, Eye waits'].concat(missing.slice(0, 2)),   /* v2.3.88 */
     };
   }
 
