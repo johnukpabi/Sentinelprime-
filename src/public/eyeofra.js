@@ -980,11 +980,13 @@ function balTxt() { return G.bal == null ? '$\u2014' : '$' + Number(G.bal).toLoc
     if (G.err) h += '<div class="gt-err">' + esc(G.err) + '</div>';
     h += '<div class="eye2-duo">' + stableForSymHTML() + resWatchHTML() + '</div>';
     h += checkboardHTML();
+    h += stableBoardHTML();   /* v2.3.82 owner Dec28: all-market lock board back on screen — the Eye watches 74 at once, the display must say so (hidden in the Dec27 tidy; owner saw "only btc and eth") */
     h += '<div class="eye2-strip"><span class="eye2-stripL"><span style="color:#ffcf3f;font-size:17px;font-weight:900">\u25b2</span><span><small>Account Balance</small><b id="eyeBal">' + esc(balTxt()) + '</b></span></span><span class="eye2-stripC">SENTINEL PRIME<small>TRADE \u00b7 ANALYSE \u00b7 WIN</small></span><span class="eye2-stripR">' + IC.check + '<span><small>Status</small><b>Online</b></span></span></div>';
     if (G.res && !G.busy) h += resHTML(G.res);
     h += speaksHTML();
     h += watchHTML();
-    h += howHTML(); // owner 27Dec: from stable board downward hidden (stable/forward/markets/proof/robes) — discipline only
+    h += allMarketsHTML();   /* v2.3.82 owner Dec28: every watched market as tappable chips (app markets + extra feed) — display matches the watch */
+    h += howHTML(); // discipline notes last
     el.innerHTML = h;
     var sel = el.querySelector('#eyeSym');
     if (sel && G.uni && symList().indexOf(G.sym) < 0) G.sym = sel.value;
