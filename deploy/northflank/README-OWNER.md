@@ -4,11 +4,12 @@ Use this if Oracle capacity blocks you. Northflank's free **Sandbox** plan gives
 2 services + 1 database and up to **$20/month of free resources**, always on with
 no sleeping. A payment method is required on file to prevent abuse (their pricing
 page says so) — but while usage stays inside the $20 sandbox pool, you are billed $0.
-Sentinel at ~0.5 vCPU / 1 GB uses roughly $12/month of that pool at their per-second
-rates (CPU $0.01667/vCPU-hour, RAM $0.00833/GB-hour), plus a 1 GiB persistent volume
-(~$0.12/month) and minor egress. **Check the Billing/usage screen after day 1:**
-it should show the sandbox credit covering everything. If anything bills to your
-card, tell me immediately and I'll shrink the service.
+Sentinel at ~0.5 vCPU / 1 GB counts about $12/month against Northflank's free pool
+(their nf-compute-50 plan is listed at $12/month), plus a 1 GiB persistent volume
+(~$0.12 of the pool) and minor egress. **That counter is Northflank's free allowance
+meter — it is not a bill to you, and on the Sandbox plan your balance due is $0.**
+**Check the Billing/usage screen after day 1:** balance due should show $0. If it
+ever shows anything else, tell me immediately and I'll shrink the service.
 
 **You never push updates.** After this one-time setup, every code update is pushed
 by me to GitHub and Northflank redeploys automatically — no uploads, no SSH, and
@@ -41,8 +42,7 @@ no weekly renewals on your side.
    - [ ] Eye → all 74 markets listed
    - [ ] Open it on your phone once and allow notifications again
 8. **Cost watch (important):** open Billing/Usage after the first day and again
-   after a week. Expected: Sandbox credit covering ~$6–13/month of usage, $0 billed
-   to your card. Set any usage alert/limit the console offers (e.g. alert at $15).
+   after a week. Expected: free pool covering everything (meter ≈ $12 of the $20 pool), balance due $0. Set any usage alert/limit the console offers (e.g. alert at $15).
    If usage ever approaches $20, tell me — I'll shrink the plan before it can bill.
 9. Keep the Railway copy running as a spare for about a week, same as the Oracle plan.
 
