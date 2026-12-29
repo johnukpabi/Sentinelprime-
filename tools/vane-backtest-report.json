@@ -1,0 +1,754 @@
+{
+ "generated": "2026-12-29 07:30 UTC",
+ "rules": "FROZEN v2.3.101 live logic; news gate skipped (no historical feed)",
+ "costsRoundTripPct": {
+  "BTC": 0.002,
+  "ETH": 0.002,
+  "SOL": 0.002,
+  "EURUSD": 0.0002,
+  "GBPUSD": 0.0003,
+  "USDJPY": 0.0003,
+  "GOLD": 0.0003,
+  "NVDA": 0.0006,
+  "AAPL": 0.0006,
+  "SPX": 0.0004,
+  "INDEX": 0.0004
+ },
+ "aggregate": {
+  "n": 32800,
+  "tp1HitPct": 50.0,
+  "gross": {
+   "n": 32800,
+   "avgR": 0.0031,
+   "sumR": 102.5
+  },
+  "net": {
+   "n": 32800,
+   "avgR": -0.4576,
+   "sumR": -15008.25
+  },
+  "half1Net": {
+   "n": 16400,
+   "avgR": -0.6209,
+   "sumR": -10183.07
+  },
+  "half2Net": {
+   "n": 16400,
+   "avgR": -0.2942,
+   "sumR": -4825.18
+  },
+  "avgCostR": 0.4607
+ },
+ "aggregate15m": {
+  "n": 19880,
+  "tp1HitPct": 50.3,
+  "gross": {
+   "n": 19880,
+   "avgR": 0.0097,
+   "sumR": 192.47
+  },
+  "net": {
+   "n": 19880,
+   "avgR": -0.6017,
+   "sumR": -11962.03
+  },
+  "half1Net": {
+   "n": 9940,
+   "avgR": -0.734,
+   "sumR": -7296.01
+  },
+  "half2Net": {
+   "n": 9940,
+   "avgR": -0.4694,
+   "sumR": -4666.02
+  },
+  "avgCostR": 0.6114
+ },
+ "aggregate1H": {
+  "n": 12920,
+  "tp1HitPct": 49.5,
+  "gross": {
+   "n": 12920,
+   "avgR": -0.007,
+   "sumR": -89.97
+  },
+  "net": {
+   "n": 12920,
+   "avgR": -0.2358,
+   "sumR": -3046.22
+  },
+  "half1Net": {
+   "n": 6460,
+   "avgR": -0.275,
+   "sumR": -1776.22
+  },
+  "half2Net": {
+   "n": 6460,
+   "avgR": -0.1966,
+   "sumR": -1269.99
+  },
+  "avgCostR": 0.2288
+ },
+ "results": {
+  "BTC 15m": {
+   "n": 6264,
+   "tp1HitPct": 50.2,
+   "gross": {
+    "n": 6264,
+    "avgR": 0.0069,
+    "sumR": 43.29
+   },
+   "net": {
+    "n": 6264,
+    "avgR": -0.8834,
+    "sumR": -5533.6
+   },
+   "half1Net": {
+    "n": 3132,
+    "avgR": -0.8867,
+    "sumR": -2777.04
+   },
+   "half2Net": {
+    "n": 3132,
+    "avgR": -0.8801,
+    "sumR": -2756.56
+   },
+   "avgCostR": 0.8903,
+   "bars": 70080,
+   "source": "Binance BTCUSDT 15m 730d",
+   "htfSource": "Binance BTCUSDT 1h 1095d",
+   "from": "2024-12-29",
+   "to": "2026-12-29"
+  },
+  "BTC 1H": {
+   "n": 2352,
+   "tp1HitPct": 50.0,
+   "gross": {
+    "n": 2352,
+    "avgR": 0.007,
+    "sumR": 16.48
+   },
+   "net": {
+    "n": 2352,
+    "avgR": -0.3692,
+    "sumR": -868.36
+   },
+   "half1Net": {
+    "n": 1176,
+    "avgR": -0.3265,
+    "sumR": -383.98
+   },
+   "half2Net": {
+    "n": 1176,
+    "avgR": -0.4119,
+    "sumR": -484.38
+   },
+   "avgCostR": 0.3762,
+   "bars": 26280,
+   "source": "cache bin-BTC-1H-1095d.json",
+   "htfSource": "cache bin-BTC-1H-1095d.json aggregated to 4H",
+   "from": "2023-12-30",
+   "to": "2026-12-29"
+  },
+  "ETH 15m": {
+   "n": 6025,
+   "tp1HitPct": 50.6,
+   "gross": {
+    "n": 6025,
+    "avgR": 0.0145,
+    "sumR": 87.23
+   },
+   "net": {
+    "n": 6025,
+    "avgR": -0.5536,
+    "sumR": -3335.6
+   },
+   "half1Net": {
+    "n": 3012,
+    "avgR": -0.4705,
+    "sumR": -1417.29
+   },
+   "half2Net": {
+    "n": 3013,
+    "avgR": -0.6367,
+    "sumR": -1918.31
+   },
+   "avgCostR": 0.5681,
+   "bars": 70080,
+   "source": "Binance ETHUSDT 15m 730d",
+   "htfSource": "Binance ETHUSDT 1h 1095d",
+   "from": "2024-12-29",
+   "to": "2026-12-29"
+  },
+  "ETH 1H": {
+   "n": 2255,
+   "tp1HitPct": 50.3,
+   "gross": {
+    "n": 2255,
+    "avgR": 0.0091,
+    "sumR": 20.63
+   },
+   "net": {
+    "n": 2255,
+    "avgR": -0.2537,
+    "sumR": -572.08
+   },
+   "half1Net": {
+    "n": 1127,
+    "avgR": -0.241,
+    "sumR": -271.57
+   },
+   "half2Net": {
+    "n": 1128,
+    "avgR": -0.2664,
+    "sumR": -300.51
+   },
+   "avgCostR": 0.2628,
+   "bars": 26280,
+   "source": "cache bin-ETH-1H-1095d.json",
+   "htfSource": "cache bin-ETH-1H-1095d.json aggregated to 4H",
+   "from": "2023-12-30",
+   "to": "2026-12-29"
+  },
+  "SOL 15m": {
+   "n": 6263,
+   "tp1HitPct": 50.2,
+   "gross": {
+    "n": 6263,
+    "avgR": 0.0047,
+    "sumR": 29.49
+   },
+   "net": {
+    "n": 6263,
+    "avgR": -0.4508,
+    "sumR": -2823.17
+   },
+   "half1Net": {
+    "n": 3131,
+    "avgR": -0.3487,
+    "sumR": -1091.63
+   },
+   "half2Net": {
+    "n": 3132,
+    "avgR": -0.5529,
+    "sumR": -1731.54
+   },
+   "avgCostR": 0.4555,
+   "bars": 70080,
+   "source": "Binance SOLUSDT 15m 730d",
+   "htfSource": "Binance SOLUSDT 1h 1095d",
+   "from": "2024-12-29",
+   "to": "2026-12-29"
+  },
+  "SOL 1H": {
+   "n": 2308,
+   "tp1HitPct": 50.6,
+   "gross": {
+    "n": 2308,
+    "avgR": 0.0135,
+    "sumR": 31.06
+   },
+   "net": {
+    "n": 2308,
+    "avgR": -0.1868,
+    "sumR": -431.02
+   },
+   "half1Net": {
+    "n": 1154,
+    "avgR": -0.136,
+    "sumR": -156.97
+   },
+   "half2Net": {
+    "n": 1154,
+    "avgR": -0.2375,
+    "sumR": -274.05
+   },
+   "avgCostR": 0.2002,
+   "bars": 26280,
+   "source": "cache bin-SOL-1H-1095d.json",
+   "htfSource": "cache bin-SOL-1H-1095d.json aggregated to 4H",
+   "from": "2023-12-30",
+   "to": "2026-12-29"
+  },
+  "EURUSD 1H": {
+   "n": 1143,
+   "tp1HitPct": 49.8,
+   "gross": {
+    "n": 1143,
+    "avgR": -0.003,
+    "sumR": -3.38
+   },
+   "net": {
+    "n": 1143,
+    "avgR": -0.201,
+    "sumR": -229.73
+   },
+   "half1Net": {
+    "n": 571,
+    "avgR": -0.2033,
+    "sumR": -116.1
+   },
+   "half2Net": {
+    "n": 572,
+    "avgR": -0.1987,
+    "sumR": -113.63
+   },
+   "avgCostR": 0.198,
+   "bars": 12229,
+   "source": "cache yah-EURUSD-1H-729d.json",
+   "htfSource": "cache yah-EURUSD-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-29"
+  },
+  "EURUSD 15m": {
+   "n": 213,
+   "tp1HitPct": 50.2,
+   "gross": {
+    "n": 213,
+    "avgR": 0.0399,
+    "sumR": 8.49
+   },
+   "net": {
+    "n": 213,
+    "avgR": -0.2086,
+    "sumR": -44.44
+   },
+   "half1Net": {
+    "n": 106,
+    "avgR": -0.1914,
+    "sumR": -20.29
+   },
+   "half2Net": {
+    "n": 107,
+    "avgR": -0.2257,
+    "sumR": -24.15
+   },
+   "avgCostR": 0.2485,
+   "bars": 3851,
+   "source": "cache yah-EURUSD-15m-59d.json",
+   "htfSource": "cache yah-EURUSD-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-29"
+  },
+  "GBPUSD 1H": {
+   "n": 1156,
+   "tp1HitPct": 47.1,
+   "gross": {
+    "n": 1156,
+    "avgR": -0.0568,
+    "sumR": -65.66
+   },
+   "net": {
+    "n": 1156,
+    "avgR": -0.3429,
+    "sumR": -396.38
+   },
+   "half1Net": {
+    "n": 578,
+    "avgR": -0.3161,
+    "sumR": -182.73
+   },
+   "half2Net": {
+    "n": 578,
+    "avgR": -0.3696,
+    "sumR": -213.64
+   },
+   "avgCostR": 0.2861,
+   "bars": 12232,
+   "source": "cache yah-GBPUSD-1H-729d.json",
+   "htfSource": "cache yah-GBPUSD-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-29"
+  },
+  "GBPUSD 15m": {
+   "n": 218,
+   "tp1HitPct": 49.5,
+   "gross": {
+    "n": 218,
+    "avgR": 0.0187,
+    "sumR": 4.07
+   },
+   "net": {
+    "n": 218,
+    "avgR": -0.3527,
+    "sumR": -76.9
+   },
+   "half1Net": {
+    "n": 109,
+    "avgR": -0.3184,
+    "sumR": -34.71
+   },
+   "half2Net": {
+    "n": 109,
+    "avgR": -0.3871,
+    "sumR": -42.19
+   },
+   "avgCostR": 0.3714,
+   "bars": 3860,
+   "source": "cache yah-GBPUSD-15m-59d.json",
+   "htfSource": "cache yah-GBPUSD-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-29"
+  },
+  "USDJPY 1H": {
+   "n": 1013,
+   "tp1HitPct": 46.6,
+   "gross": {
+    "n": 1013,
+    "avgR": -0.0657,
+    "sumR": -66.58
+   },
+   "net": {
+    "n": 1013,
+    "avgR": -0.2914,
+    "sumR": -295.21
+   },
+   "half1Net": {
+    "n": 506,
+    "avgR": -0.1828,
+    "sumR": -92.52
+   },
+   "half2Net": {
+    "n": 507,
+    "avgR": -0.3998,
+    "sumR": -202.69
+   },
+   "avgCostR": 0.2257,
+   "bars": 12160,
+   "source": "cache yah-USDJPY-1H-729d.json",
+   "htfSource": "cache yah-USDJPY-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-29"
+  },
+  "USDJPY 15m": {
+   "n": 195,
+   "tp1HitPct": 39.5,
+   "gross": {
+    "n": 195,
+    "avgR": -0.1546,
+    "sumR": -30.15
+   },
+   "net": {
+    "n": 195,
+    "avgR": -0.5228,
+    "sumR": -101.95
+   },
+   "half1Net": {
+    "n": 97,
+    "avgR": -0.4251,
+    "sumR": -41.24
+   },
+   "half2Net": {
+    "n": 98,
+    "avgR": -0.6195,
+    "sumR": -60.71
+   },
+   "avgCostR": 0.3682,
+   "bars": 3848,
+   "source": "cache yah-USDJPY-15m-59d.json",
+   "htfSource": "cache yah-USDJPY-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-29"
+  },
+  "GOLD 1H": {
+   "n": 1011,
+   "tp1HitPct": 49.5,
+   "gross": {
+    "n": 1011,
+    "avgR": -0.0083,
+    "sumR": -8.44
+   },
+   "net": {
+    "n": 1011,
+    "avgR": -0.0922,
+    "sumR": -93.2
+   },
+   "half1Net": {
+    "n": 505,
+    "avgR": -0.11,
+    "sumR": -55.55
+   },
+   "half2Net": {
+    "n": 506,
+    "avgR": -0.0744,
+    "sumR": -37.66
+   },
+   "avgCostR": 0.0838,
+   "bars": 11384,
+   "source": "cache yah-GOLD-1H-729d.json",
+   "htfSource": "cache yah-GOLD-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-29"
+  },
+  "GOLD 15m": {
+   "n": 298,
+   "tp1HitPct": 53.0,
+   "gross": {
+    "n": 298,
+    "avgR": 0.0654,
+    "sumR": 19.48
+   },
+   "net": {
+    "n": 298,
+    "avgR": -0.0696,
+    "sumR": -20.74
+   },
+   "half1Net": {
+    "n": 149,
+    "avgR": -0.0856,
+    "sumR": -12.76
+   },
+   "half2Net": {
+    "n": 149,
+    "avgR": -0.0536,
+    "sumR": -7.98
+   },
+   "avgCostR": 0.135,
+   "bars": 3515,
+   "source": "cache yah-GOLD-15m-59d.json",
+   "htfSource": "cache yah-GOLD-1H-729d.json",
+   "from": "2026-11-01",
+   "to": "2026-12-29"
+  },
+  "NVDA 1H": {
+   "n": 412,
+   "tp1HitPct": 48.8,
+   "gross": {
+    "n": 412,
+    "avgR": -0.0243,
+    "sumR": -10.0
+   },
+   "net": {
+    "n": 412,
+    "avgR": -0.0805,
+    "sumR": -33.18
+   },
+   "half1Net": {
+    "n": 206,
+    "avgR": -0.2024,
+    "sumR": -41.69
+   },
+   "half2Net": {
+    "n": 206,
+    "avgR": 0.0413,
+    "sumR": 8.52
+   },
+   "avgCostR": 0.0563,
+   "bars": 3458,
+   "source": "cache yah-NVDA-1H-729d.json",
+   "htfSource": "cache yah-NVDA-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-28"
+  },
+  "NVDA 15m": {
+   "n": 97,
+   "tp1HitPct": 57.7,
+   "gross": {
+    "n": 97,
+    "avgR": 0.1546,
+    "sumR": 15.0
+   },
+   "net": {
+    "n": 97,
+    "avgR": 0.0822,
+    "sumR": 7.98
+   },
+   "half1Net": {
+    "n": 48,
+    "avgR": 0.2289,
+    "sumR": 10.99
+   },
+   "half2Net": {
+    "n": 49,
+    "avgR": -0.0614,
+    "sumR": -3.01
+   },
+   "avgCostR": 0.0724,
+   "bars": 993,
+   "source": "cache yah-NVDA-15m-59d.json",
+   "htfSource": "cache yah-NVDA-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-28"
+  },
+  "AAPL 1H": {
+   "n": 417,
+   "tp1HitPct": 49.4,
+   "gross": {
+    "n": 417,
+    "avgR": -0.0114,
+    "sumR": -4.75
+   },
+   "net": {
+    "n": 417,
+    "avgR": -0.0962,
+    "sumR": -40.13
+   },
+   "half1Net": {
+    "n": 208,
+    "avgR": -0.1035,
+    "sumR": -21.53
+   },
+   "half2Net": {
+    "n": 209,
+    "avgR": -0.089,
+    "sumR": -18.61
+   },
+   "avgCostR": 0.0849,
+   "bars": 3458,
+   "source": "cache yah-AAPL-1H-729d.json",
+   "htfSource": "cache yah-AAPL-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-28"
+  },
+  "AAPL 15m": {
+   "n": 103,
+   "tp1HitPct": 47.6,
+   "gross": {
+    "n": 103,
+    "avgR": -0.043,
+    "sumR": -4.43
+   },
+   "net": {
+    "n": 103,
+    "avgR": -0.2284,
+    "sumR": -23.52
+   },
+   "half1Net": {
+    "n": 51,
+    "avgR": -0.252,
+    "sumR": -12.85
+   },
+   "half2Net": {
+    "n": 52,
+    "avgR": -0.2052,
+    "sumR": -10.67
+   },
+   "avgCostR": 0.1854,
+   "bars": 993,
+   "source": "cache yah-AAPL-15m-59d.json",
+   "htfSource": "cache yah-AAPL-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-28"
+  },
+  "SPX 1H": {
+   "n": 430,
+   "tp1HitPct": 48.1,
+   "gross": {
+    "n": 430,
+    "avgR": -0.0333,
+    "sumR": -14.33
+   },
+   "net": {
+    "n": 430,
+    "avgR": -0.1512,
+    "sumR": -65.0
+   },
+   "half1Net": {
+    "n": 215,
+    "avgR": -0.1186,
+    "sumR": -25.49
+   },
+   "half2Net": {
+    "n": 215,
+    "avgR": -0.1838,
+    "sumR": -39.51
+   },
+   "avgCostR": 0.1178,
+   "bars": 3459,
+   "source": "cache yah-SPX-1H-729d.json",
+   "htfSource": "cache yah-SPX-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-28"
+  },
+  "SPX 15m": {
+   "n": 113,
+   "tp1HitPct": 53.1,
+   "gross": {
+    "n": 113,
+    "avgR": 0.0619,
+    "sumR": 7.0
+   },
+   "net": {
+    "n": 113,
+    "avgR": -0.108,
+    "sumR": -12.2
+   },
+   "half1Net": {
+    "n": 56,
+    "avgR": 0.0033,
+    "sumR": 0.19
+   },
+   "half2Net": {
+    "n": 57,
+    "avgR": -0.2173,
+    "sumR": -12.38
+   },
+   "avgCostR": 0.1699,
+   "bars": 993,
+   "source": "cache yah-SPX-15m-59d.json",
+   "htfSource": "cache yah-SPX-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-28"
+  },
+  "INDEX 1H": {
+   "n": 423,
+   "tp1HitPct": 51.8,
+   "gross": {
+    "n": 423,
+    "avgR": 0.0355,
+    "sumR": 15.0
+   },
+   "net": {
+    "n": 423,
+    "avgR": -0.0518,
+    "sumR": -21.92
+   },
+   "half1Net": {
+    "n": 211,
+    "avgR": -0.026,
+    "sumR": -5.5
+   },
+   "half2Net": {
+    "n": 212,
+    "avgR": -0.0775,
+    "sumR": -16.43
+   },
+   "avgCostR": 0.0873,
+   "bars": 3458,
+   "source": "cache yah-INDEX-1H-729d.json",
+   "htfSource": "cache yah-INDEX-1H-729d.json aggregated to 4H",
+   "from": "2024-12-30",
+   "to": "2026-12-28"
+  },
+  "INDEX 15m": {
+   "n": 91,
+   "tp1HitPct": 57.1,
+   "gross": {
+    "n": 91,
+    "avgR": 0.1429,
+    "sumR": 13.0
+   },
+   "net": {
+    "n": 91,
+    "avgR": 0.0231,
+    "sumR": 2.1
+   },
+   "half1Net": {
+    "n": 45,
+    "avgR": 0.1496,
+    "sumR": 6.73
+   },
+   "half2Net": {
+    "n": 46,
+    "avgR": -0.1007,
+    "sumR": -4.63
+   },
+   "avgCostR": 0.1198,
+   "bars": 993,
+   "source": "cache yah-INDEX-15m-59d.json",
+   "htfSource": "cache yah-INDEX-1H-729d.json",
+   "from": "2026-11-02",
+   "to": "2026-12-28"
+  }
+ }
+}
