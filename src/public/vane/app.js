@@ -921,9 +921,16 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
         const lag = ms => { try { return new Date(ms).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { return ''; } };
         uni.innerHTML = extras.length ? extras.map(u => {
           const ls = u.lastSignal;
-          const cls = ls ? (ls.dir === 'LONG' ? 'long' : 'short') : 'idle';
-          const txt = ls ? ('\u{1F4E1} ' + ls.dir + ' ' + ls.tf + ' \u00B7 ' + lag(ls.signalT) + (ls.status === 'resolved' ? ' \u00B7 ' + fmtR(ls.netR) : ' \u00B7 ' + ls.status)) : 'watching\u2026';
-          return '<a class="uniRow" href="/?go=chart&sym=' + encodeURIComponent(u.sym) + '"><span class="uniSym">' + u.sym + '</span><span class="uniPx" data-unipx="' + u.sym + '">\u2014</span><span class="uniSig ' + cls + '">' + txt + '</span></a>';
+          const isLong = ls && ls.dir === 'LONG';
+          const dotCol = ls ? (isLong ? '#2fd598' : '#fb5e7a') : '#64748b';
+          const sigTxt = ls ? (ls.dir + ' ' + ls.tf + ' \u00B7 ' + lag(ls.signalT)) : '';   /* v2.3.113 short form fits the pill line */
+          const chgCls = !ls ? 'uniIdle' : (ls.status === 'resolved' ? (ls.netR >= 0 ? 'up' : 'dn') : '');
+          const chgTxt = !ls ? 'watching\u2026' : (ls.status === 'resolved' ? fmtR(ls.netR) + ' net' : String(ls.status || 'open').toUpperCase());
+          return '<a class="wrow uniRow" href="/?go=chart&sym=' + encodeURIComponent(u.sym) + '">' +
+            '<span class="wsym"><b><span class="wdot" style="background:' + dotCol + '"></span>' + u.sym + '</b>' +
+            '<small><span class="wsrc real">REAL</span>' + (ls ? '<span class="uniSigTxt ' + (isLong ? 'long' : 'short') + '">' + sigTxt + '</span>' : '') + '</small></span>' +
+            '<span class="uniArrow ' + (ls ? (isLong ? 'up' : 'dn') : '') + '">' + (ls ? (isLong ? '\u25B2' : '\u25BC') : '\u2014') + '</span>' +
+            '<span class="wprice"><b class="wpr" data-unipx="' + u.sym + '">\u2014</b><span class="wchg ' + chgCls + '">' + chgTxt + '</span></span></a>';
         }).join('') : '<p class="note" style="margin-top:0">No extra instruments in scan.</p>';
         fetch('/api/s3/prices', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(pd => {
           if (!pd || !pd.p) return;
