@@ -913,6 +913,23 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
       el.innerHTML = (d.scan ? '<div class="vrow"><dt>Auto-scan</dt><dd>' + d.scan + ' instruments \u00B7 alerts on</dd></div>' : '') + '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
       const list = $('fwdList');
       if (list) list.innerHTML = (d.recent && d.recent.length) ? d.recent.map(e => '<div class="vrow"><dt>' + e.sym + ' ' + e.tf + ' ' + e.dir + ' · ' + e.mode + '</dt><dd>' + (e.status === 'resolved' ? fmtR(e.netR) + ' net' : e.status) + '</dd></div>').join('') : '';
+      /* v2.3.111 other instruments: full spider universe (47 scan-only rows + live prices) */
+      const uni = $('universeList');
+      if (uni && d.universe) {
+        const extras = d.universe.filter(u => !u.core);
+        const uc = $('uniCount'); if (uc) uc.textContent = '\u00B7 ' + extras.length + ' scanning';
+        const lag = ms => { try { return new Date(ms).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { return ''; } };
+        uni.innerHTML = extras.length ? extras.map(u => {
+          const ls = u.lastSignal;
+          const cls = ls ? (ls.dir === 'LONG' ? 'long' : 'short') : 'idle';
+          const txt = ls ? ('\u{1F4E1} ' + ls.dir + ' ' + ls.tf + ' \u00B7 ' + lag(ls.signalT) + (ls.status === 'resolved' ? ' \u00B7 ' + fmtR(ls.netR) : ' \u00B7 ' + ls.status)) : 'watching\u2026';
+          return '<a class="uniRow" href="/?go=chart&sym=' + encodeURIComponent(u.sym) + '"><span class="uniSym">' + u.sym + '</span><span class="uniPx" data-unipx="' + u.sym + '">\u2014</span><span class="uniSig ' + cls + '">' + txt + '</span></a>';
+        }).join('') : '<p class="note" style="margin-top:0">No extra instruments in scan.</p>';
+        fetch('/api/s3/prices', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(pd => {
+          if (!pd || !pd.p) return;
+          document.querySelectorAll('[data-unipx]').forEach(elm => { const v = pd.p[elm.dataset.unipx]; if (v != null) elm.textContent = (+v).toLocaleString('en-US', { maximumFractionDigits: 5 }); });
+        }).catch(() => {});
+      }
     }).catch(() => {});
   }
 

@@ -267,6 +267,7 @@ function create(opts) {
       ok: true, at: new Date().toISOString(), total: entries.length, scan: SYMS.length, scanExtra: EXTRA_COUNT,
       spider: { hunting: spider.hunting, scanned: spider.scanned, total: spider.total || SYMS.length * 2, found: spider.found, current: spider.current, lastTickAt: spider.lastTickAt || null, nextTickAt: spider.tickStartedAt ? spider.tickStartedAt + 30000 : null, lastSignalAt: spider.lastSignalAt || null, lastSignal: spider.lastSignal, symbolsHot: Object.keys(spider.lastScan).length },
       modes: { baseline: modeStats('baseline'), pullback: modeStats('pullback') },
+      universe: (() => { const lastBy = {}; for (let i2 = entries.length - 1; i2 >= 0; i2--) { const e = entries[i2]; if (e.mode === 'baseline' && !lastBy[e.sym]) lastBy[e.sym] = e; } return SYMS.map(s2 => { const l = lastBy[s2]; return { sym: s2, core: !EXTRA_MAP.has(s2), lastScanAt: spider.lastScan[s2] || null, lastSignal: l ? { dir: l.dir, tf: l.tf, signalT: l.signalT, status: l.status, netR: l.netR != null ? l.netR : null } : null }; }); })(),   /* v2.3.111 full scan universe for the page (owner: where are other instruments) */
       recent: entries.slice(-15).reverse().map(e => ({
         id: e.id, mode: e.mode, sym: e.sym, tf: e.tf, dir: e.dir, status: e.status,
         entry: e.entry, fill: e.fill != null ? e.fill : undefined, outcomeR: e.outcomeR != null ? e.outcomeR : undefined,
