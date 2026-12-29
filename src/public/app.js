@@ -5039,6 +5039,7 @@ function pqNote(q) {
 #jhSet .jhBgAcc{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(59,158,255,.35);background:linear-gradient(135deg,rgba(59,158,255,.12),rgba(255,255,255,.02))}#jhSet .jhBgN{font-size:11.5px;color:#a9a6c4;line-height:1.5;margin:4px 0 8px}
 #jhSet .jhBgC{margin:8px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,255,255,.02));font-size:12.5px;line-height:1.6;color:#d8d2bf}#jhSet .jhBgC b{color:#f6dc8a}#jhSet .jhBgW{color:#f6dc8a}`; document.head.appendChild(s); })();
 /* v1.7.2 📱 John / Jane can open any Prime page: PRIME_GO('flow') — used by the Android app v1.6 ("open Money Flow") and John's chat */
+/* v2.3.100 ◆ VANE + EYE moved ONTO the round orbit ring (owner: 'It is a round orbit hope you know', chose move-onto-ring, saw real-homepage screenshot, said YES): Vane translate(18vw,-3vw) + Eye translate(-18vw,-3vw) (eyeofra.js) lift row-3 seats inward/up so all six .ews orbs wrap SUPER SIGNAL in one round orbit; v2.3.99 colour/anatomy match unchanged. */
 /* v2.3.99 ◆ VANE + EYE orbit seats rebuilt to match the other four folders EXACTLY (owner Dec29 annotated phone screenshot + red arrows at Vane/Eye: 'doesn't represent the other folders interface on the orbit, mismatching the other four with colour — fix it'). The other four .ews seats = holo-orb-g.jpg textured orb + <b>%<small>WIN</small></b> inside + dark gold pill + plain subtext. Vane now uses that identical anatomy: <div class=o><img holo-orb-g><b>V<small>LIVE</small></b></div><u>VANE</u><small>TP LEVELS</small>, grid-column:1/grid-row:3; Eye's blue/gold glow, tick-halo and blue-gold pill overrides removed in eyeofra.js so #eyeOrb inherits the same .ews recipe. No fake win% invented for Vane. Fallback #vaneHome (guest/member) unchanged. Tap -> /vane/. */
 (function vaneSeatBoot() {
   function seat() {
@@ -5069,7 +5070,7 @@ function pqNote(q) {
     var want = anchor ? anchor.nextSibling : m.firstChild;
     if (e !== want && e.nextSibling !== want) { if (anchor) m.insertBefore(e, anchor.nextSibling); else m.insertBefore(e, m.firstChild); }
   }
-  try { if (!document.getElementById('vaneSeatCss')) { var vst = document.createElement('style'); vst.id = 'vaneSeatCss'; vst.textContent = `#vaneSeat{grid-column:1;grid-row:3;justify-self:center;cursor:pointer}`; document.head.appendChild(vst); } } catch (e) {}
+  try { if (!document.getElementById('vaneSeatCss')) { var vst = document.createElement('style'); vst.id = 'vaneSeatCss'; vst.textContent = `#vaneSeat{grid-column:1;grid-row:3;justify-self:center;cursor:pointer;transform:translate(18vw,-3vw)}`; document.head.appendChild(vst); } } catch (e) {}
   function tickSeat() { try { if (!seat()) fallback(); } catch (e) {} }
   tickSeat();
   try {
