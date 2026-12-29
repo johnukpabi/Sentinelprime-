@@ -80,11 +80,6 @@
     '#eyeHome b{display:block;font:900 16px/1.1 Inter,system-ui;color:#a5f3fc}#eyeHome .eye-sub{display:block;margin-top:3px;font:600 11.5px/1.3 Inter,system-ui;color:#9fb0d9}#eyeHome i{margin-left:auto;font-style:normal;font:900 20px Inter,system-ui;color:#eab308}',
     '#pxH .ew.eyeOn{grid-template-areas:"a c0 b" "cc c0 d" ". . e" !important}',
     '#eyeOrb{grid-area:e;justify-self:center;cursor:pointer}',
-    '#eyeOrb .o{box-shadow:0 0 22px rgba(34,195,230,.35),0 0 46px rgba(234,179,8,.22)}',
-    '#eyeOrb .o:after{content:"";position:absolute;inset:-11px;border-radius:50%;background:repeating-conic-gradient(rgba(34,195,230,0) 0 8deg,rgba(34,195,230,.65) 8deg 10deg,rgba(234,179,8,.65) 10deg 12deg,rgba(234,179,8,0) 12deg 20deg);-webkit-mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);mask:radial-gradient(circle,transparent 60%,#000 62%,#000 67%,transparent 70%);animation:eyeHalo 34s linear infinite;pointer-events:none}',
-    '@keyframes eyeHalo{to{transform:rotate(360deg)}}',
-    '#eyeOrb>u{background:linear-gradient(90deg,#22c3e6,#eab308);color:#141003;border-color:#a5f3fc;box-shadow:0 0 14px rgba(34,195,230,.5),0 0 22px rgba(234,179,8,.35);letter-spacing:.14em}',
-    '#eyeOrb>small.eye-sub2{letter-spacing:.08em}',
     '#eyePage .gt-hero{border:1.5px solid transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(140deg,var(--ac),var(--ac2) 45%,var(--line) 72%,var(--ac)) border-box;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(var(--glow),.35),inset 0 1px 0 rgba(255,255,255,.08)}',
     '#eyePage .gt-hero:before{content:"";position:absolute;inset:8px;border:1px solid rgba(var(--glow),.3);border-radius:13px;pointer-events:none}',
     '#eyePage .eye-emblem{width:auto;max-width:50%;z-index:1}',
@@ -486,7 +481,7 @@
     var C = null; try { C = window.EYE_DATA && window.EYE_DATA.combo; } catch (e) { }
     var cpT = C && C.championPerfectTriple;
     var pct = cpT && cpT.wfWinTriple != null ? Math.round(cpT.wfWinTriple * 100) + '%<small>WIN</small>' : '100%<small>WIN</small>';
-    var sub = cpT ? (cpT.wfClosed + ' TRADES \u00b7 RESEARCH ONLY') : 'PATTERNS + ADVANCED \u00b7 RESEARCH';
+    var sub = cpT ? (cpT.wfClosed + ' TRADES \u00b7 RESEARCH') : 'PATTERNS + ADVANCED \u00b7 RESEARCH';
     var b = o.querySelector('.o b'), sm = o.querySelector('.eye-sub2');
     if (b && b.innerHTML !== pct) b.innerHTML = pct;
     if (sm && sm.textContent !== sub) sm.textContent = sub;

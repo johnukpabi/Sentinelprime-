@@ -5039,7 +5039,7 @@ function pqNote(q) {
 #jhSet .jhBgAcc{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(59,158,255,.35);background:linear-gradient(135deg,rgba(59,158,255,.12),rgba(255,255,255,.02))}#jhSet .jhBgN{font-size:11.5px;color:#a9a6c4;line-height:1.5;margin:4px 0 8px}
 #jhSet .jhBgC{margin:8px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,255,255,.02));font-size:12.5px;line-height:1.6;color:#d8d2bf}#jhSet .jhBgC b{color:#f6dc8a}#jhSet .jhBgW{color:#f6dc8a}`; document.head.appendChild(s); })();
 /* v1.7.2 📱 John / Jane can open any Prime page: PRIME_GO('flow') — used by the Android app v1.6 ("open Money Flow") and John's chat */
-/* v2.3.98 ◆ VANE grid bubble seat on Home (owner Dec29 on his phone: bubble missing — root cause: px CSS ':is(#pxH)>*:not(.bm){position:relative}' overrode the absolute seat) — Vane now seats IN the .ew grid like Eye (#eyeOrb pattern): .ews item at grid-column:1 / grid-row:3 (bottom-left, under Obsidian 98), dark bubble + gold V + VANE pill + LIVE·TP LEVELS; Anubis alone top-centre, Eye bottom-right (v2.3.97). If the orbit is absent, fallback after #pxHome/#goatHome. Tap -> /vane/. */
+/* v2.3.99 ◆ VANE + EYE orbit seats rebuilt to match the other four folders EXACTLY (owner Dec29 annotated phone screenshot + red arrows at Vane/Eye: 'doesn't represent the other folders interface on the orbit, mismatching the other four with colour — fix it'). The other four .ews seats = holo-orb-g.jpg textured orb + <b>%<small>WIN</small></b> inside + dark gold pill + plain subtext. Vane now uses that identical anatomy: <div class=o><img holo-orb-g><b>V<small>LIVE</small></b></div><u>VANE</u><small>TP LEVELS</small>, grid-column:1/grid-row:3; Eye's blue/gold glow, tick-halo and blue-gold pill overrides removed in eyeofra.js so #eyeOrb inherits the same .ews recipe. No fake win% invented for Vane. Fallback #vaneHome (guest/member) unchanged. Tap -> /vane/. */
 (function vaneSeatBoot() {
   function seat() {
     var ew = document.querySelector('#pxH .ew');
@@ -5048,7 +5048,7 @@ function pqNote(q) {
     if (s && s.parentNode === ew) return true;
     if (!s) {
       s = document.createElement('div'); s.id = 'vaneSeat'; s.className = 'ews vane-seat';
-      s.innerHTML = '<span class="vaneDisc">V</span><u>VANE</u><small><i></i><span>LIVE \u00b7 TP LEVELS</span></small>';
+      s.innerHTML = '<div class="o"><img src="holo-orb-g.jpg" alt=""><b>V<small>LIVE</small></b></div><u>VANE</u><small>TP LEVELS</small>';
       s.addEventListener('click', function (ev) { ev.stopPropagation(); location.href = '/vane/'; });
     }
     ew.appendChild(s);
@@ -5069,7 +5069,7 @@ function pqNote(q) {
     var want = anchor ? anchor.nextSibling : m.firstChild;
     if (e !== want && e.nextSibling !== want) { if (anchor) m.insertBefore(e, anchor.nextSibling); else m.insertBefore(e, m.firstChild); }
   }
-  try { if (!document.getElementById('vaneSeatCss')) { var vst = document.createElement('style'); vst.id = 'vaneSeatCss'; vst.textContent = `#vaneSeat{grid-column:1;grid-row:3;justify-self:center;cursor:pointer}#vaneSeat .vaneDisc{width:17vw;height:17vw;max-width:96px;max-height:96px;border-radius:50%;display:grid;place-items:center;font:700 7vw/1 Georgia,serif;color:#ffe9a8;text-shadow:0 0 10px rgba(232,183,44,.9);background:radial-gradient(circle at 40% 35%,rgba(70,52,10,.95),rgba(14,10,2,.96));border:1.5px solid rgba(255,214,110,.75);box-shadow:0 0 12px rgba(232,183,44,.55),inset 0 1px 0 rgba(255,236,170,.32)}#vaneSeat u{margin-top:1.2vw;text-decoration:none;font:700 min(2.75vw,13px)/1.15 BarlowSC,Inter,system-ui,sans-serif;letter-spacing:.06em;color:#f6ead0;padding:1.1vw 2.2vw;border-radius:4vw;background:linear-gradient(180deg,rgba(60,44,8,.9),rgba(12,9,2,.92));border:1px solid rgba(242,201,76,.55);box-shadow:0 0 10px rgba(242,183,44,.25);white-space:nowrap}#vaneSeat small{margin-top:.9vw;display:flex;align-items:center;gap:6px;font:600 min(2.2vw,11px)/1.2 BarlowSC,Inter,system-ui,sans-serif;letter-spacing:.04em;color:#cfc4a8;white-space:nowrap}#vaneSeat small i{width:7px;height:7px;border-radius:50%;background:#2bf07a;box-shadow:0 0 8px rgba(43,240,122,.85)}`; document.head.appendChild(vst); } } catch (e) {}
+  try { if (!document.getElementById('vaneSeatCss')) { var vst = document.createElement('style'); vst.id = 'vaneSeatCss'; vst.textContent = `#vaneSeat{grid-column:1;grid-row:3;justify-self:center;cursor:pointer}`; document.head.appendChild(vst); } } catch (e) {}
   function tickSeat() { try { if (!seat()) fallback(); } catch (e) {} }
   tickSeat();
   try {
