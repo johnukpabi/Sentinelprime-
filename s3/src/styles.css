@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #0b0d10;
+  --color-surface: #12161b;
+  --color-elevated: #1b2129;
+  --color-fg: #e7e9ec;
+  --color-muted: #a7b0ba;
+  --color-subtle: #7d8792;
+  --color-line: #2a313a;
+  --color-accent: #d5dbe2;
+  --color-ink: #101317;
+  --color-up: #3c9a72;
+  --color-down: #d16156;
+  --color-up-soft: #17352b;
+  --color-down-soft: #3a221f;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-accent);
+    height: 2.75rem;
+  }
+}
+
+.desk {
+  display: flex;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.desk-watch {
+  display: none;
+}
+
+.desk-main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pane-chart {
+  display: none;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pane-book {
+  display: none;
+  min-height: 28rem;
+}
+
+.desk[data-pane="chart"] .pane-chart,
+.desk[data-pane="book"] .pane-book {
+  display: flex;
+}
+
+.desk[data-pane="ticket"] .desk-main,
+.desk[data-pane="agents"] .desk-main,
+.desk[data-pane="chart"] .desk-ticket,
+.desk[data-pane="chart"] .desk-agents,
+.desk[data-pane="book"] .desk-ticket,
+.desk[data-pane="book"] .desk-agents,
+.desk[data-pane="ticket"] .desk-agents,
+.desk[data-pane="agents"] .desk-ticket {
+  display: none;
+}
+
+.chart-frame {
+  min-height: 0;
+}
+
+.agent-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+.book-table {
+  min-width: 36rem;
+}
+
+.desk-agents {
+  min-height: 0;
+}
+
+@media (max-width: 1023px) {
+  .desk-ticket,
+  .desk-agents {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 720px) {
+  .agent-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desk {
+    display: grid;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-columns: 16.5rem minmax(0, 1fr) 21.5rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .desk-head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .desk-tape,
+  .desk-nav {
+    display: none;
+  }
+
+  .desk-watch {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    overflow: hidden;
+    border-right: 1px solid var(--color-line);
+  }
+
+  .desk-main {
+    display: flex !important;
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+  }
+
+  .desk-ticket {
+    display: flex !important;
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .desk-agents {
+    display: block !important;
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .pane-chart {
+    display: flex !important;
+    min-height: 0;
+    flex: 1;
+    height: auto;
+  }
+
+  .pane-book {
+    display: none !important;
+  }
+
+  .desk[data-pane="book"] .pane-chart {
+    display: none !important;
+  }
+
+  .desk[data-pane="book"] .pane-book {
+    display: flex !important;
+    min-height: 0;
+    flex: 1;
+    height: auto;
+  }
+
+  .chart-frame {
+    min-height: 0;
+  }
+
+  .agent-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk button {
+    transition: none;
+  }
+}

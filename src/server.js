@@ -3287,7 +3287,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>cTrader · Sentinel FX Prime</title><body style="background:#0b0b0c;color:#eee;font:16px system-ui;padding:28px;text-align:center"><div style="font-size:54px">${ok ? '✅' : '⚠️'}</div><h2 style="color:#f6cc4c">${ok ? 'Connected' : 'Not connected'}</h2><p style="line-height:1.5">${msg}</p><a href="/" style="display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#f6cc4c;color:#000;font-weight:700;text-decoration:none">Back to Sentinel FX Prime</a></body>`);
     }
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, ver: '2.3.106', vaneFwd: !!VANEFWD, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_SRC, openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, ver: '2.3.107', vaneFwd: !!VANEFWD, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_SRC, openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
     // Public, read-only, sanitized telemetry for the user's external status monitor.
     // No signals, account data, settings, logs, or credentials are included.
     if (url.pathname === '/api/agent-status' && req.method === 'GET') {
@@ -3328,7 +3328,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/eye/finds') return EYEFEED ? send(res, 200, EYEFEED.getFinds(Number(url.searchParams.get('limit') || 30))) : send(res, 503, { error: 'eye feed off' });   /* v2.3.84 auto-find tracker: the Eye's own found board, Anubis-style */
     if (url.pathname === '/api/eye/forward') return EYEFORWARD ? send(res, 200, EYEFORWARD.getState()) : send(res, 503, { error: 'eye forward off' });   /* v2.3.72 forward tracker: frozen rules on fresh 4H closes */
     if (url.pathname === '/vane') { res.writeHead(302, { Location: '/vane/' }); return res.end(); }   /* v2.3.89 Vane Sentinel page */
-    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.8.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
+    if (url.pathname === '/s3') { res.writeHead(302, { Location: '/s3/' }); return res.end(); }   /* v2.3.107 sentinelprime3 live signal board */
+    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.9.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
     if (url.pathname === '/api/vane/meta') return VANE ? send(res, 200, VANE.meta()) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/summary') return VANE ? send(res, 200, { at: Date.now(), summaries: VANE.summaries() }) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/candles') { if (!VANE) return send(res, 503, { error: 'vane engine off' }); try { return send(res, 200, await VANE.getCandles(url.searchParams.get('symbol') || 'BTC', url.searchParams.get('tf') || '1m')); } catch (e) { return send(res, 502, { error: 'vane candles: ' + e.message }); } }
@@ -3345,6 +3346,33 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/vane/forward') return VANEFWD ? send(res, 200, VANEFWD.getState()) : send(res, 503, { error: 'vane forward off' });   /* v2.3.102 forward proof summary */
     if (url.pathname === '/api/vane/forward/journal') return VANEFWD ? send(res, 200, VANEFWD.getJournal(url.searchParams.get('limit'))) : send(res, 503, { error: 'vane forward off' });   /* v2.3.102 */
+    if (url.pathname === '/api/s3/prices') { const o = {}; for (const a of ON()) { const p = F.live[a.sym]; if (p && p.price > 0) o[a.sym] = p.price; } if (VANE) for (const s of VANE.summaries()) { o[s.id] = s.price; const alias = { BTC: 'BTCUSD', ETH: 'ETHUSD', SOL: 'SOLUSD', GOLD: 'XAUUSD', SPX: 'US500', INDEX: 'NAS100' }[s.id]; if (alias) o[alias] = s.price; } return send(res, 200, { now: Date.now(), p: o }); }   /* v2.3.107 sentinelprime3 live board prices */
+    if (url.pathname === '/api/s3/candles') {   /* v2.3.107 live board candles: app markets / Vane engine / Binance fallback */
+      const sym = String(url.searchParams.get('sym') || 'EURUSD').toUpperCase();
+      const tf3 = String(url.searchParams.get('tf') || '5m');
+      const mpTf = { '1m': '5m', '5m': '5m', '15m': '15m', '1H': '1h', '4H': '4h' }[tf3] || '5m';
+      const norm = rows => (rows || []).filter(r => r && r.length >= 5).map(r => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: 0 }));   /* v2.3.107: r[5] in marketPayload rows is HA-open, not volume - honest 0 */
+      try {
+        if (BY[sym]) { const p = marketPayload(sym, mpTf); if (p && p.candles && p.candles.length) return send(res, 200, { sym, tf: tf3, candles: norm(p.candles), at: Date.now() }); return send(res, 200, { sym, tf: tf3, candles: [], pending: true, at: Date.now() }); }
+        const vaneMap = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', BTCUSD: 'BTC', ETHUSD: 'ETH', SOLUSD: 'SOL', GOLD: 'GOLD', XAUUSD: 'GOLD', SPX: 'SPX', US500: 'SPX', INDEX: 'INDEX', NAS100: 'INDEX', NVDA: 'NVDA', AAPL: 'AAPL' };
+        if (VANE && vaneMap[sym]) {
+          const vtf = { '1m': '1m', '5m': '5m', '15m': '15m', '1H': '1H', '4H': '1H' }[tf3] || '5m';
+          const d = await VANE.getCandles(vaneMap[sym], vtf);
+          let cs = (d.candles || []).map(c => ({ t: +c.t, o: +c.o, h: +c.h, l: +c.l, c: +c.c, v: +c.v || 0 }));
+          if (tf3 === '4H') { const out = []; for (let i = 0; i + 3 < cs.length; i += 4) { const g = cs.slice(i, i + 4); out.push({ t: g[0].t, o: g[0].o, h: Math.max(...g.map(x => x.h)), l: Math.min(...g.map(x => x.l)), c: g[3].c, v: g.reduce((s2, x) => s2 + (x.v || 0), 0) }); } cs = out; }
+          return send(res, 200, { sym, tf: tf3, candles: cs, at: Date.now() });
+        }
+        if (/^[A-Z]{3,6}USD$/.test(sym)) {   /* v2.3.107 crypto fallback: XRP/BNB/DOGE/ADA/AVAX/LINK/LTC/DOT/ATOM are not in app MARKETS - real Binance klines */
+          const pair = sym.replace(/USD$/, '') + 'USDT';
+          const iv = { '1m': '1m', '5m': '5m', '15m': '15m', '1H': '1h', '4H': '4h' }[tf3] || '5m';
+          const rr = await fetch('https://data-api.binance.vision/api/v3/klines?symbol=' + pair + '&interval=' + iv + '&limit=200');
+          if (!rr.ok) return send(res, 502, { error: 'upstream ' + rr.status });
+          const rows = await rr.json();
+          return send(res, 200, { sym, tf: tf3, candles: rows.map(r => ({ t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] })), at: Date.now() });
+        }
+        return send(res, 404, { error: 'unknown symbol ' + sym });
+      } catch (e) { return send(res, 502, { error: 's3 candles: ' + e.message }); }
+    }
     if (url.pathname === '/api/prices') { const o = {}; for (const a of ON()) { const p = F.live[a.sym]; if (p) o[a.sym] = [p.price, p.ref ? +((p.price / p.ref - 1) * 100).toFixed(2) : null, F.isLive(a) ? 1 : 0, p.at]; } return send(res, 200, { now: Date.now(), p: o }); }
     if (url.pathname.startsWith('/gs/api/')) { const b = req.method === 'POST' ? await readBody(req) : {}; const r = GS.route(url.pathname, url.searchParams, req.who, req.method, b || {}); return r ? send(res, r.code, r.body) : send(res, 404, { error: 'unknown' }); }   // v1.9.12 🎯 Gap Sniper
     if (url.pathname === '/api/edge-board') return req.who === 'owner' ? send(res, 200, ebPayload()) : send(res, 403, { error: 'Owner only' });   // v1.9.25
@@ -3653,7 +3681,7 @@ const server = http.createServer(async (req, res) => {
     }
     // SentinelFXPrime-owner.apk allowed for download manager
     // static
-    let f = url.pathname === '/' ? '/index.html' : /^\/(download|get|install)\/?$/i.test(url.pathname) ? '/download.html' : /^\/privacy\/?$/i.test(url.pathname) ? '/privacy.html' : /^\/terms\/?$/i.test(url.pathname) ? '/terms.html' : /^\/oracle\/?$/.test(url.pathname) ? '/oracle.html' : /^\/gs\/?$/.test(url.pathname) ? '/gs/index.html' : /^\/pattern-sniper\/?$/.test(url.pathname) ? '/pattern-sniper/index.html' : /^\/vane\/?$/.test(url.pathname) ? '/vane/index.html' : url.pathname;
+    let f = url.pathname === '/' ? '/index.html' : /^\/(download|get|install)\/?$/i.test(url.pathname) ? '/download.html' : /^\/privacy\/?$/i.test(url.pathname) ? '/privacy.html' : /^\/terms\/?$/i.test(url.pathname) ? '/terms.html' : /^\/oracle\/?$/.test(url.pathname) ? '/oracle.html' : /^\/gs\/?$/.test(url.pathname) ? '/gs/index.html' : /^\/pattern-sniper\/?$/.test(url.pathname) ? '/pattern-sniper/index.html' : /^\/vane\/?$/.test(url.pathname) ? '/vane/index.html' : /^\/s3\/?$/.test(url.pathname) ? '/s3/index.html' : url.pathname;   /* v2.3.107 */
     f = path.join(__dirname, 'public', path.normalize(f).replace(/^(\.\.[/\\])+/, ''));
     if (!f.startsWith(path.join(__dirname, 'public'))) return send(res, 403, 'forbidden', 'text/plain');
     if (/\.apk$/.test(f)) res.setHeader('Content-Disposition', 'attachment; filename="' + path.basename(f) + '"');
