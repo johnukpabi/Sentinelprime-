@@ -5039,6 +5039,48 @@ function pqNote(q) {
 #jhSet .jhBgAcc{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(59,158,255,.35);background:linear-gradient(135deg,rgba(59,158,255,.12),rgba(255,255,255,.02))}#jhSet .jhBgN{font-size:11.5px;color:#a9a6c4;line-height:1.5;margin:4px 0 8px}
 #jhSet .jhBgC{margin:8px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.28);background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,255,255,.02));font-size:12.5px;line-height:1.6;color:#d8d2bf}#jhSet .jhBgC b{color:#f6dc8a}#jhSet .jhBgW{color:#f6dc8a}`; document.head.appendChild(s); })();
 /* v1.7.2 📱 John / Jane can open any Prime page: PRIME_GO('flow') — used by the Android app v1.6 ("open Money Flow") and John's chat */
+/* v2.3.92 ◆ VANE seat — same god-seat row as ANUBIS on Home (owner Dec29): sits in #pxH .ew right after #anbOrb (same .alv seat anatomy, gold V medallion instead of photo); if the orbit is absent, fallback section after #pxHome/#goatHome like goatHome. Tap -> /vane/. */
+(function vaneSeatBoot() {
+  function seat() {
+    var ew = document.querySelector('#pxH .ew');
+    if (!ew) return false;
+    var s = document.getElementById('vaneSeat');
+    var orb = document.getElementById('anbOrb');
+    var orbIn = orb && orb.parentNode === ew ? orb : null;
+    if (s && s.parentNode === ew && (!orbIn || s.previousSibling === orbIn)) return true;
+    if (!s) {
+      s = document.createElement('div'); s.id = 'vaneSeat'; s.className = 'alv'; s.style.cursor = 'pointer';
+      s.innerHTML = '<div class="pil"></div><div class="m"><div class="rg"></div><div class="ph"><div style="width:100%;height:100%;display:grid;place-items:center;font-family:Georgia,serif;font-size:30px;font-weight:700;color:#1a1206;background:radial-gradient(circle at 35% 30%,#fbe9a7,#d4af37 55%,#8a6d1c)">V</div><div class="al-eye"></div></div><div class="ob"></div><div class="ob o2"></div></div><u>VANE</u><small><i></i><span>LIVE \u00b7 TP LEVELS</span></small>';
+      s.addEventListener('click', function (ev) { ev.stopPropagation(); location.href = '/vane/'; });
+    }
+    if (orbIn) ew.insertBefore(s, orbIn.nextSibling); else ew.insertBefore(s, ew.firstChild);
+    var fb = document.getElementById('vaneHome'); if (fb) fb.remove();
+    return true;
+  }
+  function fallback() {
+    var m = document.querySelector('main'); if (!m) return;
+    var e = document.getElementById('vaneHome');
+    if (!e) {
+      e = document.createElement('section'); e.id = 'vaneHome'; e.dataset.tabs = 'home';
+      e.style.display = (typeof tab !== 'undefined' && String(tab) === 'home') ? '' : 'none';
+      e.innerHTML = '<button type="button" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(180deg,#141003,#05050a);border:1px solid rgba(212,175,55,.55);border-radius:16px;padding:12px 14px;color:#e8eef8;cursor:pointer;font:inherit"><span style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#1a1206;background:radial-gradient(circle at 35% 30%,#fbe9a7,#d4af37 55%,#8a6d1c);flex:none">V</span><span style="flex:1;min-width:0"><b style="display:block;letter-spacing:.12em;color:#f4d67a">\u25c6 VANE SENTINEL</b><span style="display:block;color:#aebacd;font-size:12.5px;margin-top:2px">Live desk \u00b7 tape read \u00b7 TP1/TP2/TP3 levels</span></span><i style="color:#f4d67a;font-style:normal;font-size:18px">\u203a</i></button>';
+      e.querySelector('button').onclick = function () { location.href = '/vane/'; };
+    }
+    var gh = document.getElementById('goatHome'), px = document.getElementById('pxHome');
+    var anchor = gh && gh.parentNode === m ? gh : px && px.parentNode === m ? px : null;
+    var want = anchor ? anchor.nextSibling : m.firstChild;
+    if (e !== want && e.nextSibling !== want) { if (anchor) m.insertBefore(e, anchor.nextSibling); else m.insertBefore(e, m.firstChild); }
+  }
+  try { if (!document.getElementById('vaneSeatCss')) { var vst = document.createElement('style'); vst.id = 'vaneSeatCss'; vst.textContent = `#vaneSeat{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;flex:none}#vaneSeat .m{position:relative;width:112px;height:112px;border-radius:50%}#vaneSeat .rg{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#f4d67a,#b8860b,#fbe9a7,#d4af37,#f4d67a);animation:vaneSeatSpin 5s linear infinite;filter:drop-shadow(0 0 10px rgba(212,175,55,.7))}#vaneSeat .rg:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0a0a12}#vaneSeat .ph{position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:2}#vaneSeat .ob{position:absolute;inset:-15px;border-radius:50%;animation:vaneSeatRot 6s linear infinite;z-index:5;pointer-events:none}#vaneSeat .ob:before{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 20px #f4d67a,0 0 34px #f4d67a}#vaneSeat .ob.o2{inset:-23px;animation-duration:9s;animation-direction:reverse}#vaneSeat .ob.o2:before{width:6px;height:6px;background:#f2c94c;box-shadow:0 0 10px #f2c94c,0 0 26px #ff7a2e}#vaneSeat .pil{position:absolute;left:50%;top:-10px;width:120px;height:300px;margin-left:-60px;background:radial-gradient(50% 50% at 50% 40%,rgba(212,175,55,.20),rgba(212,175,55,.06) 60%,transparent);filter:blur(10px);z-index:-1;pointer-events:none;animation:vaneSeatBreath 4s ease-in-out infinite}#vaneSeat u{margin-top:-11px;z-index:6;font:900 14px/1 Georgia,serif;letter-spacing:5px;padding:6px 15px 5px 19px;color:#161006;text-decoration:none;background:linear-gradient(90deg,#fbe9a7,#d4af37,#f4d67a,#b8860b,#fbe9a7);background-size:300%;animation:vaneSeatFlow 6s linear infinite;box-shadow:0 0 18px rgba(242,201,76,.55)}#vaneSeat small{display:flex;align-items:center;gap:6px;margin-top:6px;font:700 9px Inter,system-ui,sans-serif;letter-spacing:1.6px;color:#cbbd8a;white-space:nowrap}#vaneSeat small i{width:7px;height:7px;border-radius:50%;background:#2bf07a;box-shadow:0 0 8px rgba(43,240,122,.85);animation:vaneSeatPing 1.6s infinite}@keyframes vaneSeatSpin{to{transform:rotate(360deg)}}@keyframes vaneSeatRot{to{transform:rotate(360deg)}}@keyframes vaneSeatBreath{50%{opacity:.45}}@keyframes vaneSeatFlow{to{background-position:300% 0}}@keyframes vaneSeatPing{50%{opacity:.35}}`; document.head.appendChild(vst); } } catch (e) {}
+  function tickSeat() { try { if (!seat()) fallback(); } catch (e) {} }
+  tickSeat();
+  try {
+    var m = document.querySelector('main');
+    if (m && window.MutationObserver) new MutationObserver(function () { tickSeat(); }).observe(m, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(tickSeat, 4000);
+})();
+
 window.PRIME_GO = function (p, o) {
   o = o || {}; p = String(p || '').toLowerCase().trim();
   const T = { home: 'home', signal: 'signal', signals: 'signal', setups: 'signal', stats: 'stats', performance: 'stats', chart: 'chart', forming: 'forming', reversal: 'reversal', flow: 'flow', news: 'news', guides: 'guides', analysis: 'analysis', screener: 'screener', more: 'more', menu: 'more', myct: 'myct', owner: 'owner', plus: 'plus', 'prime plus': 'plus', gs: 'gs', 'gap sniper': 'gs', sniper: 'gs', edge: 'edge', 'prime x': 'edge', primex: 'edge', pro: 'edge', agents: 'agents', 'key level agents': 'agents', keys: 'keys', 'key levels': 'keys', isd: 'isd', 'prime x ii': 'isd', 'prime x 2': 'isd', 'supply and demand': 'isd', institutional: 'isd' };   /* v1.9.32 */
