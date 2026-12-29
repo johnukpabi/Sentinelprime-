@@ -40,6 +40,13 @@ button{font:inherit}
   -webkit-text-fill-color:transparent; color:transparent;
 }
 .brand small{display:block; color:var(--muted); letter-spacing:.3em; font-size:9.5px; text-transform:uppercase; margin-top:3px}
+.topbar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:linear-gradient(90deg,transparent,#d4af37 30%,#f4d67a 50%,#d4af37 70%,transparent); pointer-events:none}
+.medallion{position:relative}
+.medallion::after{content:""; position:absolute; inset:-6px; border-radius:50%; border:1.5px dashed rgba(212,175,55,.55); animation:vaneSpin 26s linear infinite}
+@keyframes vaneSpin{to{transform:rotate(360deg)}}
+.sessline{color:var(--gold2); font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase}
+.backprime{text-decoration:none}
+.backprime:hover{border-color:var(--gold); color:var(--gold2)}
 .status{display:flex; gap:9px; align-items:center; color:var(--muted); font-size:12px; flex-wrap:wrap}
 .pill{
   border:1px solid var(--line2); color:#cbd5e1; padding:6px 11px; border-radius:999px;
@@ -51,7 +58,7 @@ button{font:inherit}
 .pill.warn .dot{background:var(--gold); box-shadow:0 0 8px var(--gold)}
 .pill.bad .dot{background:var(--red); box-shadow:0 0 8px var(--red); animation:none}
 @keyframes pulse{50%{opacity:.3}}
-@media (prefers-reduced-motion:reduce){ .pill .dot{animation:none} }
+@media (prefers-reduced-motion:reduce){ .pill .dot{animation:none} .medallion::after{animation:none} }
 
 /* ---------- ticker strip ---------- */
 .ticker{max-width:1500px; margin:14px auto 0; padding:0 22px; display:grid; grid-template-columns:repeat(5,1fr); gap:10px}

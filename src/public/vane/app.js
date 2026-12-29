@@ -759,6 +759,12 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     try {
       $('clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' Lagos';
     } catch (e) {}
+    try {
+      const lag = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
+      const lh = lag.getHours() + lag.getMinutes() / 60;
+      const sess = $('headSess');
+      if (sess) sess.textContent = (lh >= 14.5 && lh < 17.5) ? '● London + New York overlap' : lh >= 8 && lh < 14.5 ? '● London session' : lh >= 17.5 && lh < 22 ? '● New York session' : '● Thin hours';
+    } catch (e) {}
     $('lsTicks').textContent = ticksReceived.toLocaleString();
     $('lsLast').textContent = lastTickAt ? new Date(lastTickAt).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
     const up = Math.floor((Date.now() - pageStart) / 1000);
@@ -772,6 +778,7 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     .then(r => r.json())
     .then(m => { if (!meta) { meta = m; buildWatch(); } })
     .catch(() => {});
+  if (location.pathname.indexOf('/vane') === 0) { const bp = $('backPrime'); if (bp) bp.style.display = ''; }
   connectStream();
   loadCandles(selected, tf);
 })();
