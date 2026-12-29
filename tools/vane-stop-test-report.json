@@ -1,0 +1,59 @@
+{
+ "generated": "2026-12-29 08:31 UTC",
+ "pickRule": "widest variant (pref S3>S1>S2) with pooled netAvgR >= S0",
+ "pick": "S3_swing",
+ "results": {
+  "S0_current": {
+   "all": {
+    "n": 12920,
+    "tp1HitPct": 49.5,
+    "grossAvgR": -0.007,
+    "netAvgR": -0.2358,
+    "netSumR": -3046.22,
+    "avgRiskPct": 0.66,
+    "avgCostR": 0.2288
+   },
+   "half1NetAvgR": -0.2096,
+   "half2NetAvgR": -0.2619
+  },
+  "S1_x15": {
+   "all": {
+    "n": 9488,
+    "tp1HitPct": 49.5,
+    "grossAvgR": 0.0172,
+    "netAvgR": -0.1332,
+    "netSumR": -1264.15,
+    "avgRiskPct": 1.006,
+    "avgCostR": 0.1504
+   },
+   "half1NetAvgR": -0.1181,
+   "half2NetAvgR": -0.1483
+  },
+  "S2_x20": {
+   "all": {
+    "n": 7546,
+    "tp1HitPct": 45.7,
+    "grossAvgR": 0.0038,
+    "netAvgR": -0.1102,
+    "netSumR": -831.46,
+    "avgRiskPct": 1.345,
+    "avgCostR": 0.114
+   },
+   "half1NetAvgR": -0.0973,
+   "half2NetAvgR": -0.123
+  },
+  "S3_swing": {
+   "all": {
+    "n": 6576,
+    "tp1HitPct": 39.4,
+    "grossAvgR": 0.0161,
+    "netAvgR": -0.0712,
+    "netSumR": -468.19,
+    "avgRiskPct": 1.592,
+    "avgCostR": 0.0872
+   },
+   "half1NetAvgR": -0.0673,
+   "half2NetAvgR": -0.0751
+  }
+ }
+}

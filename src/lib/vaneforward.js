@@ -192,7 +192,13 @@ function create(opts) {
             if (dir === 'LONG' && !(hb > 0)) continue;
             if (dir === 'SHORT' && !(hb < 0)) continue;
             const entry = last.c;
-            const risk = Math.max(ind.atr || 0, entry * (FLOOR[sym] || 0.0008));
+            const atrV = ind.atr || 0;
+            let risk = Math.max(atrV, entry * (FLOOR[sym] || 0.0008));
+            { const sw = closed.slice(-20);
+              if (sw.length >= 20) {
+                const rawRisk = dir === 'LONG' ? entry - (Math.min(...sw.map(x => x.l)) - 0.25 * atrV) : (Math.max(...sw.map(x => x.h)) + 0.25 * atrV) - entry;
+                risk = Math.min(Math.max(rawRisk, atrV, entry * (FLOOR[sym] || 0.0008)), entry * 0.02);
+              } }   /* v2.3.103 swing stop, mirrors client + stop-test S3 */
             if (!(risk > 0) || !isFinite(risk)) continue;
             const sgn = dir === 'LONG' ? 1 : -1;
             const id = sym + '-' + tf + '-' + signalT;
