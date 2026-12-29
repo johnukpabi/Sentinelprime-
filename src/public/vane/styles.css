@@ -221,3 +221,7 @@ footer{max-width:1500px; margin:0 auto; padding:0 22px 34px; color:var(--muted);
 }
 t-size:17px}
 }
+
+/* v2.3.102 forward proof panel */
+#fwdList{margin-top:2px}
+#fwdStats .vrow dt,#fwdList .vrow dt{font-weight:600}

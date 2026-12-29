@@ -37,6 +37,7 @@
   const TF_MS = { '5s': 5000, '15s': 15000, '1m': 60000, '5m': 300000, '15m': 900000, '1H': 3600000 };
   const EXPIRY_BARS = { '5s': 120, '15s': 80, '1m': 60, '5m': 32, '15m': 32, '1H': 24 };
   const RISK_FLOOR = { BTC: 0.0005, ETH: 0.0005, SOL: 0.0005, EURUSD: 0.0008, GBPUSD: 0.0008, USDJPY: 0.0008, GOLD: 0.0008, NVDA: 0.0008, AAPL: 0.0008, SPX: 0.0008, INDEX: 0.0008 };
+  const COST_RT = { BTC: 0.0020, ETH: 0.0020, SOL: 0.0020, EURUSD: 0.0002, GBPUSD: 0.0003, USDJPY: 0.0003, GOLD: 0.0003, NVDA: 0.0006, AAPL: 0.0006, SPX: 0.0004, INDEX: 0.0004 };   /* v2.3.102 round-trip cost table (mirrors tools/vane-backtest.py) */
   const HTF_MAP = { '5s': '1m', '15s': '1m', '1m': '15m', '5m': '15m', '15m': '1H', '1H': '4H' };
   const HTF2_MAP = { '5s': '15m', '15s': '15m', '1m': '1H', '5m': '1H', '15m': null, '1H': null };
   const filt = { lastClosedT: 0, streak: 0, rawDir: '', newsTimes: [], htf: { ready: false, key: '', longOk: false, shortOk: false } };
@@ -636,12 +637,14 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     if (rawDir === 'SHORT' && rsiV != null && rsiV < 25) return { ...base, dir: 'NEUTRAL', reason: 'RSI ' + rsiV.toFixed(0) + ' washed out — no fresh SHORT' };
     if (!inSession(selected)) return { ...base, dir: 'NEUTRAL', reason: 'Outside session hours for ' + selected + ' (Lagos clock)' };
     if (filt.newsTimes && filt.newsTimes.some(t => Math.abs(Date.now() - t) <= 900000)) return { ...base, dir: 'NEUTRAL', reason: 'High-impact news within 15 minutes — stand aside' };
+    const sumNow = summaries[selected];
+    if (sumNow && sumNow.spreadPct != null && entry > 0) { const spAmt = entry * sumNow.spreadPct / 100; if (spAmt > 0.25 * risk) return { ...base, dir: 'NEUTRAL', reason: 'Spread too wide vs risk — cost eats over 25% of R' }; }   /* v2.3.102 spread-aware gate */
     const h = filt.htf;
     if (!h || !h.ready || h.key !== (selected + '|' + tf)) return { ...base, dir: 'NEUTRAL', reason: 'Higher-timeframe check loading...' };
     if (rawDir === 'LONG' && !h.longOk) return { ...base, dir: 'NEUTRAL', reason: 'Against the higher-timeframe trend — no LONG' };
     if (rawDir === 'SHORT' && !h.shortOk) return { ...base, dir: 'NEUTRAL', reason: 'Against the higher-timeframe trend — no SHORT' };
-    if (rawDir === 'LONG') return { ...base, dir: 'LONG', stop: entry - risk, tp1: entry + risk, tp2: entry + 2 * risk, tp3: entry + 3 * risk };
-    return { ...base, dir: 'SHORT', stop: entry + risk, tp1: entry - risk, tp2: entry - 2 * risk, tp3: entry - 3 * risk };
+    if (rawDir === 'LONG') return { ...base, dir: 'LONG', stop: entry - risk, tp1: entry + risk, tp2: entry + 2 * risk, tp3: entry + 3 * risk, costR: entry * (COST_RT[selected] || 0.0005) / risk, shadow: { fill: entry - 0.5 * risk, stop: entry - risk, tp1: entry, riskFF: 0.5 * risk } };   /* v2.3.102: +costR + R1 pullback shadow */
+    return { ...base, dir: 'SHORT', stop: entry + risk, tp1: entry - risk, tp2: entry - 2 * risk, tp3: entry - 3 * risk, costR: entry * (COST_RT[selected] || 0.0005) / risk, shadow: { fill: entry + 0.5 * risk, stop: entry + risk, tp1: entry, riskFF: 0.5 * risk } };   /* v2.3.102 */
   }
   function levRow(name, sub, price, pct, cls, hit) {
     const pctTxt = pct == null ? '' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
@@ -682,6 +685,8 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
       levRow('TP1', '+1R', lv.tp1, pctOf(lv.tp1), 'tp', hitTP(lv.tp1)) +
       levRow('TP2', '+2R', lv.tp2, pctOf(lv.tp2), 'tp', hitTP(lv.tp2)) +
       levRow('TP3', '+3R', lv.tp3, pctOf(lv.tp3), 'tp', hitTP(lv.tp3)) +
+      (lv.shadow ? levRow('Pullback limit · shadow', '0.5R retracement - cancelled if +1R runs first', lv.shadow.fill, pctOf(lv.shadow.fill), 'en', false) : '') +
+      (lv.costR != null ? '<div class="lrow"><span class="lk">Est. round-trip cost<small>approx ' + lv.costR.toFixed(2) + 'R at normal taker rates</small></span><b>—</b></div>' : '') +
       '<div class="lrow"><span class="lk">Levels expire<small>' + (dead || 'closed bars + session/news rules apply') + '</small></span><b>' + fmtTime(lv.expiresAt) + ' UTC</b></div>';
   }
 
@@ -863,6 +868,20 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
   setInterval(tickClock, 1000);
   tickClock();
 
+  /* ---------------- forward proof panel (v2.3.102 server journal) ---------------- */
+  function fmtR(v) { return v == null ? '—' : (v > 0 ? '+' : '') + (+v).toFixed(2) + 'R'; }
+  function fetchForward() {
+    const el = $('fwdStats'); if (!el) return;
+    fetch('/api/vane/forward', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || !d.modes) { el.innerHTML = '<div class="vrow"><dt>Forward journal</dt><dd>offline</dd></div>'; return; }
+      const row = (name, m) => '<div class="vrow"><dt>' + name + '</dt><dd>' + (m.n ? (m.tp1HitPct + '% TP1 · ' + fmtR(m.avgNetR) + ' avg net') : 'no resolved yet') + '</dd></div>' +
+        '<div class="vrow"><dt>Open / pending</dt><dd>' + m.open + ' / ' + m.pending + '</dd></div>';
+      el.innerHTML = '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
+      const list = $('fwdList');
+      if (list) list.innerHTML = (d.recent && d.recent.length) ? d.recent.map(e => '<div class="vrow"><dt>' + e.sym + ' ' + e.tf + ' ' + e.dir + ' · ' + e.mode + '</dt><dd>' + (e.status === 'resolved' ? fmtR(e.netR) + ' net' : e.status) + '</dd></div>').join('') : '';
+    }).catch(() => {});
+  }
+
   /* ---------------- boot ---------------- */
   fetch('/api/vane/meta', { cache: 'no-store' })
     .then(r => r.json())
@@ -873,5 +892,7 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
   loadCandles(selected, tf);
   fetchNews();
   setInterval(fetchNews, 300000);
+  fetchForward();
+  setInterval(fetchForward, 60000);   /* v2.3.102 */
   setInterval(fetchHtf, 30000);
 })();

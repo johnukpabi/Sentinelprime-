@@ -102,10 +102,17 @@
       <div class="levels">
         <div class="levHead"><span>Live TP Levels</span><span id="levDir">—</span></div>
         <div id="levRows"><div class="lrow"><span class="lk">Waiting for live lean…</span><b>—</b></div></div>
-        <p class="levNote">Entry ref = last close · risk R = ATR 14 · TP1/TP2/TP3 = +1R/+2R/+3R in the lean direction. Study levels only — not advice.</p>
+        <p class="levNote">Entry ref = last close · risk R = ATR 14 · TP1/TP2/TP3 = +1R/+2R/+3R in the lean direction. Pullback limit = shadow 0.5R entry idea (see Forward Proof). Est. cost uses normal taker round-trip rates. Study levels only — not advice.</p>
       </div>
       <div class="readCards" id="readCards"></div>
       <p id="readText"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Forward Proof — Live Journal</h2>
+      <dl id="fwdStats"><div class="vrow"><dt>Forward journal</dt><dd>connecting…</dd></div></dl>
+      <dl id="fwdList"></dl>
+      <p class="note">The server journals every confirmed signal the moment it fires and scores it honestly as price plays out — <b>Baseline</b> (market entry) vs <b>Pullback shadow</b> (the 0.5R limit idea, live paper only). Wins and losses both shown, costs subtracted. Study only — not advice.</p>
     </section>
 
     <section class="panel">
@@ -133,6 +140,6 @@
 </footer>
 
 <script src="indicators.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

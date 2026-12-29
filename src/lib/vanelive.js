@@ -121,6 +121,8 @@ class LiveEngine extends EventEmitter {
       const price = parseFloat(row.lastPrice);
       if (!isFinite(price)) continue;
       inst.change24 = parseFloat(row.priceChangePercent);
+      const bp2 = parseFloat(row.bidPrice), ap2 = parseFloat(row.askPrice);
+      if (bp2 > 0 && ap2 > bp2) { inst.bid = bp2; inst.ask = ap2; inst.spreadAt = now; }   /* v2.3.102 real spread */
       inst.sessionHigh = parseFloat(row.highPrice) || price;
       inst.sessionLow = parseFloat(row.lowPrice) || price;
       if (inst.tickCount === 0) inst.sessionOpen = parseFloat(row.openPrice) || price;
@@ -149,6 +151,7 @@ class LiveEngine extends EventEmitter {
           const b = +(p.bids && p.bids[0] && p.bids[0].price), a = +(p.asks && p.asks[0] && p.asks[0].price);
           if (!(b > 0 && a > 0)) continue;
           inst.feedNow = 'OANDA'; inst.oandaOkAt = now;
+          if (a > b) { inst.bid = b; inst.ask = a; inst.spreadAt = now; }   /* v2.3.102 real spread */
           this.applyTick(inst, (b + a) / 2, inst.volume * 0.02, Date.parse(p.time) || now, true);
           n++;
         }
@@ -290,6 +293,7 @@ class LiveEngine extends EventEmitter {
     const lean = clamp(mom * 8, -1, 1);
     return {
       id: inst.id, label: inst.label, source: inst.source, feed: inst.feedNow || inst.feed, feedLive: !!(inst.lastRealAt && Date.now() - inst.lastRealAt < 90000), staleMs: inst.lastRealAt ? Date.now() - inst.lastRealAt : null, dp: inst.dp,
+      spreadPct: (inst.bid && inst.ask && inst.ask > inst.bid && inst.price) ? +(((inst.ask - inst.bid) / inst.price) * 100).toFixed(4) : null, spreadAt: inst.spreadAt || null,
       price: rp(inst.price, inst.dp),
       change: +change.toFixed(3),
       high: rp(inst.sessionHigh, inst.dp), low: rp(inst.sessionLow, inst.dp),
