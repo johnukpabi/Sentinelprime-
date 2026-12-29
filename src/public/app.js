@@ -5046,6 +5046,7 @@ window.PRIME_GO = function (p, o) {
     if (!p) return 'prime';
     if (p === 'chat') { try { if (!document.querySelector('#jvO.on') && window.JOHN) JOHN.close(); } catch {} window.PCHAT && PCHAT.open(); return 'chat'; }
     if (p === 'john') { window.JOHN && JOHN.open(); return 'john'; }
+    if (p === 'vane') { try { location.href = '/vane/'; } catch (e) {} return 'vane'; }   /* v2.3.89 Vane Sentinel page */
     const t = T[p]; if (!t) return '';
     if (t === 'owner' && !(typeof ME !== 'undefined' && ME && ME.owner)) return '';
     if (!document.querySelector('#jvO.on')) { try { window.JOHN && JOHN.close(); } catch {} }   // John's voice screen open → he keeps talking; the page changes behind it

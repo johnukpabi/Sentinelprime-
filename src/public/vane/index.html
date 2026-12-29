@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vane Sentinel — Live Indicator Desk</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="medallion">V</div>
+    <div>
+      <b class="wordmark">VANE SENTINEL</b>
+      <small>Live Indicator Desk</small>
+    </div>
+  </div>
+  <div class="status">
+    <span class="pill gold" id="sourcePill">— LIVE</span>
+    <span class="pill" id="connPill"><span class="dot"></span><span id="connText">CONNECTING</span></span>
+    <span id="clock">— Lagos</span>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="chip"><small>Last price</small><b id="tkPrice">—</b></div>
+  <div class="chip"><small>Change (visible)</small><b id="tkChange">—</b></div>
+  <div class="chip"><small>High</small><b id="tkHigh">—</b></div>
+  <div class="chip"><small>Low</small><b id="tkLow">—</b></div>
+  <div class="chip"><small>ATR 14</small><b id="tkAtr">—</b></div>
+</div>
+
+<main class="layout">
+  <aside class="panel">
+    <h2>Live Watchlist <span class="hcount" id="watchCount"></span></h2>
+    <div id="watchList"><p class="note" style="margin-top:0">Connecting to the live stream…</p></div>
+    <p class="note">Every row streams tick-by-tick from the server. Tap a row to bring that instrument onto the desk. <b style="color:#7dd3fc">REAL</b> = live market data · <b style="color:#f4d67a">PAPER</b> = live server engine.</p>
+  </aside>
+
+  <section class="panel">
+    <div class="chartHead">
+      <div>
+        <h2 id="chartTitle">Live chart</h2>
+        <p id="chartSub">Loading live candles…</p>
+      </div>
+      <div class="tfbar" id="tfbar">
+        <button type="button" class="tfbtn" data-tf="5s">5s</button>
+        <button type="button" class="tfbtn" data-tf="15s">15s</button>
+        <button type="button" class="tfbtn active" data-tf="1m">1m</button>
+        <button type="button" class="tfbtn" data-tf="5m">5m</button>
+        <button type="button" class="tfbtn" data-tf="15m">15m</button>
+        <button type="button" class="tfbtn" data-tf="1H">1H</button>
+      </div>
+      <div class="headprice">
+        <div class="bp" id="bigPrice">—</div>
+        <div class="bc" id="bigChg1">—</div>
+        <div class="bc" id="bigChg2">—</div>
+      </div>
+    </div>
+
+    <div class="symtabs" id="symTabs"></div>
+
+    <div class="ovpills" id="ovPills">
+      <button type="button" class="ovpill on" id="ovEMA9"><i style="background:#f4d67a"></i>EMA 9</button>
+      <button type="button" class="ovpill on" id="ovEMA21"><i style="background:#e8eef8"></i>EMA 21</button>
+      <button type="button" class="ovpill on" id="ovSMA50"><i style="background:#fb923c"></i>SMA 50</button>
+      <button type="button" class="ovpill on" id="ovBands"><i class="hollow"></i>Bands</button>
+      <button type="button" class="ovpill on" id="ovVWAP"><i style="background:#38bdf8"></i>VWAP</button>
+    </div>
+
+    <div class="readout" id="hoverRead">Hover the chart for candle values · chart times in UTC</div>
+    <canvas id="priceChart"></canvas>
+
+    <div class="subpanel">
+      <div class="subHead">
+        <div class="indtabs">
+          <button type="button" class="indtab active" data-ind="rsi">RSI</button>
+          <button type="button" class="indtab" data-ind="macd">MACD</button>
+          <button type="button" class="indtab" data-ind="stoch">Stoch</button>
+        </div>
+        <span class="indHelp" id="indHelp">RSI 14. Above 70 is stretched. Below 30 is washed out.</span>
+        <span id="indVal"></span>
+      </div>
+      <canvas id="indChart"></canvas>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h2>Tape Read — Live</h2>
+      <div class="readHead">
+        <div id="leanBig">—</div>
+        <div id="voteText"></div>
+      </div>
+      <div class="meter"><div id="scoreFill"></div></div>
+      <div class="meterLabels"><span>Offer</span><span>Bid</span></div>
+      <div id="scoreText" style="color:var(--muted);font-size:12px;margin-top:5px"></div>
+      <div class="levels">
+        <div class="levHead"><span>Live TP Levels</span><span id="levDir">—</span></div>
+        <div id="levRows"><div class="lrow"><span class="lk">Waiting for live lean…</span><b>—</b></div></div>
+        <p class="levNote">Entry ref = last close · risk R = ATR 14 · TP1/TP2/TP3 = +1R/+2R/+3R in the lean direction. Study levels only — not advice.</p>
+      </div>
+      <div class="readCards" id="readCards"></div>
+      <p id="readText"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Latest Values</h2>
+      <dl id="values"></dl>
+    </section>
+
+    <section class="panel">
+      <h2>Live Session</h2>
+      <dl>
+        <div class="vrow"><dt>Stream</dt><dd id="lsStream">connecting…</dd></div>
+        <div class="vrow"><dt>Ticks received</dt><dd id="lsTicks">0</dd></div>
+        <div class="vrow"><dt>Last tick</dt><dd id="lsLast">—</dd></div>
+        <div class="vrow"><dt>Desk uptime</dt><dd id="lsUptime">—</dd></div>
+      </dl>
+      <p class="note">The tape read and every indicator recompute on each tick using closed + forming candles only — no lookahead. Paper instruments are generated by this server in real time for study; they are not a broker feed.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  Live prints for study. Periods are the classics: EMA 9/21, SMA 50, Bollinger 20/2, RSI 14,
+  MACD 12/26/9, stochastic 14/3. Instruments badged REAL stream live market data; PAPER instruments
+  run on a live engine on this server. Not a live broker feed and not advice.
+</footer>
+
+<script src="indicators.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
