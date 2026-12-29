@@ -882,7 +882,7 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
       if (!d || !d.modes) { el.innerHTML = '<div class="vrow"><dt>Forward journal</dt><dd>offline</dd></div>'; return; }
       const row = (name, m) => '<div class="vrow"><dt>' + name + '</dt><dd>' + (m.n ? (m.tp1HitPct + '% TP1 · ' + fmtR(m.avgNetR) + ' avg net') : 'no resolved yet') + '</dd></div>' +
         '<div class="vrow"><dt>Open / pending</dt><dd>' + m.open + ' / ' + m.pending + '</dd></div>';
-      el.innerHTML = '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
+      el.innerHTML = (d.scan ? '<div class="vrow"><dt>Auto-scan</dt><dd>' + d.scan + ' instruments \u00B7 alerts on</dd></div>' : '') + '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
       const list = $('fwdList');
       if (list) list.innerHTML = (d.recent && d.recent.length) ? d.recent.map(e => '<div class="vrow"><dt>' + e.sym + ' ' + e.tf + ' ' + e.dir + ' · ' + e.mode + '</dt><dd>' + (e.status === 'resolved' ? fmtR(e.netR) + ' net' : e.status) + '</dd></div>').join('') : '';
     }).catch(() => {});

@@ -81,12 +81,18 @@ function create(opts) {
   let entries = [];
   try { if (fs.existsSync(file)) { const d = JSON.parse(fs.readFileSync(file, 'utf8')); if (Array.isArray(d.entries)) entries = d.entries; } } catch (e) { log('[VANEFWD] load failed: ' + e.message); }
   let dirty = false, ticking = false, timer = null, bootTimer = null;
-  const SYMS = (() => { try { return require('./vanelive').INSTRUMENTS.map(x => x.id); } catch (e) { return []; } })();
+  const EXTRA = Array.isArray(opts.extra) ? opts.extra : [];
+  const EXTRA_MAP = new Map(EXTRA.map(x => [x.sym, x]));
+  const EXTRA_COUNT = EXTRA.length;
+  const SYMS = (() => { let base = []; try { base = require('./vanelive').INSTRUMENTS.map(x => x.id); } catch (e) {}
+    const out = [...base]; for (const x of EXTRA) if (!out.includes(x.sym)) out.push(x.sym); return out; })();   /* v2.3.105: whole-universe auto-scan */
+  function inSession2(sym, tMs) { if (opts.sessionFor) { try { const v = opts.sessionFor(sym, tMs); if (v != null) return v; } catch (e) {} } return inSession(sym, tMs); }
+  function costOf(sym) { if (opts.costFor) { try { const c = opts.costFor(sym); if (c > 0) return c; } catch (e) {} } return COST_RT[sym] || 0.0005; }
 
   function save() {
     if (!dirty) return; dirty = false;
     try {
-      if (entries.length > 600) entries = entries.slice(-600);
+      if (entries.length > 2500) entries = entries.slice(-2500);
       const tmp = file + '.tmp';
       fs.writeFileSync(tmp, JSON.stringify({ v: 1, savedAt: new Date().toISOString(), entries }));
       fs.renameSync(tmp, file);
@@ -160,7 +166,12 @@ function create(opts) {
       const cache = new Map();
       const get = async (s2, t2) => {
         const k = s2 + '|' + t2;
-        if (!cache.has(k)) { try { const d = await vane.getCandles(s2, t2); cache.set(k, (d && d.candles) || []); } catch (e) { cache.set(k, []); } }
+        if (!cache.has(k)) {
+          try {
+            if (EXTRA_MAP.has(s2) && opts.fetchExtra) { const bars = await opts.fetchExtra(s2, t2); cache.set(k, Array.isArray(bars) ? bars : []); }
+            else { const d = await vane.getCandles(s2, t2); cache.set(k, (d && d.candles) || []); }
+          } catch (e) { cache.set(k, []); }
+        }
         return cache.get(k);
       };
       for (const sym of SYMS) {
@@ -186,7 +197,7 @@ function create(opts) {
             if (Math.abs(rd.score) < 1.2 || agree < 4) continue;
             if (dir === 'LONG' && rd.rsi != null && rd.rsi > 75) continue;
             if (dir === 'SHORT' && rd.rsi != null && rd.rsi < 25) continue;
-            if (!inSession(sym, signalT + TFMS[tf])) continue;
+            if (!inSession2(sym, signalT + TFMS[tf])) continue;   /* v2.3.105 per-market sessions */
             const htfArr0 = await get(sym, '1H');
             const hb = htfBias(tf === '1H' ? agg4H(htfArr0) : htfArr0);
             if (dir === 'LONG' && !(hb > 0)) continue;
@@ -205,7 +216,7 @@ function create(opts) {
             entries.push({
               id, mode: 'baseline', sym, tf, dir, signalT, entry, risk: r4(risk),
               stop: entry - sgn * risk, tp1: entry + sgn * risk,
-              costR: r4(entry * (COST_RT[sym] || 0.0005) / risk),
+              costR: r4(entry * costOf(sym) / risk),
               expiresAt: signalT + TFMS[tf] + EXPIRY[tf] * TFMS[tf],
               status: 'open', createdAt: Date.now()
             });
@@ -214,12 +225,13 @@ function create(opts) {
               id: id + '-PB', mode: 'pullback', sym, tf, dir, signalT, entry, risk: r4(risk),
               fill, riskFF: r4(riskFF), stop: entry - sgn * risk, tp1: fill + sgn * riskFF,
               missed: entry + sgn * risk,
-              costR: r4(fill * (COST_RT[sym] || 0.0005) / riskFF),
+              costR: r4(fill * costOf(sym) / riskFF),
               windowEndT: signalT + WINDOW[tf] * TFMS[tf],
               expiresAt: signalT + TFMS[tf] + (WINDOW[tf] + EXPIRY[tf]) * TFMS[tf],
               status: 'pending', createdAt: Date.now()
             });
             dirty = true;
+            try { if (opts.onSignal) opts.onSignal(entries[entries.length - 2]); } catch (e) {}   /* v2.3.105 phone alert */
             log(`[VANEFWD] signal ${id} ${dir} entry=${entry} risk=${r4(risk)} (baseline + pullback shadow journaled)`);
           } catch (e) { log(`[VANEFWD] ${sym}: ${e.message}`); }
         }
@@ -248,7 +260,7 @@ function create(opts) {
   }
   function getState() {
     return {
-      ok: true, at: new Date().toISOString(), total: entries.length,
+      ok: true, at: new Date().toISOString(), total: entries.length, scan: SYMS.length, scanExtra: EXTRA_COUNT,
       modes: { baseline: modeStats('baseline'), pullback: modeStats('pullback') },
       recent: entries.slice(-15).reverse().map(e => ({
         id: e.id, mode: e.mode, sym: e.sym, tf: e.tf, dir: e.dir, status: e.status,
@@ -264,7 +276,7 @@ function create(opts) {
   function start() {
     if (timer) return;
     bootTimer = setTimeout(() => { tick().catch(e => log('[VANEFWD] tick: ' + e.message)); }, 20000);
-    timer = setInterval(() => { tick().catch(e => log('[VANEFWD] tick: ' + e.message)); }, 60000);
+    timer = setInterval(() => { tick().catch(e => log('[VANEFWD] tick: ' + e.message)); }, 30000);   /* v2.3.105: 30s cycles = signals within ~30s of confirm */
     log(`[VANEFWD] on: ${SYMS.length} symbols x ${Object.keys(TFMS).join('/')}tf, journal=${entries.length} loaded`);
   }
   function stop() { if (timer) clearInterval(timer); if (bootTimer) clearTimeout(bootTimer); timer = null; save(); }
