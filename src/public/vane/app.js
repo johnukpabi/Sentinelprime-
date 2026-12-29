@@ -876,6 +876,21 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
 
   /* ---------------- forward proof panel (v2.3.102 server journal) ---------------- */
   function fmtR(v) { return v == null ? '—' : (v > 0 ? '+' : '') + (+v).toFixed(2) + 'R'; }
+  /* v2.3.110 in-page instant alert (owner: not seeing spider alerts) - banner + beep + vibrate + Notification-if-granted whenever the spider's lastSignalAt advances */
+  let lastSeenSignalAt = null, vaneAlertTimer = null, vaneAudioCtx = null;
+  function vaneBeep() { try { vaneAudioCtx = vaneAudioCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vaneAudioCtx.createOscillator(), g = vaneAudioCtx.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g); g.connect(vaneAudioCtx.destination); o.start(); o.stop(vaneAudioCtx.currentTime + 0.25); } catch (e) {} }
+  function vaneInstantAlert(sig) {
+    const el = $('vaneAlert'); if (!el) return;
+    const txt = '\u{1F4E1} VANE SIGNAL \u00B7 ' + (sig ? (sig.dir + ' ' + sig.sym + ' ' + sig.tf) : '') + ' \u2014 tap to dismiss';
+    el.textContent = txt; el.style.display = '';
+    try { if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 200]); } catch (e) {}
+    vaneBeep();
+    try { if (window.Notification && Notification.permission === 'granted') new Notification('\u{1F4E1} VANE SIGNAL', { body: txt, tag: 'vane-page' }); } catch (e) {}
+    clearTimeout(vaneAlertTimer); vaneAlertTimer = setTimeout(() => { el.style.display = 'none'; }, 15000);
+    el.onclick = () => { el.style.display = 'none'; };
+  }
+  window.__vaneFireAlert = vaneInstantAlert;
+  document.addEventListener('pointerdown', function permOnce() { document.removeEventListener('pointerdown', permOnce); try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} });
   function fetchForward() {
     const el = $('fwdStats'); if (!el) return;
     fetch('/api/vane/forward', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
@@ -890,6 +905,10 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
         if (fEl) fEl.style.width = pct + '%';
         if (sEl) sEl.textContent = sp.scanned + '/' + sp.total + ' checks this sweep \u00B7 ' + sp.found + ' found \u00B7 ' + (sp.lastSignal ? ('last: ' + sp.lastSignal.sym + ' ' + sp.lastSignal.tf + ' ' + sp.lastSignal.dir) : 'no signal yet this session');
         if (dot) dot.classList.toggle('on', !!sp.hunting);
+        const fEl2 = $('spiderFound'); if (fEl2) fEl2.textContent = 'Signals found by the spider: ' + sp.found + ' \u00B7 journal entries: ' + d.total + ' \u00B7 your phone is alerted on each find';
+        const lEl = $('spiderLast'); if (lEl) lEl.textContent = sp.lastSignal ? ('Last find: ' + sp.lastSignal.dir + ' ' + sp.lastSignal.sym + ' ' + sp.lastSignal.tf + ' \u00B7 ' + new Date(sp.lastSignal.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' Lagos') : 'No signal found yet \u2014 spider keeps hunting every instrument.';
+        const ft = $('fwdTop'); if (ft) { const b = d.modes.baseline, pb = d.modes.pullback; ft.textContent = 'Forward proof \u2192 Baseline: ' + (b.n ? (b.tp1HitPct + '% TP1 \u00B7 ' + fmtR(b.avgNetR) + ' avg net over ' + b.n + ' resolved') : 'no resolved yet') + ' \u00B7 Pullback shadow: ' + (pb.n ? (pb.tp1HitPct + '% TP1 \u00B7 ' + fmtR(pb.avgNetR) + ' over ' + pb.n) : 'no resolved yet') + ' \u00B7 full journal below'; }
+        if (sp.lastSignalAt) { if (lastSeenSignalAt === null) lastSeenSignalAt = sp.lastSignalAt; else if (sp.lastSignalAt > lastSeenSignalAt) { lastSeenSignalAt = sp.lastSignalAt; vaneInstantAlert(sp.lastSignal); } }
       }
       el.innerHTML = (d.scan ? '<div class="vrow"><dt>Auto-scan</dt><dd>' + d.scan + ' instruments \u00B7 alerts on</dd></div>' : '') + '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
       const list = $('fwdList');

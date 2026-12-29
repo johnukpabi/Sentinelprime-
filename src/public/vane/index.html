@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vane Sentinel — Live Indicator Desk</title>
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
 <header class="topbar">
@@ -24,6 +24,11 @@
     <span class="sessline" id="headSess"></span>
   </div>
 </header>
+
+<div id="spiderCard">
+  <div class="spider"><span class="spiderDot"></span><b id="spiderTitle">Spider waking…</b><div class="spiderBar"><i id="spiderFill"></i></div><div id="spiderSub" class="spiderSub">warming up the hunt…</div><div id="spiderFound" class="spiderSub"></div><div id="spiderLast" class="spiderSub"></div><div id="fwdTop" class="spiderSub"></div></div>
+</div>
+<div id="vaneAlert" role="alert" style="display:none"></div>
 
 <div class="ticker">
   <div class="chip"><small>Last price</small><b id="tkPrice">—</b></div>
@@ -111,7 +116,7 @@
 
     <section class="panel">
       <h2>Forward Proof — Live Journal</h2>
-      <div class="spider"><span class="spiderDot"></span><b id="spiderTitle">Spider waking…</b><div class="spiderBar"><i id="spiderFill"></i></div><div id="spiderSub" class="spiderSub">warming up the hunt…</div></div>
+      <!-- v2.3.110: spider card moved to page top (owner could not see it buried below the journal); summary lines live in #spiderCard there -->
       <dl id="fwdStats"><div class="vrow"><dt>Forward journal</dt><dd>connecting…</dd></div></dl>
       <dl id="fwdList"></dl>
       <p class="note">The server journals every confirmed signal the moment it fires and scores it honestly as price plays out — <b>Baseline</b> (market entry) vs <b>Pullback shadow</b> (the 0.5R limit idea, live paper only). Wins and losses both shown, costs subtracted. Auto-scans every instrument and alerts your phone on new signals. Study only — not advice.</p>
@@ -142,6 +147,6 @@
 </footer>
 
 <script src="indicators.js?v=2"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

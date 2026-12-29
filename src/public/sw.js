@@ -1,5 +1,5 @@
 // SENTINEL FX PRIME service worker: app-shell cache + signal push notifications.
-const CACHE = 'sentinel-fxprime-v2-2-29';   /* v2.3.109: refresh for /s3/ swing-stop board config */   /* v2.3.108: refresh for SIGNAL BOARD orbit seat + /s3/ FX flow fix */   /* v2.3.107: refresh for the /s3/ signal board entry */   /* v2.3.104: force app-shell refresh so v2.3.103/104 Vane fixes reach phones (owner saw stale tight stop) */   /* v2.3.88: fresh app shell so the Eye session gate (tested hours 8:00–22:00 Lagos) reaches phones at once */
+const CACHE = 'sentinel-fxprime-v2-2-30';   /* v2.3.110: refresh for VANE push-alert fix + spider card on top */   /* v2.3.109: refresh for /s3/ swing-stop board config */   /* v2.3.108: refresh for SIGNAL BOARD orbit seat + /s3/ FX flow fix */   /* v2.3.107: refresh for the /s3/ signal board entry */   /* v2.3.104: force app-shell refresh so v2.3.103/104 Vane fixes reach phones (owner saw stale tight stop) */   /* v2.3.88: fresh app shell so the Eye session gate (tested hours 8:00–22:00 Lagos) reaches phones at once */
 const SHELL = ['/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 /* v2.2.04: the Christmas dresser must never be frozen by this cache */
 const NEVER_CACHE = /\/(?:dress|xmas|reviews|mp|lotpro|goat)\.js/i;
@@ -45,6 +45,7 @@ self.addEventListener('push', e => {
       }
       else if (s && s.tp) { const basis = s.tpMode === 'gb' ? 'completed 5m close' : '5m candle high/low touch', feed = s.feed === 'oanda' ? 'OANDA' : s.feed === 'okx' ? 'OKX' : s.feed === 'deriv' ? 'Deriv' : s.feed === 'yahoo' ? 'Yahoo' : 'signal'; title = `🎯 ${s.sym} ${s.dir} · ${feed} TP${s.k} tracker update`; body = `TP${s.k} ${s.px} registered by ${basis} on the ${feed} feed. Signal levels may come from a different feed; this is not a broker fill.`; tag = 'tp-' + s.id; url = '/?sym=' + encodeURIComponent(s.sym); }
       else if (s && s.exit) { const feed = s.feed === 'oanda' ? 'OANDA' : s.feed === 'okx' ? 'OKX' : s.feed === 'deriv' ? 'Deriv' : s.feed === 'yahoo' ? 'Yahoo' : 'signal'; title = `${s.pts >= 0 ? '✅' : '⚠️'} ${s.sym} ${s.dir} · TRACKER ${s.status} · ${feed}`; body = `Signal tracker exit ${s.px} · ${s.pts > 0 ? '+' : ''}${s.pts} pts · ${s.why}. No broker order was placed or closed.`; tag = 'x-' + s.id; url = '/?sym=' + encodeURIComponent(s.sym); }
+      else if (s && s.vane) { title = s.title || '\u{1F4E1} VANE SIGNAL'; body = s.body || ''; tag = s.id ? ('vane-' + s.id) : 'vane'; url = '/vane/'; }   /* v2.3.110 owner: spider alerts fell into generic sym branch -> 'SL undefined' garble; now readable + opens /vane/ */
       else if (s && s.sym) {
         const g = s.grade === 'A+' ? '🔒 A+' : s.grade === 'B+' ? '⭐ B+' : '👁 B';
         title = `${s.dir === 'BUY' ? '🟢' : '🔴'} ${s.dir} ${s.sym} · ⛔ SL ${s.sl} · ${s.fam ? 'PRIME ' + s.fam : s.route}${s.pq != null ? ' · Q' + s.pq : ''}`;

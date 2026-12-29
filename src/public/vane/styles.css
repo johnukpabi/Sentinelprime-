@@ -233,3 +233,10 @@ t-size:17px}
 .spiderBar{height:6px;background:rgba(148,163,184,.15);border-radius:99px;overflow:hidden;margin:8px 0 6px}
 .spiderBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8912f,#f4d67a);transition:width .4s ease}
 .spiderSub{color:var(--muted);font-size:12px}
+
+/* v2.3.110 spider card on top + instant alert banner (owner: not seeing what was asked for) */
+#spiderCard{margin:12px 22px 0;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:12px 14px;background:linear-gradient(180deg,#141003,#05050a)}
+#spiderCard .spider{margin:0}
+#spiderCard .spiderSub{margin-top:3px}
+#vaneAlert{margin:10px 22px 0;border:2px solid #f4d67a;border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,#3a2c07,#141003);color:#fbe9a7;font-weight:700;letter-spacing:.04em;cursor:pointer;animation:vaneAlertFlash .7s ease-in-out infinite alternate}
+@keyframes vaneAlertFlash{from{box-shadow:0 0 0 rgba(244,214,122,0)}to{box-shadow:0 0 22px rgba(244,214,122,.55)}}
