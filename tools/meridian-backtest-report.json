@@ -1,0 +1,893 @@
+{
+ "generated": "2026-12-29T11:49:41Z",
+ "rules": "FROZEN desk logic (v2.3.108): snapshotOf 5m + planFrom + progress management; horizon 288 bars (24h); same-bar stop-first, TP legs thirds, TP1->BE; cost round-trip % subtracted in R",
+ "costsRoundTripPct": {
+  "crypto": 0.002,
+  "EURUSD": 0.0002,
+  "GBPUSD": 0.0003,
+  "USDJPY": 0.0003,
+  "AUDUSD": 0.0003,
+  "USDCHF": 0.0004,
+  "USDCAD": 0.0004,
+  "NZDUSD": 0.0004
+ },
+ "aggregateCrypto": {
+  "n": 66003,
+  "tp1HitPct": 49.7,
+  "tp3Pct": 15.0,
+  "grossAvgR": -0.0289,
+  "netAvgR": -0.4137,
+  "netSumR": -27306.19,
+  "avgCostR": 0.3849,
+  "outcomes": {
+   "TP3": 9922,
+   "STOP": 33111,
+   "BE": 22423,
+   "TIMEOUT": 547
+  },
+  "half1Net": {
+   "n": 33001,
+   "tp1HitPct": 50.1,
+   "grossAvgR": -0.0082,
+   "netAvgR": -0.3568,
+   "netSumR": -11773.79,
+   "avgCostR": 0.3486
+  },
+  "half2Net": {
+   "n": 33002,
+   "tp1HitPct": 49.3,
+   "grossAvgR": -0.0495,
+   "netAvgR": -0.4707,
+   "netSumR": -15532.4,
+   "avgCostR": 0.4211
+  }
+ },
+ "aggregateFXshort": {
+  "n": 3030,
+  "tp1HitPct": 48.8,
+  "tp3Pct": 16.7,
+  "grossAvgR": -0.0125,
+  "netAvgR": -0.5065,
+  "netSumR": -1534.78,
+  "avgCostR": 0.494,
+  "outcomes": {
+   "BE": 959,
+   "TP3": 507,
+   "STOP": 1542,
+   "TIMEOUT": 22
+  },
+  "half1Net": {
+   "n": 1515,
+   "tp1HitPct": 50.9,
+   "grossAvgR": 0.0105,
+   "netAvgR": -0.5026,
+   "netSumR": -761.37,
+   "avgCostR": 0.5131
+  },
+  "half2Net": {
+   "n": 1515,
+   "tp1HitPct": 46.8,
+   "grossAvgR": -0.0355,
+   "netAvgR": -0.5105,
+   "netSumR": -773.41,
+   "avgCostR": 0.475
+  }
+ },
+ "cryptoWithTrend": {
+  "n": 39869,
+  "tp1HitPct": 50.2,
+  "tp3Pct": 15.3,
+  "grossAvgR": -0.021,
+  "netAvgR": -0.419,
+  "netSumR": -16703.39,
+  "avgCostR": 0.3979,
+  "outcomes": {
+   "TP3": 6092,
+   "STOP": 19831,
+   "BE": 13733,
+   "TIMEOUT": 213
+  },
+  "half1Net": {
+   "n": 19934,
+   "tp1HitPct": 50.7,
+   "grossAvgR": 0.0002,
+   "netAvgR": -0.3595,
+   "netSumR": -7166.67,
+   "avgCostR": 0.3597
+  },
+  "half2Net": {
+   "n": 19935,
+   "tp1HitPct": 49.6,
+   "grossAvgR": -0.0423,
+   "netAvgR": -0.4784,
+   "netSumR": -9536.72,
+   "avgCostR": 0.4361
+  }
+ },
+ "cryptoCounterTrend": {
+  "n": 26134,
+  "tp1HitPct": 49.0,
+  "tp3Pct": 14.7,
+  "grossAvgR": -0.0408,
+  "netAvgR": -0.4057,
+  "netSumR": -10602.8,
+  "avgCostR": 0.3649,
+  "outcomes": {
+   "TP3": 3830,
+   "STOP": 13280,
+   "BE": 8690,
+   "TIMEOUT": 334
+  },
+  "half1Net": {
+   "n": 13067,
+   "tp1HitPct": 49.4,
+   "grossAvgR": -0.0194,
+   "netAvgR": -0.3488,
+   "netSumR": -4558.34,
+   "avgCostR": 0.3294
+  },
+  "half2Net": {
+   "n": 13067,
+   "tp1HitPct": 48.6,
+   "grossAvgR": -0.0622,
+   "netAvgR": -0.4626,
+   "netSumR": -6044.46,
+   "avgCostR": 0.4004
+  }
+ },
+ "cryptoBuy": {
+  "n": 31821,
+  "tp1HitPct": 48.7,
+  "tp3Pct": 14.7,
+  "grossAvgR": -0.0492,
+  "netAvgR": -0.435,
+  "netSumR": -13841.71,
+  "avgCostR": 0.3858,
+  "outcomes": {
+   "TP3": 4680,
+   "STOP": 16298,
+   "BE": 10576,
+   "TIMEOUT": 267
+  },
+  "half1Net": {
+   "n": 15910,
+   "tp1HitPct": 49.3,
+   "grossAvgR": -0.023,
+   "netAvgR": -0.3745,
+   "netSumR": -5958.52,
+   "avgCostR": 0.3515
+  },
+  "half2Net": {
+   "n": 15911,
+   "tp1HitPct": 48.1,
+   "grossAvgR": -0.0753,
+   "netAvgR": -0.4955,
+   "netSumR": -7883.19,
+   "avgCostR": 0.4202
+  }
+ },
+ "cryptoSell": {
+  "n": 34182,
+  "tp1HitPct": 50.7,
+  "tp3Pct": 15.3,
+  "grossAvgR": -0.01,
+  "netAvgR": -0.3939,
+  "netSumR": -13464.48,
+  "avgCostR": 0.384,
+  "outcomes": {
+   "TP3": 5242,
+   "STOP": 16813,
+   "BE": 11847,
+   "TIMEOUT": 280
+  },
+  "half1Net": {
+   "n": 17091,
+   "tp1HitPct": 50.8,
+   "grossAvgR": 0.0018,
+   "netAvgR": -0.3415,
+   "netSumR": -5836.24,
+   "avgCostR": 0.3433
+  },
+  "half2Net": {
+   "n": 17091,
+   "tp1HitPct": 50.6,
+   "grossAvgR": -0.0217,
+   "netAvgR": -0.4463,
+   "netSumR": -7628.25,
+   "avgCostR": 0.4247
+  }
+ },
+ "results": {
+  "BTCUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5774,
+    "tp1HitPct": 49.4,
+    "tp3Pct": 15.1,
+    "grossAvgR": -0.0259,
+    "netAvgR": -0.7793,
+    "netSumR": -4499.92,
+    "avgCostR": 0.7534,
+    "outcomes": {
+     "TP3": 873,
+     "STOP": 2902,
+     "BE": 1933,
+     "TIMEOUT": 66
+    },
+    "half1Net": {
+     "n": 2887,
+     "tp1HitPct": 49.3,
+     "grossAvgR": -0.0142,
+     "netAvgR": -0.7641,
+     "netSumR": -2206.07,
+     "avgCostR": 0.7499
+    },
+    "half2Net": {
+     "n": 2887,
+     "tp1HitPct": 49.6,
+     "grossAvgR": -0.0377,
+     "netAvgR": -0.7945,
+     "netSumR": -2293.85,
+     "avgCostR": 0.7569
+    }
+   }
+  },
+  "ETHUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5475,
+    "tp1HitPct": 49.6,
+    "tp3Pct": 15.3,
+    "grossAvgR": -0.023,
+    "netAvgR": -0.4478,
+    "netSumR": -2451.84,
+    "avgCostR": 0.4249,
+    "outcomes": {
+     "BE": 1834,
+     "TP3": 839,
+     "STOP": 2748,
+     "TIMEOUT": 54
+    },
+    "half1Net": {
+     "n": 2737,
+     "tp1HitPct": 49.9,
+     "grossAvgR": -0.0123,
+     "netAvgR": -0.3734,
+     "netSumR": -1021.96,
+     "avgCostR": 0.3611
+    },
+    "half2Net": {
+     "n": 2738,
+     "tp1HitPct": 49.3,
+     "grossAvgR": -0.0336,
+     "netAvgR": -0.5222,
+     "netSumR": -1429.88,
+     "avgCostR": 0.4886
+    }
+   }
+  },
+  "SOLUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5132,
+    "tp1HitPct": 50.7,
+    "tp3Pct": 15.5,
+    "grossAvgR": -0.0059,
+    "netAvgR": -0.3371,
+    "netSumR": -1729.76,
+    "avgCostR": 0.3311,
+    "outcomes": {
+     "STOP": 2525,
+     "TP3": 793,
+     "BE": 1766,
+     "TIMEOUT": 48
+    },
+    "half1Net": {
+     "n": 2566,
+     "tp1HitPct": 51.2,
+     "grossAvgR": 0.0243,
+     "netAvgR": -0.2534,
+     "netSumR": -650.13,
+     "avgCostR": 0.2777
+    },
+    "half2Net": {
+     "n": 2566,
+     "tp1HitPct": 50.1,
+     "grossAvgR": -0.0362,
+     "netAvgR": -0.4207,
+     "netSumR": -1079.63,
+     "avgCostR": 0.3846
+    }
+   }
+  },
+  "XRPUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5448,
+    "tp1HitPct": 49.4,
+    "tp3Pct": 14.6,
+    "grossAvgR": -0.0398,
+    "netAvgR": -0.4175,
+    "netSumR": -2274.36,
+    "avgCostR": 0.3776,
+    "outcomes": {
+     "STOP": 2748,
+     "TP3": 796,
+     "BE": 1852,
+     "TIMEOUT": 52
+    },
+    "half1Net": {
+     "n": 2724,
+     "tp1HitPct": 49.9,
+     "grossAvgR": -0.0195,
+     "netAvgR": -0.3394,
+     "netSumR": -924.5,
+     "avgCostR": 0.3199
+    },
+    "half2Net": {
+     "n": 2724,
+     "tp1HitPct": 48.9,
+     "grossAvgR": -0.0602,
+     "netAvgR": -0.4955,
+     "netSumR": -1349.85,
+     "avgCostR": 0.4354
+    }
+   }
+  },
+  "BNBUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5649,
+    "tp1HitPct": 50.8,
+    "tp3Pct": 15.8,
+    "grossAvgR": -0.0009,
+    "netAvgR": -0.5749,
+    "netSumR": -3247.63,
+    "avgCostR": 0.574,
+    "outcomes": {
+     "BE": 1929,
+     "STOP": 2773,
+     "TP3": 893,
+     "TIMEOUT": 54
+    },
+    "half1Net": {
+     "n": 2824,
+     "tp1HitPct": 51.0,
+     "grossAvgR": 0.0084,
+     "netAvgR": -0.5356,
+     "netSumR": -1512.63,
+     "avgCostR": 0.544
+    },
+    "half2Net": {
+     "n": 2825,
+     "tp1HitPct": 50.7,
+     "grossAvgR": -0.0101,
+     "netAvgR": -0.6142,
+     "netSumR": -1735.01,
+     "avgCostR": 0.604
+    }
+   }
+  },
+  "ADAUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5388,
+    "tp1HitPct": 49.2,
+    "tp3Pct": 15.3,
+    "grossAvgR": -0.0325,
+    "netAvgR": -0.3074,
+    "netSumR": -1656.29,
+    "avgCostR": 0.2749,
+    "outcomes": {
+     "STOP": 2729,
+     "BE": 1786,
+     "TP3": 823,
+     "TIMEOUT": 50
+    },
+    "half1Net": {
+     "n": 2694,
+     "tp1HitPct": 48.1,
+     "grossAvgR": -0.0396,
+     "netAvgR": -0.2937,
+     "netSumR": -791.26,
+     "avgCostR": 0.2542
+    },
+    "half2Net": {
+     "n": 2694,
+     "tp1HitPct": 50.3,
+     "grossAvgR": -0.0254,
+     "netAvgR": -0.3211,
+     "netSumR": -865.03,
+     "avgCostR": 0.2957
+    }
+   }
+  },
+  "DOGEUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5328,
+    "tp1HitPct": 50.6,
+    "tp3Pct": 15.4,
+    "grossAvgR": -0.0042,
+    "netAvgR": -0.3235,
+    "netSumR": -1723.49,
+    "avgCostR": 0.3193,
+    "outcomes": {
+     "STOP": 2630,
+     "BE": 1822,
+     "TP3": 822,
+     "TIMEOUT": 54
+    },
+    "half1Net": {
+     "n": 2664,
+     "tp1HitPct": 52.3,
+     "grossAvgR": 0.0334,
+     "netAvgR": -0.234,
+     "netSumR": -623.27,
+     "avgCostR": 0.2673
+    },
+    "half2Net": {
+     "n": 2664,
+     "tp1HitPct": 48.9,
+     "grossAvgR": -0.0417,
+     "netAvgR": -0.413,
+     "netSumR": -1100.23,
+     "avgCostR": 0.3713
+    }
+   }
+  },
+  "AVAXUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5521,
+    "tp1HitPct": 49.1,
+    "tp3Pct": 15.0,
+    "grossAvgR": -0.0398,
+    "netAvgR": -0.3264,
+    "netSumR": -1801.98,
+    "avgCostR": 0.2866,
+    "outcomes": {
+     "BE": 1853,
+     "TP3": 829,
+     "STOP": 2803,
+     "TIMEOUT": 36
+    },
+    "half1Net": {
+     "n": 2760,
+     "tp1HitPct": 50.3,
+     "grossAvgR": -0.0078,
+     "netAvgR": -0.2522,
+     "netSumR": -696.15,
+     "avgCostR": 0.2445
+    },
+    "half2Net": {
+     "n": 2761,
+     "tp1HitPct": 48.0,
+     "grossAvgR": -0.0718,
+     "netAvgR": -0.4005,
+     "netSumR": -1105.83,
+     "avgCostR": 0.3287
+    }
+   }
+  },
+  "LINKUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5163,
+    "tp1HitPct": 48.2,
+    "tp3Pct": 14.5,
+    "grossAvgR": -0.0585,
+    "netAvgR": -0.3383,
+    "netSumR": -1746.63,
+    "avgCostR": 0.2798,
+    "outcomes": {
+     "STOP": 2667,
+     "BE": 1700,
+     "TP3": 750,
+     "TIMEOUT": 46
+    },
+    "half1Net": {
+     "n": 2581,
+     "tp1HitPct": 48.2,
+     "grossAvgR": -0.0614,
+     "netAvgR": -0.2891,
+     "netSumR": -746.1,
+     "avgCostR": 0.2277
+    },
+    "half2Net": {
+     "n": 2582,
+     "tp1HitPct": 48.1,
+     "grossAvgR": -0.0557,
+     "netAvgR": -0.3875,
+     "netSumR": -1000.53,
+     "avgCostR": 0.3318
+    }
+   }
+  },
+  "LTCUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5456,
+    "tp1HitPct": 49.3,
+    "tp3Pct": 13.7,
+    "grossAvgR": -0.059,
+    "netAvgR": -0.4126,
+    "netSumR": -2250.89,
+    "avgCostR": 0.3535,
+    "outcomes": {
+     "TP3": 747,
+     "STOP": 2761,
+     "BE": 1919,
+     "TIMEOUT": 29
+    },
+    "half1Net": {
+     "n": 2728,
+     "tp1HitPct": 49.3,
+     "grossAvgR": -0.0317,
+     "netAvgR": -0.3355,
+     "netSumR": -915.26,
+     "avgCostR": 0.3039
+    },
+    "half2Net": {
+     "n": 2728,
+     "tp1HitPct": 49.3,
+     "grossAvgR": -0.0864,
+     "netAvgR": -0.4896,
+     "netSumR": -1335.64,
+     "avgCostR": 0.4032
+    }
+   }
+  },
+  "DOTUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 5609,
+    "tp1HitPct": 49.1,
+    "tp3Pct": 14.2,
+    "grossAvgR": -0.0552,
+    "netAvgR": -0.3309,
+    "netSumR": -1855.96,
+    "avgCostR": 0.2757,
+    "outcomes": {
+     "STOP": 2854,
+     "BE": 1925,
+     "TP3": 797,
+     "TIMEOUT": 33
+    },
+    "half1Net": {
+     "n": 2804,
+     "tp1HitPct": 50.5,
+     "grossAvgR": -0.0152,
+     "netAvgR": -0.2843,
+     "netSumR": -797.11,
+     "avgCostR": 0.2691
+    },
+    "half2Net": {
+     "n": 2805,
+     "tp1HitPct": 47.6,
+     "grossAvgR": -0.0952,
+     "netAvgR": -0.3775,
+     "netSumR": -1058.85,
+     "avgCostR": 0.2823
+    }
+   }
+  },
+  "ATOMUSD": {
+   "bars": 210240,
+   "from": "2024-12-29",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 6060,
+    "tp1HitPct": 50.9,
+    "tp3Pct": 15.8,
+    "grossAvgR": -0.0042,
+    "netAvgR": -0.3412,
+    "netSumR": -2067.42,
+    "avgCostR": 0.337,
+    "outcomes": {
+     "STOP": 2971,
+     "BE": 2104,
+     "TP3": 960,
+     "TIMEOUT": 25
+    },
+    "half1Net": {
+     "n": 3030,
+     "tp1HitPct": 50.9,
+     "grossAvgR": 0.0151,
+     "netAvgR": -0.2915,
+     "netSumR": -883.34,
+     "avgCostR": 0.3067
+    },
+    "half2Net": {
+     "n": 3030,
+     "tp1HitPct": 50.9,
+     "grossAvgR": -0.0235,
+     "netAvgR": -0.3908,
+     "netSumR": -1184.08,
+     "avgCostR": 0.3673
+    }
+   }
+  },
+  "EURUSD": {
+   "bars": 16694,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 539,
+    "tp1HitPct": 50.8,
+    "tp3Pct": 17.6,
+    "grossAvgR": 0.0281,
+    "netAvgR": -0.3667,
+    "netSumR": -197.66,
+    "avgCostR": 0.3948,
+    "outcomes": {
+     "BE": 178,
+     "TP3": 95,
+     "STOP": 264,
+     "TIMEOUT": 2
+    },
+    "half1Net": {
+     "n": 269,
+     "tp1HitPct": 53.2,
+     "grossAvgR": 0.0621,
+     "netAvgR": -0.3418,
+     "netSumR": -91.95,
+     "avgCostR": 0.4039
+    },
+    "half2Net": {
+     "n": 270,
+     "tp1HitPct": 48.5,
+     "grossAvgR": -0.0057,
+     "netAvgR": -0.3915,
+     "netSumR": -105.71,
+     "avgCostR": 0.3858
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "GBPUSD": {
+   "bars": 16723,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 502,
+    "tp1HitPct": 47.6,
+    "tp3Pct": 16.1,
+    "grossAvgR": -0.0446,
+    "netAvgR": -0.6153,
+    "netSumR": -308.86,
+    "avgCostR": 0.5707,
+    "outcomes": {
+     "BE": 157,
+     "TP3": 81,
+     "STOP": 263,
+     "TIMEOUT": 1
+    },
+    "half1Net": {
+     "n": 251,
+     "tp1HitPct": 51.0,
+     "grossAvgR": -0.0266,
+     "netAvgR": -0.6221,
+     "netSumR": -156.16,
+     "avgCostR": 0.5956
+    },
+    "half2Net": {
+     "n": 251,
+     "tp1HitPct": 44.2,
+     "grossAvgR": -0.0626,
+     "netAvgR": -0.6084,
+     "netSumR": -152.71,
+     "avgCostR": 0.5458
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "USDJPY": {
+   "bars": 16661,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 316,
+    "tp1HitPct": 43.4,
+    "tp3Pct": 11.4,
+    "grossAvgR": -0.1721,
+    "netAvgR": -0.5656,
+    "netSumR": -178.73,
+    "avgCostR": 0.3935,
+    "outcomes": {
+     "TP3": 36,
+     "TIMEOUT": 4,
+     "STOP": 178,
+     "BE": 98
+    },
+    "half1Net": {
+     "n": 158,
+     "tp1HitPct": 46.2,
+     "grossAvgR": -0.1325,
+     "netAvgR": -0.4806,
+     "netSumR": -75.94,
+     "avgCostR": 0.3482
+    },
+    "half2Net": {
+     "n": 158,
+     "tp1HitPct": 40.5,
+     "grossAvgR": -0.2118,
+     "netAvgR": -0.6506,
+     "netSumR": -102.79,
+     "avgCostR": 0.4388
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "AUDUSD": {
+   "bars": 16868,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 629,
+    "tp1HitPct": 51.0,
+    "tp3Pct": 19.9,
+    "grossAvgR": 0.0645,
+    "netAvgR": -0.4492,
+    "netSumR": -282.54,
+    "avgCostR": 0.5137,
+    "outcomes": {
+     "TP3": 125,
+     "STOP": 308,
+     "BE": 195,
+     "TIMEOUT": 1
+    },
+    "half1Net": {
+     "n": 314,
+     "tp1HitPct": 51.0,
+     "grossAvgR": 0.0287,
+     "netAvgR": -0.5289,
+     "netSumR": -166.09,
+     "avgCostR": 0.5576
+    },
+    "half2Net": {
+     "n": 315,
+     "tp1HitPct": 51.1,
+     "grossAvgR": 0.1002,
+     "netAvgR": -0.3697,
+     "netSumR": -116.45,
+     "avgCostR": 0.4699
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "USDCHF": {
+   "bars": 16650,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 299,
+    "tp1HitPct": 49.2,
+    "tp3Pct": 13.0,
+    "grossAvgR": -0.0646,
+    "netAvgR": -0.4417,
+    "netSumR": -132.07,
+    "avgCostR": 0.3771,
+    "outcomes": {
+     "BE": 105,
+     "TP3": 39,
+     "STOP": 150,
+     "TIMEOUT": 5
+    },
+    "half1Net": {
+     "n": 149,
+     "tp1HitPct": 47.7,
+     "grossAvgR": -0.1141,
+     "netAvgR": -0.4941,
+     "netSumR": -73.62,
+     "avgCostR": 0.38
+    },
+    "half2Net": {
+     "n": 150,
+     "tp1HitPct": 50.7,
+     "grossAvgR": -0.0154,
+     "netAvgR": -0.3896,
+     "netSumR": -58.44,
+     "avgCostR": 0.3743
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "USDCAD": {
+   "bars": 16688,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 104,
+    "tp1HitPct": 51.9,
+    "tp3Pct": 7.7,
+    "grossAvgR": -0.0649,
+    "netAvgR": -0.3958,
+    "netSumR": -41.16,
+    "avgCostR": 0.3309,
+    "outcomes": {
+     "STOP": 47,
+     "BE": 41,
+     "TP3": 8,
+     "TIMEOUT": 8
+    },
+    "half1Net": {
+     "n": 52,
+     "tp1HitPct": 63.5,
+     "grossAvgR": 0.2083,
+     "netAvgR": -0.1133,
+     "netSumR": -5.89,
+     "avgCostR": 0.3216
+    },
+    "half2Net": {
+     "n": 52,
+     "tp1HitPct": 40.4,
+     "grossAvgR": -0.3382,
+     "netAvgR": -0.6783,
+     "netSumR": -35.27,
+     "avgCostR": 0.3401
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  },
+  "NZDUSD": {
+   "bars": 16818,
+   "from": "2026-10-06",
+   "to": "2026-12-29",
+   "agg": {
+    "n": 641,
+    "tp1HitPct": 48.0,
+    "tp3Pct": 19.2,
+    "grossAvgR": 0.0144,
+    "netAvgR": -0.6143,
+    "netSumR": -393.76,
+    "avgCostR": 0.6287,
+    "outcomes": {
+     "BE": 185,
+     "STOP": 332,
+     "TP3": 123,
+     "TIMEOUT": 1
+    },
+    "half1Net": {
+     "n": 320,
+     "tp1HitPct": 51.6,
+     "grossAvgR": 0.0812,
+     "netAvgR": -0.5873,
+     "netSumR": -187.93,
+     "avgCostR": 0.6685
+    },
+    "half2Net": {
+     "n": 321,
+     "tp1HitPct": 44.5,
+     "grossAvgR": -0.0523,
+     "netAvgR": -0.6412,
+     "netSumR": -205.82,
+     "avgCostR": 0.5889
+    }
+   },
+   "note": "SHORT SAMPLE ~60d; equal-weight flow (Prime FX v=0 path)"
+  }
+ }
+}
