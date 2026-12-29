@@ -5080,6 +5080,31 @@ function pqNote(q) {
   setInterval(tickSeat, 4000);
 })();
 
+/* v2.3.108 ◆ SIGNAL BOARD (Meridian Desk /s3/) orbit seat - owner approved mock on real owner homepage (deep-check/owner-board-proposal-1.png): identical .ews anatomy to VANE/Eye, centred under SUPER SIGNAL on the bottom arc of the round orbit, same centre-x as the dial (195 @390px), orb centre 166px below dial bottom. Tap -> /s3/. */
+(function boardSeatBoot() {
+  function seat() {
+    var ew = document.querySelector('#pxH .ew');
+    if (!ew) return false;
+    var s = document.getElementById('boardSeat');
+    if (s && s.parentNode === ew) return true;
+    if (!s) {
+      s = document.createElement('div'); s.id = 'boardSeat'; s.className = 'ews board-seat';
+      s.innerHTML = '<div class="o"><img src="holo-orb-g.jpg" alt=""><b>M<small>LIVE</small></b></div><u>SIGNAL BOARD</u><small>MERIDIAN \u00b7 LIVE</small>';
+      s.addEventListener('click', function (ev) { ev.stopPropagation(); location.href = '/s3/'; });
+    }
+    ew.appendChild(s); ew.classList.add('hasBoardSeat');
+    return true;
+  }
+  try { if (!document.getElementById('boardSeatCss')) { var bst = document.createElement('style'); bst.id = 'boardSeatCss'; bst.textContent = '#pxH #boardSeat{position:absolute !important;left:50%;top:487px;width:max-content;transform:translateX(-50%);cursor:pointer;z-index:6 !important}#pxH .ew.hasBoardSeat{padding-bottom:64px}'; document.head.appendChild(bst); } } catch (e) {}
+  function tick() { try { seat(); } catch (e) {} }
+  tick();
+  try {
+    var m = document.querySelector('main');
+    if (m && window.MutationObserver) new MutationObserver(function () { tick(); }).observe(m, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(tick, 4000);
+})();
+
 window.PRIME_GO = function (p, o) {
   o = o || {}; p = String(p || '').toLowerCase().trim();
   const T = { home: 'home', signal: 'signal', signals: 'signal', setups: 'signal', stats: 'stats', performance: 'stats', chart: 'chart', forming: 'forming', reversal: 'reversal', flow: 'flow', news: 'news', guides: 'guides', analysis: 'analysis', screener: 'screener', more: 'more', menu: 'more', myct: 'myct', owner: 'owner', plus: 'plus', 'prime plus': 'plus', gs: 'gs', 'gap sniper': 'gs', sniper: 'gs', edge: 'edge', 'prime x': 'edge', primex: 'edge', pro: 'edge', agents: 'agents', 'key level agents': 'agents', keys: 'keys', 'key levels': 'keys', isd: 'isd', 'prime x ii': 'isd', 'prime x 2': 'isd', 'supply and demand': 'isd', institutional: 'isd' };   /* v1.9.32 */
@@ -5088,6 +5113,7 @@ window.PRIME_GO = function (p, o) {
     if (p === 'chat') { try { if (!document.querySelector('#jvO.on') && window.JOHN) JOHN.close(); } catch {} window.PCHAT && PCHAT.open(); return 'chat'; }
     if (p === 'john') { window.JOHN && JOHN.open(); return 'john'; }
     if (p === 'vane') { try { location.href = '/vane/'; } catch (e) {} return 'vane'; }   /* v2.3.89 Vane Sentinel page */
+    if (p === 'board' || p === 's3' || p === 'meridian' || p === 'signalboard') { try { location.href = '/s3/'; } catch (e) {} return 'board'; }   /* v2.3.108 signal board seat */
     const t = T[p]; if (!t) return '';
     if (t === 'owner' && !(typeof ME !== 'undefined' && ME && ME.owner)) return '';
     if (!document.querySelector('#jvO.on')) { try { window.JOHN && JOHN.close(); } catch {} }   // John's voice screen open → he keeps talking; the page changes behind it

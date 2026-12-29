@@ -1,5 +1,5 @@
 // SENTINEL FX PRIME service worker: app-shell cache + signal push notifications.
-const CACHE = 'sentinel-fxprime-v2-2-27';   /* v2.3.107: refresh for the /s3/ signal board entry */   /* v2.3.104: force app-shell refresh so v2.3.103/104 Vane fixes reach phones (owner saw stale tight stop) */   /* v2.3.88: fresh app shell so the Eye session gate (tested hours 8:00–22:00 Lagos) reaches phones at once */
+const CACHE = 'sentinel-fxprime-v2-2-28';   /* v2.3.108: refresh for SIGNAL BOARD orbit seat + /s3/ FX flow fix */   /* v2.3.107: refresh for the /s3/ signal board entry */   /* v2.3.104: force app-shell refresh so v2.3.103/104 Vane fixes reach phones (owner saw stale tight stop) */   /* v2.3.88: fresh app shell so the Eye session gate (tested hours 8:00–22:00 Lagos) reaches phones at once */
 const SHELL = ['/app.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 /* v2.2.04: the Christmas dresser must never be frozen by this cache */
 const NEVER_CACHE = /\/(?:dress|xmas|reviews|mp|lotpro|goat)\.js/i;

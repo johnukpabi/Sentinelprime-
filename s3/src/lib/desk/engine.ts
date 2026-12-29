@@ -482,8 +482,9 @@ export function orderFlow(candles: Candle[]): number {
   for (const bar of slice) {
     const range = bar.h - bar.l || 1e-12;
     const loc = clamp((bar.c - bar.l) / range, 0, 1);
-    buy += bar.v * loc;
-    sell += bar.v * (1 - loc);
+    const w = bar.v > 0 ? bar.v : 1;   /* v2.3.108 Prime port: volume-less feeds (FX v=0 via /api/s3) use equal-weight close-location - with all-zero volume flow was always 0 and FX could never signal */
+    buy += w * loc;
+    sell += w * (1 - loc);
   }
   const total = buy + sell || 1;
   return (buy - sell) / total;
