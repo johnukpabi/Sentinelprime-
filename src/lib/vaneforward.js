@@ -82,7 +82,7 @@ function create(opts) {
   try { if (fs.existsSync(file)) { const d = JSON.parse(fs.readFileSync(file, 'utf8')); if (Array.isArray(d.entries)) entries = d.entries; } } catch (e) { log('[VANEFWD] load failed: ' + e.message); }
   let dirty = false, ticking = false, timer = null, bootTimer = null;
   const spider = { hunting: false, scanned: 0, total: 0, found: 0, current: null, lastTickAt: 0, tickStartedAt: 0, lastSignalAt: 0, lastSignal: null, lastScan: {} };   /* v2.3.106 active spider state */
-  const EXTRA = Array.isArray(opts.extra) ? opts.extra : [];
+  const EXTRA = (Array.isArray(opts.extra) ? opts.extra : []).filter(x => x.cls !== 'synthetic');   /* v2.3.112 owner order: synthetics never enter the VANE scan, even if passed in */
   const EXTRA_MAP = new Map(EXTRA.map(x => [x.sym, x]));
   const EXTRA_COUNT = EXTRA.length;
   const SYMS = (() => { let base = []; try { base = require('./vanelive').INSTRUMENTS.map(x => x.id); } catch (e) {}
