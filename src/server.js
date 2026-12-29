@@ -3311,7 +3311,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/eye/finds') return EYEFEED ? send(res, 200, EYEFEED.getFinds(Number(url.searchParams.get('limit') || 30))) : send(res, 503, { error: 'eye feed off' });   /* v2.3.84 auto-find tracker: the Eye's own found board, Anubis-style */
     if (url.pathname === '/api/eye/forward') return EYEFORWARD ? send(res, 200, EYEFORWARD.getState()) : send(res, 503, { error: 'eye forward off' });   /* v2.3.72 forward tracker: frozen rules on fresh 4H closes */
     if (url.pathname === '/vane') { res.writeHead(302, { Location: '/vane/' }); return res.end(); }   /* v2.3.89 Vane Sentinel page */
-    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.1.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
+    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.2.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
     if (url.pathname === '/api/vane/meta') return VANE ? send(res, 200, VANE.meta()) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/summary') return VANE ? send(res, 200, { at: Date.now(), summaries: VANE.summaries() }) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/candles') { if (!VANE) return send(res, 503, { error: 'vane engine off' }); try { return send(res, 200, await VANE.getCandles(url.searchParams.get('symbol') || 'BTC', url.searchParams.get('tf') || '1m')); } catch (e) { return send(res, 502, { error: 'vane candles: ' + e.message }); } }

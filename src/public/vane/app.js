@@ -151,8 +151,8 @@
         candles = d.candles || [];
         hoverIdx = null;
         $('chartTitle').textContent = d.label;
-        $('sourcePill').textContent = d.source === 'real' ? 'REAL MARKET DATA' : 'PAPER LIVE ENGINE';
-        $('chartSub').textContent = (d.source === 'real' ? 'Streaming real prints · ' : 'Streaming live paper ticks · ') +
+        $('sourcePill').textContent = d.feed ? ('REAL · ' + String(d.feed).toUpperCase()) : (d.source === 'real' ? 'REAL MARKET DATA' : 'PAPER LIVE ENGINE');
+        $('chartSub').textContent = (d.feed ? ('Streaming ' + d.feed + ' prints · ') : (d.source === 'real' ? 'Streaming real prints · ' : 'Streaming live paper ticks · ')) +
           tfKey + ' · ' + candles.length + ' candles · times UTC';
         render();
       })
