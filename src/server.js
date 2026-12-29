@@ -2479,8 +2479,8 @@ const VANEFWD = (() => { try {
     if (m.session === 'us') return mm >= 930 && mm < 1350;
     if (m.session === 'asia') return mm < 600;
     return mm >= 480 && mm < 1320; };
-  let lastPush = 0;
-  const onSignal = e => { const now = Date.now(); if (now - lastPush < 45000) return; lastPush = now;
+  const lastPushBySym = {};
+  const onSignal = e => { const now = Date.now(); const pk = e.sym + '|' + e.tf; if (lastPushBySym[pk] && now - lastPushBySym[pk] < 600000) return; lastPushBySym[pk] = now;   /* v2.3.106 per-symbol alert cooldown 10m */
     try { Push.sendOwner({ vane: true, tag: 'vane', p: 5, id: e.id, sym: e.sym, title: '\u{1F4E1} VANE SIGNAL \u00B7 ' + e.dir + ' ' + e.sym + ' ' + e.tf, body: 'Entry ' + (+e.entry.toFixed(5)) + ' \u00B7 Stop ' + (+e.stop.toFixed(5)) + ' \u00B7 TP1 ' + (+e.tp1.toFixed(5)) + ' (paper signal, study only)' }, [...(owner.endpoints || [])], owner.topic).then(r => console.log('[VANEFWD] alert -> phones ' + (r && r.push) + '/' + (r && r.phones))).catch(() => {}); } catch (err) {} };
   const f = require('./lib/vaneforward').create({ vane: VANE, dataDir: DATA, log: m => console.log(m), extra, fetchExtra, costFor, sessionFor, onSignal });
   f.start(); return f;
@@ -3287,7 +3287,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>cTrader · Sentinel FX Prime</title><body style="background:#0b0b0c;color:#eee;font:16px system-ui;padding:28px;text-align:center"><div style="font-size:54px">${ok ? '✅' : '⚠️'}</div><h2 style="color:#f6cc4c">${ok ? 'Connected' : 'Not connected'}</h2><p style="line-height:1.5">${msg}</p><a href="/" style="display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:#f6cc4c;color:#000;font-weight:700;text-decoration:none">Back to Sentinel FX Prime</a></body>`);
     }
-    if (url.pathname === '/api/health') return send(res, 200, { ok: true, ver: '2.3.105', vaneFwd: !!VANEFWD, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_SRC, openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
+    if (url.pathname === '/api/health') return send(res, 200, { ok: true, ver: '2.3.106', vaneFwd: !!VANEFWD, up: Math.round((Date.now() - STARTED) / 1000), ready: ON().filter(a => S[a.sym].snap).length, locked: isLocked(), sess: SESS_SRC, openDays: openDays(), openTill: OPEN_TILL || null, opensAt: isFinite(UNLOCK_AT) ? new Date(UNLOCK_AT).toISOString() : null, grades: `${settings.smcMin}/${settings.trendMin}` });
     // Public, read-only, sanitized telemetry for the user's external status monitor.
     // No signals, account data, settings, logs, or credentials are included.
     if (url.pathname === '/api/agent-status' && req.method === 'GET') {
@@ -3328,7 +3328,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/eye/finds') return EYEFEED ? send(res, 200, EYEFEED.getFinds(Number(url.searchParams.get('limit') || 30))) : send(res, 503, { error: 'eye feed off' });   /* v2.3.84 auto-find tracker: the Eye's own found board, Anubis-style */
     if (url.pathname === '/api/eye/forward') return EYEFORWARD ? send(res, 200, EYEFORWARD.getState()) : send(res, 503, { error: 'eye forward off' });   /* v2.3.72 forward tracker: frozen rules on fresh 4H closes */
     if (url.pathname === '/vane') { res.writeHead(302, { Location: '/vane/' }); return res.end(); }   /* v2.3.89 Vane Sentinel page */
-    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.7.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
+    if (url.pathname === '/api/vane/health') return send(res, 200, { ok: true, app: 'vane-sentinel', version: '1.8.0', live: true, engine: !!VANE, instruments: VANE ? VANE.summaries().length : 0, time: new Date().toISOString() });
     if (url.pathname === '/api/vane/meta') return VANE ? send(res, 200, VANE.meta()) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/summary') return VANE ? send(res, 200, { at: Date.now(), summaries: VANE.summaries() }) : send(res, 503, { error: 'vane engine off' });
     if (url.pathname === '/api/vane/candles') { if (!VANE) return send(res, 503, { error: 'vane engine off' }); try { return send(res, 200, await VANE.getCandles(url.searchParams.get('symbol') || 'BTC', url.searchParams.get('tf') || '1m')); } catch (e) { return send(res, 502, { error: 'vane candles: ' + e.message }); } }

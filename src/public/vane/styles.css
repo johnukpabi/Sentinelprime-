@@ -225,3 +225,11 @@ t-size:17px}
 /* v2.3.102 forward proof panel */
 #fwdList{margin-top:2px}
 #fwdStats .vrow dt,#fwdList .vrow dt{font-weight:600}
+
+.spider{margin:4px 0 12px}
+.spiderDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5b6b7f;margin-right:8px;vertical-align:1px}
+.spiderDot.on{background:#2fd598;box-shadow:0 0 10px #2fd598;animation:spiderPulse 1s ease-in-out infinite}
+@keyframes spiderPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.spiderBar{height:6px;background:rgba(148,163,184,.15);border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.spiderBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8912f,#f4d67a);transition:width .4s ease}
+.spiderSub{color:var(--muted);font-size:12px}

@@ -81,6 +81,7 @@ function create(opts) {
   let entries = [];
   try { if (fs.existsSync(file)) { const d = JSON.parse(fs.readFileSync(file, 'utf8')); if (Array.isArray(d.entries)) entries = d.entries; } } catch (e) { log('[VANEFWD] load failed: ' + e.message); }
   let dirty = false, ticking = false, timer = null, bootTimer = null;
+  const spider = { hunting: false, scanned: 0, total: 0, found: 0, current: null, lastTickAt: 0, tickStartedAt: 0, lastSignalAt: 0, lastSignal: null, lastScan: {} };   /* v2.3.106 active spider state */
   const EXTRA = Array.isArray(opts.extra) ? opts.extra : [];
   const EXTRA_MAP = new Map(EXTRA.map(x => [x.sym, x]));
   const EXTRA_COUNT = EXTRA.length;
@@ -162,6 +163,7 @@ function create(opts) {
   async function tick() {
     if (ticking || !vane || !IND) return;
     ticking = true;
+    spider.hunting = true; spider.tickStartedAt = Date.now(); spider.scanned = 0; spider.found = 0; spider.total = SYMS.length * Object.keys(TFMS).length; spider.current = null;
     try {
       const cache = new Map();
       const get = async (s2, t2) => {
@@ -177,6 +179,7 @@ function create(opts) {
       for (const sym of SYMS) {
         for (const tf of Object.keys(TFMS)) {
           try {
+            spider.current = sym + ' ' + tf;
             const arr = await get(sym, tf);
             if (!arr.length) continue;
             resolveEntries(sym, tf, arr);
@@ -231,12 +234,13 @@ function create(opts) {
               status: 'pending', createdAt: Date.now()
             });
             dirty = true;
+            { const b0 = entries[entries.length - 2]; spider.found++; spider.lastSignalAt = Date.now(); if (b0) spider.lastSignal = { sym: b0.sym, tf: b0.tf, dir: b0.dir, at: Date.now() }; }
             try { if (opts.onSignal) opts.onSignal(entries[entries.length - 2]); } catch (e) {}   /* v2.3.105 phone alert */
             log(`[VANEFWD] signal ${id} ${dir} entry=${entry} risk=${r4(risk)} (baseline + pullback shadow journaled)`);
-          } catch (e) { log(`[VANEFWD] ${sym}: ${e.message}`); }
+          } catch (e) { log(`[VANEFWD] ${sym}: ${e.message}`); } finally { spider.scanned++; spider.lastScan[sym] = Date.now(); }   /* v2.3.106 spider progress */
         }
       }
-    } finally { ticking = false; save(); }
+    } finally { ticking = false; spider.hunting = false; spider.current = null; spider.lastTickAt = Date.now(); save(); }   /* v2.3.106 */
   }
 
   function modeStats(mode) {
@@ -261,6 +265,7 @@ function create(opts) {
   function getState() {
     return {
       ok: true, at: new Date().toISOString(), total: entries.length, scan: SYMS.length, scanExtra: EXTRA_COUNT,
+      spider: { hunting: spider.hunting, scanned: spider.scanned, total: spider.total || SYMS.length * 2, found: spider.found, current: spider.current, lastTickAt: spider.lastTickAt || null, nextTickAt: spider.tickStartedAt ? spider.tickStartedAt + 30000 : null, lastSignalAt: spider.lastSignalAt || null, lastSignal: spider.lastSignal, symbolsHot: Object.keys(spider.lastScan).length },
       modes: { baseline: modeStats('baseline'), pullback: modeStats('pullback') },
       recent: entries.slice(-15).reverse().map(e => ({
         id: e.id, mode: e.mode, sym: e.sym, tf: e.tf, dir: e.dir, status: e.status,

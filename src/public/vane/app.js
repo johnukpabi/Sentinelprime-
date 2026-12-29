@@ -882,6 +882,15 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
       if (!d || !d.modes) { el.innerHTML = '<div class="vrow"><dt>Forward journal</dt><dd>offline</dd></div>'; return; }
       const row = (name, m) => '<div class="vrow"><dt>' + name + '</dt><dd>' + (m.n ? (m.tp1HitPct + '% TP1 · ' + fmtR(m.avgNetR) + ' avg net') : 'no resolved yet') + '</dd></div>' +
         '<div class="vrow"><dt>Open / pending</dt><dd>' + m.open + ' / ' + m.pending + '</dd></div>';
+      const sp = d.spider;
+      if (sp) {
+        const tEl = $('spiderTitle'), fEl = $('spiderFill'), sEl = $('spiderSub'), dot = document.querySelector('.spiderDot');
+        const pct = sp.total ? Math.round(100 * sp.scanned / sp.total) : 0;
+        if (tEl) tEl.textContent = sp.hunting ? ('Hunting now \u00B7 ' + (sp.current || '\u2026')) : 'Spider resting \u00B7 next sweep imminent';
+        if (fEl) fEl.style.width = pct + '%';
+        if (sEl) sEl.textContent = sp.scanned + '/' + sp.total + ' checks this sweep \u00B7 ' + sp.found + ' found \u00B7 ' + (sp.lastSignal ? ('last: ' + sp.lastSignal.sym + ' ' + sp.lastSignal.tf + ' ' + sp.lastSignal.dir) : 'no signal yet this session');
+        if (dot) dot.classList.toggle('on', !!sp.hunting);
+      }
       el.innerHTML = (d.scan ? '<div class="vrow"><dt>Auto-scan</dt><dd>' + d.scan + ' instruments \u00B7 alerts on</dd></div>' : '') + '<div class="vrow"><dt>Journal entries</dt><dd>' + d.total + '</dd></div>' + row('Baseline (market)', d.modes.baseline) + row('Pullback shadow (R1)', d.modes.pullback);
       const list = $('fwdList');
       if (list) list.innerHTML = (d.recent && d.recent.length) ? d.recent.map(e => '<div class="vrow"><dt>' + e.sym + ' ' + e.tf + ' ' + e.dir + ' · ' + e.mode + '</dt><dd>' + (e.status === 'resolved' ? fmtR(e.netR) + ' net' : e.status) + '</dd></div>').join('') : '';
@@ -899,6 +908,6 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
   fetchNews();
   setInterval(fetchNews, 300000);
   fetchForward();
-  setInterval(fetchForward, 60000);   /* v2.3.102 */
+  setInterval(fetchForward, 5000);   /* v2.3.106 spider alive: 5s panel refresh */
   setInterval(fetchHtf, 30000);
 })();
