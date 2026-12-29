@@ -289,7 +289,7 @@ class LiveEngine extends EventEmitter {
       : (inst.price - inst.sessionOpen) / inst.sessionOpen * 100;
     const lean = clamp(mom * 8, -1, 1);
     return {
-      id: inst.id, label: inst.label, source: inst.source, feed: inst.feedNow || inst.feed, feedLive: !!inst.lastRealAt, dp: inst.dp,
+      id: inst.id, label: inst.label, source: inst.source, feed: inst.feedNow || inst.feed, feedLive: !!(inst.lastRealAt && Date.now() - inst.lastRealAt < 90000), staleMs: inst.lastRealAt ? Date.now() - inst.lastRealAt : null, dp: inst.dp,
       price: rp(inst.price, inst.dp),
       change: +change.toFixed(3),
       high: rp(inst.sessionHigh, inst.dp), low: rp(inst.sessionLow, inst.dp),
@@ -421,11 +421,7 @@ class LiveEngine extends EventEmitter {
     await this.refreshCandles(inst, tf);
     if (!inst.candles[tf] || !inst.candles[tf].length) {
       try { inst.candles[tf] = (await this.fetchRealCandles(inst, tf)).slice(-240); }
-      catch (e) { inst.candles[tf] = this.backfill(inst, tf); }
-    }
-    if (!inst.candles[tf].length) {
-      const b0 = this.bucket(Date.now(), TFS[tf]);
-      inst.candles[tf] = [{ t: b0, o: inst.price, h: inst.price, l: inst.price, c: inst.price, v: 0 }];
+      catch (e) { inst.candles[tf] = []; }   /* v2.3.101 review: NO simulated candles under a real label - empty means NO DATA */
     }
 
     const arr = inst.candles[tf];
@@ -441,7 +437,7 @@ class LiveEngine extends EventEmitter {
     }
     return {
       symbol: inst.id, label: inst.label, source: inst.source, feed: inst.feedNow || inst.feed,
-      dp: inst.dp, tf, serverTime: new Date().toISOString(),
+      dp: inst.dp, tf, stale: !!(inst.lastRealAt && Date.now() - inst.lastRealAt >= 90000), serverTime: new Date().toISOString(),
       candles: arr.slice(-200)
     };
   }

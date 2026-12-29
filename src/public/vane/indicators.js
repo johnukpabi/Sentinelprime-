@@ -96,8 +96,10 @@
       up[i] = mean + 2 * sd;
       dn[i] = mean - 2 * sd;
     }
-    let pv = 0, vv = 0;
+    let pv = 0, vv = 0, vwDay = null;
     const vwap = a.map(x => {
+      const day = Math.floor(x.t / 86400000);   /* v2.3.101: VWAP anchors to the UTC day/session, resets daily (was slice-start) */
+      if (vwDay !== day) { vwDay = day; pv = 0; vv = 0; }
       const tp = (x.h + x.l + x.c) / 3;
       pv += tp * x.v; vv += x.v;
       return vv ? pv / vv : null;

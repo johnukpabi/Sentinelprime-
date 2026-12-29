@@ -33,6 +33,55 @@
   const pendingSparks = new Set();
   let pollTimer = null, es = null;
 
+  /* v2.3.101 review filters (owner: build all three phases) — closed-bar signals, 2-bar hysteresis, agreement gate, freshness/expiry, HTF+session+news gates, cost-aware risk floors. */
+  const TF_MS = { '5s': 5000, '15s': 15000, '1m': 60000, '5m': 300000, '15m': 900000, '1H': 3600000 };
+  const EXPIRY_BARS = { '5s': 120, '15s': 80, '1m': 60, '5m': 32, '15m': 32, '1H': 24 };
+  const RISK_FLOOR = { BTC: 0.0005, ETH: 0.0005, SOL: 0.0005, EURUSD: 0.0008, GBPUSD: 0.0008, USDJPY: 0.0008, GOLD: 0.0008, NVDA: 0.0008, AAPL: 0.0008, SPX: 0.0008, INDEX: 0.0008 };
+  const HTF_MAP = { '5s': '1m', '15s': '1m', '1m': '15m', '5m': '15m', '15m': '1H', '1H': '4H' };
+  const HTF2_MAP = { '5s': '15m', '15s': '15m', '1m': '1H', '5m': '1H', '15m': null, '1H': null };
+  const filt = { lastClosedT: 0, streak: 0, rawDir: '', newsTimes: [], htf: { ready: false, key: '', longOk: false, shortOk: false } };
+  function lagosMins() { try { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' })); return d.getHours() * 60 + d.getMinutes(); } catch (e) { const d = new Date(); return ((d.getUTCHours() + 1) % 24) * 60 + d.getUTCMinutes(); } }
+  function inSession(sym) { const m = lagosMins(); if (sym === 'NVDA' || sym === 'AAPL' || sym === 'SPX' || sym === 'INDEX') return m >= 930 && m < 1350; return m >= 480 && m < 1320; }
+  function agg4H(bars) { const out = []; for (let i = 0; i + 3 < bars.length; i += 4) { const g = bars.slice(i, i + 4); out.push({ t: g[0].t, o: g[0].o, h: Math.max(g[0].h, g[1].h, g[2].h, g[3].h), l: Math.min(g[0].l, g[1].l, g[2].l, g[3].l), c: g[3].c, v: (g[0].v || 0) + (g[1].v || 0) + (g[2].v || 0) + (g[3].v || 0) }); } return out; }
+  function htfBias(bars) { const a = (bars || []).slice(0, -1); if (a.length < 30) return 0; const ind = IND.compute(a); const i = a.length - 1; const e21 = IND.valAt(ind.ema21, i); if (e21 == null) return 0; const s50 = IND.valAt(ind.sma50, i); let v = a[i].c > e21 ? 1 : -1; if (s50 != null) v += a[i].c > s50 ? 1 : -1; return v; }
+  function fetchHtf() {
+    const key = selected + '|' + tf;
+    const one = k => {
+      if (!k) return Promise.resolve(null);
+      const realTf = k === '4H' ? '1H' : k;
+      return fetch('/api/vane/candles?symbol=' + encodeURIComponent(selected) + '&tf=' + realTf, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (!d || !d.candles) return 0; const a = k === '4H' ? agg4H(d.candles) : d.candles; return htfBias(a); })
+        .catch(() => 0);
+    };
+    Promise.all([one(HTF_MAP[tf]), one(HTF2_MAP[tf])]).then(([b1, b2]) => {
+      if (selected + '|' + tf !== key) return;
+      const need2 = b2 !== null;
+      filt.htf = { ready: true, key, longOk: b1 > 0 && (!need2 || b2 > 0), shortOk: b1 < 0 && (!need2 || b2 < 0) };
+      render();
+    });
+  }
+  function fetchNews() {
+    fetch('/api/news', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return; const times = [];
+      const scan = arr => { for (const it of arr || []) { const hi = /high/i.test(String(it.imp || it.impact || it.level || '')); let t = +(it.ts || it.t || it.time || 0); if (t && t < 1e12) t *= 1000; if (hi && t) times.push(t); } };
+      scan(d.items); scan(d.calendar); scan(d.next);
+      filt.newsTimes = times;
+    }).catch(() => {});
+  }
+  function seedFilters() {
+    try {
+      const closed = candles.slice(0, -1); if (closed.length < 60) return;
+      let streak = 0, rawDir = '';
+      for (let k = Math.max(59, closed.length - 8); k < closed.length; k++) {
+        const slice = closed.slice(0, k + 1); const rd = tapeRead(slice, IND.compute(slice));
+        const d = rd.score >= 0.4 ? 'LONG' : rd.score <= -0.4 ? 'SHORT' : '';
+        if (d) { if (d === rawDir) streak++; else { rawDir = d; streak = 1; } } else { rawDir = ''; streak = 0; }
+      }
+      filt.rawDir = rawDir; filt.streak = streak; filt.lastClosedT = closed[closed.length - 1].t;
+    } catch (e) {}
+  }
+
   function fmt(v, dpn) {
     if (v == null || !isFinite(v)) return '—';
     return Number(v).toLocaleString(undefined, { minimumFractionDigits: dpn, maximumFractionDigits: dpn });
@@ -150,11 +199,14 @@
         selMeta = { label: d.label, source: d.source, dp: d.dp };
         candles = d.candles || [];
         hoverIdx = null;
+        filt.lastClosedT = 0; filt.streak = 0; filt.rawDir = ''; filt.htf = { ready: false, key: '', longOk: false, shortOk: false };
+        seedFilters();
         $('chartTitle').textContent = d.label;
-        $('sourcePill').textContent = d.feed ? ('REAL · ' + String(d.feed).toUpperCase()) : (d.source === 'real' ? 'REAL MARKET DATA' : 'PAPER LIVE ENGINE');
+        $('sourcePill').textContent = !(d.candles || []).length ? 'NO DATA — REAL FEED DOWN' : d.feed ? ('REAL · ' + String(d.feed).toUpperCase() + (d.stale ? ' · STALE' : '')) : (d.source === 'real' ? 'REAL MARKET DATA' : 'PAPER LIVE ENGINE');
         $('chartSub').textContent = (d.feed ? ('Streaming ' + d.feed + ' prints · ') : (d.source === 'real' ? 'Streaming real prints · ' : 'Streaming live paper ticks · ')) +
           tfKey + ' · ' + candles.length + ' candles · times UTC';
         render();
+        fetchHtf();
       })
       .catch(e => { if (!silent) $('chartSub').textContent = 'Live candles failed: ' + (e.message || e); });
   }
@@ -559,14 +611,37 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
   }
 
   /* ---------------- live TP levels ---------------- */
-  function computeLevels(a, ind, score) {
-    if (!a.length || ind.atr == null || !isFinite(ind.atr)) return null;
-    const entry = a.length >= 2 ? a[a.length - 2].c : a[a.length - 1].c;
-    const risk = Math.max(ind.atr, entry * 0.0005);
-    const form = a[a.length - 1];
-    if (score >= 0.4) return { dir: 'LONG', entry, risk, stop: entry - risk, tp1: entry + risk, tp2: entry + 2 * risk, tp3: entry + 3 * risk, form };
-    if (score <= -0.4) return { dir: 'SHORT', entry, risk, stop: entry + risk, tp1: entry - risk, tp2: entry - 2 * risk, tp3: entry - 3 * risk, form };
-    return { dir: 'NEUTRAL', entry, risk, form };
+  function computeLevels(aFull, aClosed, ind, rd) {
+    if (!aClosed || !aClosed.length || !ind || ind.atr == null || !isFinite(ind.atr)) return null;
+    const ci = aClosed.length - 1;
+    const entry = aClosed[ci].c;
+    const floor = RISK_FLOOR[selected] || 0.0005;
+    const risk = Math.max(ind.atr, entry * floor);
+    const form = aFull[aFull.length - 1];
+    const ms = TF_MS[tf] || 60000;
+    const entryT = aClosed[ci].t + ms;
+    const base = { entry, risk, form, entryT, expiresAt: entryT + (EXPIRY_BARS[tf] || 60) * ms, score: rd.score, bidVotes: rd.bidVotes, totalVotes: rd.totalVotes };
+    const rawDir = rd.score >= 0.4 ? 'LONG' : rd.score <= -0.4 ? 'SHORT' : '';
+    if (aClosed[ci].t !== filt.lastClosedT) {
+      filt.lastClosedT = aClosed[ci].t;
+      if (rawDir && rawDir === filt.rawDir) filt.streak++;
+      else { filt.rawDir = rawDir; filt.streak = rawDir ? 1 : 0; }
+    }
+    if (!rawDir) return { ...base, dir: 'NEUTRAL', reason: 'Mixed tape on the last CLOSED bar' };
+    if (filt.streak < 2) return { ...base, dir: 'NEUTRAL', reason: 'Needs 2 closed bars the same way — this is bar ' + filt.streak };
+    const agree = rawDir === 'LONG' ? rd.bidVotes : (rd.totalVotes - rd.bidVotes);
+    if (Math.abs(rd.score) < 1.2 || agree < 4) return { ...base, dir: 'NEUTRAL', reason: 'Weak agreement — score ' + rd.score.toFixed(2) + ', ' + agree + '/' + rd.totalVotes + ' votes (need 1.20+ and 4+)' };
+    const rsiV = IND.lastVal(ind.rsi);
+    if (rawDir === 'LONG' && rsiV != null && rsiV > 75) return { ...base, dir: 'NEUTRAL', reason: 'RSI ' + rsiV.toFixed(0) + ' stretched — no fresh LONG' };
+    if (rawDir === 'SHORT' && rsiV != null && rsiV < 25) return { ...base, dir: 'NEUTRAL', reason: 'RSI ' + rsiV.toFixed(0) + ' washed out — no fresh SHORT' };
+    if (!inSession(selected)) return { ...base, dir: 'NEUTRAL', reason: 'Outside session hours for ' + selected + ' (Lagos clock)' };
+    if (filt.newsTimes && filt.newsTimes.some(t => Math.abs(Date.now() - t) <= 900000)) return { ...base, dir: 'NEUTRAL', reason: 'High-impact news within 15 minutes — stand aside' };
+    const h = filt.htf;
+    if (!h || !h.ready || h.key !== (selected + '|' + tf)) return { ...base, dir: 'NEUTRAL', reason: 'Higher-timeframe check loading...' };
+    if (rawDir === 'LONG' && !h.longOk) return { ...base, dir: 'NEUTRAL', reason: 'Against the higher-timeframe trend — no LONG' };
+    if (rawDir === 'SHORT' && !h.shortOk) return { ...base, dir: 'NEUTRAL', reason: 'Against the higher-timeframe trend — no SHORT' };
+    if (rawDir === 'LONG') return { ...base, dir: 'LONG', stop: entry - risk, tp1: entry + risk, tp2: entry + 2 * risk, tp3: entry + 3 * risk };
+    return { ...base, dir: 'SHORT', stop: entry + risk, tp1: entry - risk, tp2: entry - 2 * risk, tp3: entry - 3 * risk };
   }
   function levRow(name, sub, price, pct, cls, hit) {
     const pctTxt = pct == null ? '' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
@@ -576,25 +651,38 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     const dirEl = $('levDir'), rowsEl = $('levRows');
     if (!dirEl || !rowsEl) return;
     if (!lv) { dirEl.textContent = '—'; rowsEl.innerHTML = '<div class="lrow"><span class="lk">Warming up indicators…</span><b>—</b></div>'; return; }
-    if (lv.dir === 'NEUTRAL') {
-      dirEl.textContent = 'NO LEAN'; dirEl.style.color = '#f4d67a';
-      rowsEl.innerHTML = levRow('Entry ref', 'last close · R = ATR14 ' + fmt(lv.risk, dp()), lv.entry, null, 'en', false) +
-        '<div class="lrow"><span class="lk">TP1 · TP2 · TP3<small>levels appear when the tape leans (score beyond ±0.40)</small></span><b>—</b></div>';
+    if (lv.dir === 'NEUTRAL' || !lv.stop) {
+      dirEl.textContent = 'NO LEAN';
+      dirEl.style.color = '#f4d67a';
+      rowsEl.innerHTML = levRow('Entry ref', 'last CLOSED bar · R ' + fmt(lv.risk, dp()), lv.entry, null, 'en', false) +
+        '<div class="lrow"><span class="lk">' + (lv.reason || 'No confirmed lean') + '<small>levels need 2 closed bars + 4/6 votes + trend/session/news OK</small></span><b>—</b></div>';
       return;
     }
     const long = lv.dir === 'LONG';
-    dirEl.textContent = long ? '▲ LONG (BID)' : '▼ SHORT (OFFER)';
-    dirEl.style.color = long ? '#2fd598' : '#fb5e7a';
     const f = lv.form;
     const pctOf = v => (v - lv.entry) / lv.entry * 100;
-    const hitTP = v => long ? (f && f.h >= v) : (f && f.l <= v);
-    const hitSL = long ? (f && f.l <= lv.stop) : (f && f.h >= lv.stop);
+    const favR = f ? (long ? (f.c - lv.entry) / lv.risk : (lv.entry - f.c) / lv.risk) : 0;
+    const driftAbs = f ? Math.abs(f.c - lv.entry) / lv.risk : 0;
+    let head = long ? 'LONG (BID)' : 'SHORT (OFFER)';
+    let headCol = long ? '#2fd598' : '#fb5e7a';
+    let dead = '';
+    if (lv.expiresAt && Date.now() > lv.expiresAt) { dead = 'Time expired'; head = 'EXPIRED — WAIT NEW CLOSE'; headCol = '#f4d67a'; }
+    else if (favR >= 1) { dead = 'TP1 already hit'; head = 'MISSED — TP1 ALREADY HIT'; headCol = '#f4d67a'; }
+    else if (driftAbs > 0.35) { dead = 'Price drifted over 0.35R'; head = 'MISSED — WAIT NEW CLOSE'; headCol = '#f4d67a'; }
+    dirEl.textContent = head;
+    dirEl.style.color = headCol;
+    const hitSL0 = long ? (f && f.l <= lv.stop) : (f && f.h >= lv.stop);
+    const hitTP0 = v => long ? (f && f.h >= v) : (f && f.l <= v);
+    const both = !!(hitSL0 && hitTP0(lv.tp1));
+    const hitSL = dead ? false : hitSL0;
+    const hitTP = v => dead ? false : (both ? false : hitTP0(v));
     rowsEl.innerHTML =
-      levRow('Entry ref', 'last close', lv.entry, null, 'en', false) +
-      levRow('Stop loss', '−1R · risk ' + fmt(lv.risk, dp()), lv.stop, pctOf(lv.stop), 'sl', hitSL) +
+      levRow('Entry ref', 'last CLOSED bar · votes ' + (long ? lv.bidVotes : (lv.totalVotes - lv.bidVotes)) + '/' + lv.totalVotes, lv.entry, null, 'en', false) +
+      levRow('Stop loss', '-1R - risk ' + fmt(lv.risk, dp()) + (both ? ' - stop-first tie' : ''), lv.stop, pctOf(lv.stop), 'sl', hitSL) +
       levRow('TP1', '+1R', lv.tp1, pctOf(lv.tp1), 'tp', hitTP(lv.tp1)) +
       levRow('TP2', '+2R', lv.tp2, pctOf(lv.tp2), 'tp', hitTP(lv.tp2)) +
-      levRow('TP3', '+3R', lv.tp3, pctOf(lv.tp3), 'tp', hitTP(lv.tp3));
+      levRow('TP3', '+3R', lv.tp3, pctOf(lv.tp3), 'tp', hitTP(lv.tp3)) +
+      '<div class="lrow"><span class="lk">Levels expire<small>' + (dead || 'closed bars + session/news rules apply') + '</small></span><b>' + fmtTime(lv.expiresAt) + ' UTC</b></div>';
   }
 
   /* ---------------- render ---------------- */
@@ -622,8 +710,10 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     const ind = IND.compute(a);
     lastSlice = a; lastInd = ind;
 
-    const rd0 = tapeRead(a, ind);
-    const levels = computeLevels(a, ind, rd0.score);
+    const aClosed = a.slice(0, -1);
+    const indC = aClosed.length >= 2 ? IND.compute(aClosed) : ind;
+    const rd0 = tapeRead(aClosed.length >= 2 ? aClosed : a, indC);
+    const levels = computeLevels(a, aClosed, indC, rd0);
     drawPrice(a, ind, levels);
 
     const rsi = IND.lastVal(ind.rsi), k = IND.lastVal(ind.stochK), d = IND.lastVal(ind.stochD);
@@ -710,10 +800,10 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
           : rd.bidVotes + ' of ' + rd.totalVotes + ' lean bid')
       : '';
     $('readText').textContent = rd.text;
-    $('scoreText').textContent = 'Lean score ' + (rd.score >= 0 ? '+' : '') + rd.score.toFixed(2) + ' / 5 · updates every tick';
+    $('scoreText').textContent = 'Lean score ' + (rd.score >= 0 ? '+' : '') + rd.score.toFixed(2) + ' / 5 · from last CLOSED bar - needs 2-bar confirm + 4/6 votes';
     $('scoreFill').style.width = ((rd.score + 5) / 10 * 100) + '%';
     $('scoreFill').style.background = rd.color;
-    $('readCards').innerHTML = buildCards(a, ind);
+    $('readCards').innerHTML = buildCards(aClosed.length >= 2 ? aClosed : a, indC);
     updateLevelsBox(levels);
 
     updateReadout();
@@ -781,4 +871,7 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
   if (location.pathname.indexOf('/vane') === 0) { const bp = $('backPrime'); if (bp) bp.style.display = ''; }
   connectStream();
   loadCandles(selected, tf);
+  fetchNews();
+  setInterval(fetchNews, 300000);
+  setInterval(fetchHtf, 30000);
 })();
