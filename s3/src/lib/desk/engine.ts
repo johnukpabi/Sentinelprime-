@@ -520,6 +520,8 @@ export type Snapshot = {
   call: Call;
   supportLow: number;
   resistHigh: number;
+  swingLow50: number;   /* v2.3.109 stronger stop: previous-50-bar swing extreme (excl. forming bar) */
+  swingHigh50: number;
   flipAt: number;
 };
 
@@ -542,6 +544,19 @@ function swing(candles: Candle[], lookback: number, mode: "low" | "high"): { pri
   }
   const bar = candles[index];
   return { price: bar ? (mode === "low" ? bar.l : bar.h) : 0, index };
+}
+
+function swingPrev(candles: Candle[], lookback: number, mode: "low" | "high"): number {
+  const end = Math.max(0, candles.length - 1);   /* exclude forming/last bar - mirrors research replay */
+  const start = Math.max(0, end - lookback);
+  let index = start;
+  for (let i = start; i < end; i++) {
+    const bar = candles[i]; const best = candles[index];
+    if (!bar || !best) continue;
+    if (mode === "low" ? bar.l < best.l : bar.h > best.h) index = i;
+  }
+  const bar = candles[index];
+  return bar ? (mode === "low" ? bar.l : bar.h) : 0;
 }
 
 export function snapshotOf(symbol: string, live?: number): Snapshot {
@@ -602,6 +617,8 @@ export function snapshotOf(symbol: string, live?: number): Snapshot {
     call: decideCall(htf, trend, ha, flow),
     supportLow: low.price,
     resistHigh: high.price,
+    swingLow50: swingPrev(base, 50, "low"),
+    swingHigh50: swingPrev(base, 50, "high"),
     flipAt,
   };
 }
@@ -779,7 +796,11 @@ export function planFrom(snap: Snapshot): Plan | null {
   const entry = roundPx(snap.symbol, snap.last);
   const atrStop = snap.atr * 1.5;
   const structural = Math.abs(entry - snap.supertrend);
-  const dist = Math.max(atrStop, structural * 0.85);
+  const swingDist = side === "buy"
+    ? (snap.swingLow50 > 0 ? entry - snap.swingLow50 + snap.atr * 0.1 : 0)
+    : (snap.swingHigh50 > 0 ? snap.swingHigh50 - entry + snap.atr * 0.1 : 0);
+  /* v2.3.109: 50-bar swing stop (research: net -0.4137R -> -0.1241R, gross positive both halves; damage reduction, not proven edge) - replaces structural*0.85 term exactly as tested */
+  const dist = swingDist > 0 ? Math.max(atrStop, swingDist) : Math.max(atrStop, structural * 0.85);
   const stop = roundPx(snap.symbol, side === "buy" ? entry - dist : entry + dist);
   const r = Math.abs(entry - stop) || snap.atr;
   const tp: [number, number, number] =
