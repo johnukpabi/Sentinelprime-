@@ -1,0 +1,592 @@
+{
+ "generated": "2026-12-29T13:20:08Z",
+ "results1H": {
+  "V0_CURRENT": {
+   "n": 6326,
+   "tp1Pct": 35.6,
+   "grossAvgR": 0.0124,
+   "netAvgR": -0.0636,
+   "grossH1": 0.0143,
+   "grossH2": 0.0105,
+   "netH1": -0.0679,
+   "netH2": -0.0594,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0883,
+    "BTC": -0.0756,
+    "ETH": -0.0823,
+    "EURUSD": -0.0206,
+    "GBPUSD": -0.057,
+    "GOLD": 0.0529,
+    "INDEX": -0.0405,
+    "NVDA": -0.0418,
+    "SOL": -0.0744,
+    "SPX": -0.0754,
+    "USDJPY": -0.1036
+   }
+  },
+  "SCORE16": {
+   "n": 6252,
+   "tp1Pct": 35.5,
+   "grossAvgR": 0.0123,
+   "netAvgR": -0.0636,
+   "grossH1": 0.0136,
+   "grossH2": 0.0111,
+   "netH1": -0.0685,
+   "netH2": -0.0588,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.1015,
+    "BTC": -0.0798,
+    "ETH": -0.0827,
+    "EURUSD": -0.0185,
+    "GBPUSD": -0.0581,
+    "GOLD": 0.0588,
+    "INDEX": -0.0572,
+    "NVDA": -0.0418,
+    "SOL": -0.072,
+    "SPX": -0.0662,
+    "USDJPY": -0.0976
+   }
+  },
+  "SCORE20": {
+   "n": 6063,
+   "tp1Pct": 35.5,
+   "grossAvgR": 0.0177,
+   "netAvgR": -0.0581,
+   "grossH1": 0.0207,
+   "grossH2": 0.0146,
+   "netH1": -0.0611,
+   "netH2": -0.055,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.1068,
+    "BTC": -0.0814,
+    "ETH": -0.0848,
+    "EURUSD": -0.0136,
+    "GBPUSD": -0.0543,
+    "GOLD": 0.0582,
+    "INDEX": -0.0432,
+    "NVDA": -0.0066,
+    "SOL": -0.0588,
+    "SPX": -0.0522,
+    "USDJPY": -0.0919
+   }
+  },
+  "AGREE5": {
+   "n": 5542,
+   "tp1Pct": 36.5,
+   "grossAvgR": 0.0121,
+   "netAvgR": -0.0657,
+   "grossH1": 0.0157,
+   "grossH2": 0.0084,
+   "netH1": -0.0679,
+   "netH2": -0.0636,
+   "symsNetPos": 2,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0781,
+    "BTC": -0.0853,
+    "ETH": -0.0927,
+    "EURUSD": -0.0261,
+    "GBPUSD": -0.0854,
+    "GOLD": 0.0614,
+    "INDEX": -0.0236,
+    "NVDA": 0.0025,
+    "SOL": -0.0768,
+    "SPX": -0.0513,
+    "USDJPY": -0.0911
+   }
+  },
+  "TP15": {
+   "n": 5637,
+   "tp1Pct": 22.8,
+   "grossAvgR": 0.0171,
+   "netAvgR": -0.058,
+   "grossH1": 0.0179,
+   "grossH2": 0.0164,
+   "netH1": -0.0629,
+   "netH2": -0.0531,
+   "symsNetPos": 2,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0796,
+    "BTC": -0.0968,
+    "ETH": -0.0816,
+    "EURUSD": -0.0184,
+    "GBPUSD": -0.0597,
+    "GOLD": 0.0632,
+    "INDEX": 0.0284,
+    "NVDA": -0.0255,
+    "SOL": -0.0617,
+    "SPX": -0.0419,
+    "USDJPY": -0.0812
+   }
+  },
+  "TP075": {
+   "n": 7026,
+   "tp1Pct": 45.1,
+   "grossAvgR": 0.007,
+   "netAvgR": -0.0696,
+   "grossH1": 0.0061,
+   "grossH2": 0.0079,
+   "netH1": -0.0768,
+   "netH2": -0.0624,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.103,
+    "BTC": -0.0936,
+    "ETH": -0.0744,
+    "EURUSD": -0.0331,
+    "GBPUSD": -0.07,
+    "GOLD": 0.041,
+    "INDEX": -0.0199,
+    "NVDA": -0.0671,
+    "SOL": -0.0823,
+    "SPX": -0.0549,
+    "USDJPY": -0.0898
+   }
+  },
+  "EXP48": {
+   "n": 5441,
+   "tp1Pct": 43.8,
+   "grossAvgR": 0.011,
+   "netAvgR": -0.0676,
+   "grossH1": 0.0174,
+   "grossH2": 0.0045,
+   "netH1": -0.0679,
+   "netH2": -0.0672,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.1249,
+    "BTC": -0.066,
+    "ETH": -0.0828,
+    "EURUSD": -0.0261,
+    "GBPUSD": -0.0558,
+    "GOLD": 0.0262,
+    "INDEX": -0.0241,
+    "NVDA": -0.0405,
+    "SOL": -0.0774,
+    "SPX": -0.0781,
+    "USDJPY": -0.1204
+   }
+  },
+  "EXP12": {
+   "n": 7603,
+   "tp1Pct": 25.2,
+   "grossAvgR": 0.005,
+   "netAvgR": -0.0686,
+   "grossH1": 0.0035,
+   "grossH2": 0.0065,
+   "netH1": -0.0757,
+   "netH2": -0.0615,
+   "symsNetPos": 2,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0917,
+    "BTC": -0.0877,
+    "ETH": -0.0976,
+    "EURUSD": -0.0392,
+    "GBPUSD": -0.0573,
+    "GOLD": 0.0114,
+    "INDEX": 0.0172,
+    "NVDA": -0.0596,
+    "SOL": -0.0818,
+    "SPX": -0.0456,
+    "USDJPY": -0.0612
+   }
+  },
+  "SWING100": {
+   "n": 6222,
+   "tp1Pct": 34.5,
+   "grossAvgR": 0.0148,
+   "netAvgR": -0.0584,
+   "grossH1": 0.0186,
+   "grossH2": 0.011,
+   "netH1": -0.0623,
+   "netH2": -0.0545,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0723,
+    "BTC": -0.0712,
+    "ETH": -0.0806,
+    "EURUSD": -0.0104,
+    "GBPUSD": -0.0314,
+    "GOLD": 0.0616,
+    "INDEX": -0.0408,
+    "NVDA": -0.0454,
+    "SOL": -0.0762,
+    "SPX": -0.0697,
+    "USDJPY": -0.0747
+   }
+  },
+  "SWING75": {
+   "n": 6268,
+   "tp1Pct": 34.8,
+   "grossAvgR": 0.0131,
+   "netAvgR": -0.061,
+   "grossH1": 0.0174,
+   "grossH2": 0.0087,
+   "netH1": -0.0637,
+   "netH2": -0.0583,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.083,
+    "BTC": -0.0726,
+    "ETH": -0.0818,
+    "EURUSD": -0.0247,
+    "GBPUSD": -0.0516,
+    "GOLD": 0.0554,
+    "INDEX": -0.0306,
+    "NVDA": -0.035,
+    "SOL": -0.0751,
+    "SPX": -0.0683,
+    "USDJPY": -0.082
+   }
+  },
+  "SWING20": {
+   "n": 6649,
+   "tp1Pct": 39.3,
+   "grossAvgR": 0.0147,
+   "netAvgR": -0.0723,
+   "grossH1": 0.0154,
+   "grossH2": 0.0141,
+   "netH1": -0.0744,
+   "netH2": -0.0701,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0903,
+    "BTC": -0.0947,
+    "ETH": -0.0797,
+    "EURUSD": -0.0267,
+    "GBPUSD": -0.1051,
+    "GOLD": 0.0227,
+    "INDEX": -0.0127,
+    "NVDA": -0.0351,
+    "SOL": -0.0748,
+    "SPX": -0.095,
+    "USDJPY": -0.1185
+   }
+  },
+  "FLOOR2X": {
+   "n": 6326,
+   "tp1Pct": 35.6,
+   "grossAvgR": 0.0124,
+   "netAvgR": -0.0636,
+   "grossH1": 0.0143,
+   "grossH2": 0.0105,
+   "netH1": -0.0679,
+   "netH2": -0.0594,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0883,
+    "BTC": -0.0756,
+    "ETH": -0.0823,
+    "EURUSD": -0.0206,
+    "GBPUSD": -0.057,
+    "GOLD": 0.0529,
+    "INDEX": -0.0405,
+    "NVDA": -0.0418,
+    "SOL": -0.0744,
+    "SPX": -0.0754,
+    "USDJPY": -0.1036
+   }
+  },
+  "PULLBACK": {
+   "n": 3414,
+   "tp1Pct": 46.8,
+   "grossAvgR": -0.0322,
+   "netAvgR": -0.1977,
+   "grossH1": -0.0247,
+   "grossH2": -0.0397,
+   "netH1": -0.2019,
+   "netH2": -0.1934,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.1164,
+    "BTC": -0.2819,
+    "ETH": -0.2077,
+    "EURUSD": -0.168,
+    "GBPUSD": -0.2239,
+    "GOLD": 0.0337,
+    "INDEX": -0.0977,
+    "NVDA": -0.1501,
+    "SOL": -0.2176,
+    "SPX": -0.1571,
+    "USDJPY": -0.0841
+   }
+  },
+  "C_ALL": {
+   "n": 5349,
+   "tp1Pct": 22.0,
+   "grossAvgR": 0.0251,
+   "netAvgR": -0.0464,
+   "grossH1": 0.0301,
+   "grossH2": 0.0201,
+   "netH1": -0.0484,
+   "netH2": -0.0444,
+   "symsNetPos": 3,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0525,
+    "BTC": -0.0915,
+    "ETH": -0.0742,
+    "EURUSD": 0.0102,
+    "GBPUSD": -0.015,
+    "GOLD": 0.0703,
+    "INDEX": -0.0175,
+    "NVDA": 0.0153,
+    "SOL": -0.0629,
+    "SPX": -0.0301,
+    "USDJPY": -0.0416
+   }
+  },
+  "C_STOP_TP": {
+   "n": 5560,
+   "tp1Pct": 22.2,
+   "grossAvgR": 0.0215,
+   "netAvgR": -0.0503,
+   "grossH1": 0.0243,
+   "grossH2": 0.0187,
+   "netH1": -0.0547,
+   "netH2": -0.0459,
+   "symsNetPos": 3,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0709,
+    "BTC": -0.0892,
+    "ETH": -0.0774,
+    "EURUSD": 0.0046,
+    "GBPUSD": -0.0256,
+    "GOLD": 0.0709,
+    "INDEX": 0.0297,
+    "NVDA": -0.0295,
+    "SOL": -0.0649,
+    "SPX": -0.0365,
+    "USDJPY": -0.0498
+   }
+  },
+  "C_STOP_SCORE": {
+   "n": 5967,
+   "tp1Pct": 34.4,
+   "grossAvgR": 0.0201,
+   "netAvgR": -0.0528,
+   "grossH1": 0.025,
+   "grossH2": 0.0152,
+   "netH1": -0.0555,
+   "netH2": -0.0501,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0903,
+    "BTC": -0.0776,
+    "ETH": -0.0829,
+    "EURUSD": -0.0043,
+    "GBPUSD": -0.019,
+    "GOLD": 0.0629,
+    "INDEX": -0.0428,
+    "NVDA": -0.01,
+    "SOL": -0.0608,
+    "SPX": -0.0512,
+    "USDJPY": -0.0658
+   }
+  },
+  "C_STOP_EXP": {
+   "n": 6222,
+   "tp1Pct": 34.5,
+   "grossAvgR": 0.0148,
+   "netAvgR": -0.0584,
+   "grossH1": 0.0186,
+   "grossH2": 0.011,
+   "netH1": -0.0623,
+   "netH2": -0.0545,
+   "symsNetPos": 1,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0723,
+    "BTC": -0.0712,
+    "ETH": -0.0806,
+    "EURUSD": -0.0104,
+    "GBPUSD": -0.0314,
+    "GOLD": 0.0616,
+    "INDEX": -0.0408,
+    "NVDA": -0.0454,
+    "SOL": -0.0762,
+    "SPX": -0.0697,
+    "USDJPY": -0.0747
+   }
+  },
+  "C_PB_STOP": {
+   "n": 3084,
+   "tp1Pct": 36.9,
+   "grossAvgR": -0.0071,
+   "netAvgR": -0.173,
+   "grossH1": 0.011,
+   "grossH2": -0.0253,
+   "netH1": -0.1689,
+   "netH2": -0.1772,
+   "symsNetPos": 2,
+   "syms": 11,
+   "perSymNet": {
+    "AAPL": -0.0469,
+    "BTC": -0.2605,
+    "ETH": -0.1781,
+    "EURUSD": 0.0214,
+    "GBPUSD": -0.2111,
+    "GOLD": 0.0732,
+    "INDEX": -0.1436,
+    "NVDA": -0.0752,
+    "SOL": -0.2037,
+    "SPX": -0.0603,
+    "USDJPY": -0.2011
+   }
+  }
+ },
+ "results15m": {
+  "V0_CURRENT": {
+   "n": 5429,
+   "tp1Pct": 33.3,
+   "grossAvgR": 0.0214,
+   "netAvgR": -0.1158,
+   "grossH1": 0.0331,
+   "grossH2": 0.0098,
+   "netH1": -0.0948,
+   "netH2": -0.1369,
+   "symsNetPos": 0,
+   "syms": 3,
+   "perSymNet": {
+    "BTC": -0.1479,
+    "ETH": -0.1065,
+    "SOL": -0.0972
+   }
+  },
+  "C_ALL": {
+   "n": 4683,
+   "tp1Pct": 15.5,
+   "grossAvgR": 0.0177,
+   "netAvgR": -0.0966,
+   "grossH1": 0.0236,
+   "grossH2": 0.0118,
+   "netH1": -0.0884,
+   "netH2": -0.1048,
+   "symsNetPos": 0,
+   "syms": 3,
+   "perSymNet": {
+    "BTC": -0.1032,
+    "ETH": -0.1061,
+    "SOL": -0.082
+   }
+  },
+  "C_STOP_TP": {
+   "n": 4706,
+   "tp1Pct": 15.6,
+   "grossAvgR": 0.0202,
+   "netAvgR": -0.0943,
+   "grossH1": 0.0284,
+   "grossH2": 0.0121,
+   "netH1": -0.0841,
+   "netH2": -0.1045,
+   "symsNetPos": 0,
+   "syms": 3,
+   "perSymNet": {
+    "BTC": -0.0987,
+    "ETH": -0.104,
+    "SOL": -0.0813
+   }
+  },
+  "C_STOP_SCORE": {
+   "n": 5161,
+   "tp1Pct": 29.5,
+   "grossAvgR": 0.0209,
+   "netAvgR": -0.0923,
+   "grossH1": 0.0349,
+   "grossH2": 0.007,
+   "netH1": -0.076,
+   "netH2": -0.1087,
+   "symsNetPos": 0,
+   "syms": 3,
+   "perSymNet": {
+    "BTC": -0.1048,
+    "ETH": -0.0957,
+    "SOL": -0.079
+   }
+  }
+ },
+ "params": {
+  "V0_CURRENT": {},
+  "SCORE16": {
+   "score_min": 1.6
+  },
+  "SCORE20": {
+   "score_min": 2.0
+  },
+  "AGREE5": {
+   "agree_min": 5
+  },
+  "TP15": {
+   "tp_mult": 1.5
+  },
+  "TP075": {
+   "tp_mult": 0.75
+  },
+  "EXP48": {
+   "exp_mult": 2.0
+  },
+  "EXP12": {
+   "exp_mult": 0.5
+  },
+  "SWING100": {
+   "swing": 100
+  },
+  "SWING75": {
+   "swing": 75
+  },
+  "SWING20": {
+   "swing": 20
+  },
+  "FLOOR2X": {
+   "floor_mult": 2.0
+  },
+  "PULLBACK": {
+   "mode": "pullback"
+  },
+  "C_ALL": {
+   "swing": 100,
+   "tp_mult": 1.5,
+   "score_min": 2.0
+  },
+  "C_STOP_TP": {
+   "swing": 100,
+   "tp_mult": 1.5
+  },
+  "C_STOP_SCORE": {
+   "swing": 100,
+   "score_min": 2.0
+  },
+  "C_STOP_EXP": {
+   "swing": 100
+  },
+  "C_PB_STOP": {
+   "swing": 100,
+   "tp_mult": 1.5,
+   "mode": "pullback"
+  }
+ },
+ "groupBests": {
+  "STOP": "SWING100",
+  "TP": "TP15",
+  "SCORE": "SCORE20",
+  "EXP": "V0_CURRENT"
+ },
+ "passes": []
+}
