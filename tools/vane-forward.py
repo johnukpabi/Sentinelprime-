@@ -52,7 +52,7 @@ def load_journal():
 def append(row):
     with open(JOURNAL, 'a') as f: f.write(json.dumps(row) + '\n')
 
-def main():
+def run_once():
     now_iso = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     rows = load_journal()
     open_entries = {}
@@ -135,4 +135,13 @@ def main():
     print(f"forward run done {now_iso}: {new} new signal(s); journal={JOURNAL}")
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--loop', type=int, default=0, help='seconds between runs (0 = run once)')
+    ap.add_argument('--cycles', type=int, default=0, help='stop after N cycles (0 = forever while looping)')
+    a = ap.parse_args()
+    n = 0
+    while True:
+        run_once(); n += 1
+        if not a.loop or (a.cycles and n >= a.cycles): break
+        time.sleep(a.loop)

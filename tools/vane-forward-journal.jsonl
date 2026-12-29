@@ -7,3 +7,6 @@
 {"event": "OPEN", "id": "EURUSD-15m-1798531200000-SHORT", "at": "2026-12-29T08:05:24Z", "symbol": "EURUSD", "tf": "15m", "dir": "SHORT", "entryT": 1798531200000, "entry": 1.066439151763916, "risk": 0.0008531513214111329, "stop": 1.0672923030853272, "tp1": 1.0655860004425048, "costR": 0.25, "expiresAt": 1798560900000}
 {"event": "OPEN", "id": "GBPUSD-15m-1798531200000-SHORT", "at": "2026-12-29T08:05:24Z", "symbol": "GBPUSD", "tf": "15m", "dir": "SHORT", "entryT": 1798531200000, "entry": 1.2773839235305786, "risk": 0.0010219071388244628, "stop": 1.278405830669403, "tp1": 1.2763620163917542, "costR": 0.375, "expiresAt": 1798560900000}
 {"event": "OPEN", "id": "INDEX-15m-1798491600000-LONG", "at": "2026-12-29T08:05:24Z", "symbol": "INDEX", "tf": "15m", "dir": "LONG", "entryT": 1798491600000, "entry": 27924.634765625, "risk": 32.57603236607143, "stop": 27892.058733258928, "tp1": 27957.210797991072, "costR": 0.34288564613177447, "expiresAt": 1798521300000}
+{"event": "RESOLVED", "id": "BTC-15m-1798530300000-SHORT", "at": "2026-12-29T08:08:42Z", "outcomeR": 1.0, "netR": 0.2925, "bars": 1}
+{"event": "RESOLVED", "id": "ETH-15m-1798530300000-SHORT", "at": "2026-12-29T08:08:42Z", "outcomeR": 1.0, "netR": 0.395, "bars": 1}
+{"event": "RESOLVED", "id": "SOL-15m-1798530300000-SHORT", "at": "2026-12-29T08:08:42Z", "outcomeR": 1.0, "netR": 0.4014, "bars": 1}
