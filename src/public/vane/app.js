@@ -619,11 +619,11 @@ if (levels && levels.dir && levels.dir !== 'NEUTRAL') {
     const floor = RISK_FLOOR[selected] || 0.0005;
     const rawDir0 = rd.score >= 0.4 ? 'LONG' : rd.score <= -0.4 ? 'SHORT' : '';
     let risk = Math.max(ind.atr, entry * floor);
-    { const sw = aClosed.slice(-20);
-      if (rawDir0 && sw.length >= 20) {
+    { const sw = aClosed.slice(-50);   /* v2.3.104: 50-bar swing (owner: still close) */
+      if (rawDir0 && sw.length >= 50) {
         const rawRisk = rawDir0 === 'LONG' ? entry - (Math.min(...sw.map(x => x.l)) - 0.25 * ind.atr) : (Math.max(...sw.map(x => x.h)) + 0.25 * ind.atr) - entry;
         risk = Math.min(Math.max(rawRisk, ind.atr, entry * floor), entry * 0.02);
-      } }   /* v2.3.103 swing stop: beyond 20-bar extreme + 0.25ATR buffer, min ATR/floor, cap 2% (owner: stop very close; tools/vane-stop-test.py S3) */
+      } }   /* v2.3.103 swing stop: beyond 50-bar extreme + 0.25ATR buffer, min ATR/floor, cap 2% (owner: stop very close; tools/vane-stop-test.py S3) */
     const form = aFull[aFull.length - 1];
     const ms = TF_MS[tf] || 60000;
     const entryT = aClosed[ci].t + ms;

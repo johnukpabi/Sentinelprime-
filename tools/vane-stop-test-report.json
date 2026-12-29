@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 08:31 UTC",
+ "generated": "2026-12-29 08:33 UTC",
  "pickRule": "widest variant (pref S3>S1>S2) with pooled netAvgR >= S0",
  "pick": "S3_swing",
  "results": {
@@ -54,6 +54,19 @@
    },
    "half1NetAvgR": -0.0673,
    "half2NetAvgR": -0.0751
+  },
+  "S4_swing50": {
+   "all": {
+    "n": 6254,
+    "tp1HitPct": 35.7,
+    "grossAvgR": 0.0139,
+    "netAvgR": -0.0623,
+    "netSumR": -389.72,
+    "avgRiskPct": 1.754,
+    "avgCostR": 0.0763
+   },
+   "half1NetAvgR": -0.061,
+   "half2NetAvgR": -0.0636
   }
  }
 }

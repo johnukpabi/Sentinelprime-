@@ -31,7 +31,7 @@ def scan(bars, sym, ind, hb, hstarts, mode):
     trades = []; streak = 0; raw_dir = ''; cooldown = -1; n = len(bars)
     hs = [b['h'] for b in bars]; ls = [b['l'] for b in bars]
     start = next((i for i in range(n) if ind['sma50'][i] is not None and ind['rsi'][i] is not None and ind['atr'][i] is not None), n)
-    for i in range(max(start, 20), n - 1):
+    for i in range(max(start, 50 if mode == 'S4_swing50' else 20), n - 1):
         score, bidv, totv = bt.tape_vote(ind, bars, i)
         rd = 'LONG' if score >= 0.4 else 'SHORT' if score <= -0.4 else ''
         if rd:
@@ -52,11 +52,12 @@ def scan(bars, sym, ind, hb, hstarts, mode):
         if rd == 'LONG' and not (hb[hi] > 0): continue
         if rd == 'SHORT' and not (hb[hi] < 0): continue
         entry = bars[i]['c']; atr = ind['atr'][i]
-        if mode == 'S3_swing':
+        if mode in ('S3_swing', 'S4_swing50'):
+            W = 50 if mode == 'S4_swing50' else 20
             if rd == 'LONG':
-                raw_risk = entry - (min(ls[i - 19:i + 1]) - 0.25 * atr)
+                raw_risk = entry - (min(ls[i - W + 1:i + 1]) - 0.25 * atr)
             else:
-                raw_risk = (max(hs[i - 19:i + 1]) + 0.25 * atr) - entry
+                raw_risk = (max(hs[i - W + 1:i + 1]) + 0.25 * atr) - entry
             risk = min(max(raw_risk, atr, entry * floor), entry * 0.02)
         else:
             risk = risk_of(mode, bars, i, entry, atr, floor)
@@ -100,7 +101,7 @@ def main():
         htf = bt.agg4h(bars); hb = bt.htf_bias_series(htf); hstarts = [b['t'] for b in htf]
         prepped.append((sym, bars, ind, hb, hstarts))
     results = {}
-    for mode in ('S0_current', 'S1_x15', 'S2_x20', 'S3_swing'):
+    for mode in ('S0_current', 'S1_x15', 'S2_x20', 'S3_swing', 'S4_swing50'):
         all_tr, p1, p2 = [], [], []
         for sym, bars, ind, hb, hstarts in prepped:
             tr = scan(bars, sym, ind, hb, hstarts, mode)
@@ -121,7 +122,7 @@ def main():
     with open(os.path.join(HERE, 'vane-stop-test-report.json'), 'w') as f: json.dump(rep, f, indent=1)
     L = [f'# VANE stop-width test — {now}', '', 'Owner: "Stop loss is very close". Only the risk formula varies; gates/outcome/costs frozen (1H long samples).', '',
          '| Mode | n | Avg risk % | TP1 hit% | Gross avgR | Net avgR | Half1 net | Half2 net |', '|---|---|---|---|---|---|---|---|']
-    for m in ('S0_current', 'S1_x15', 'S2_x20', 'S3_swing'):
+    for m in ('S0_current', 'S1_x15', 'S2_x20', 'S3_swing', 'S4_swing50'):
         r = results[m]; a = r['all']
         L.append(f"| {m} | {a['n']} | {a.get('avgRiskPct')} | {a.get('tp1HitPct')} | {a.get('grossAvgR')} | {a.get('netAvgR')} | {r['half1NetAvgR']} | {r['half2NetAvgR']} |")
     L.append('')
