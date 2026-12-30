@@ -510,6 +510,39 @@ async function runDuel(cfg) {
   };
 }
 
+
+async function runTournament(cfg) {
+  const sym = String((cfg && cfg.sym) || 'BTC').toUpperCase();
+  const tf = ['5m', '15m', '1H'].includes(cfg && cfg.tf) ? cfg.tf : '1H';
+  const winN = clamp(Math.round((cfg && cfg.win) || 400), 200, 1200);
+  const list = (Array.isArray(cfg && cfg.agents) ? cfg.agents : []).slice(0, 8);
+  if (list.length < 2) throw new Error('tournament needs at least 2 agents');
+  const r = await fetchBars(sym, tf);
+  const all = r.bars || [];
+  if (all.length < 200) throw new Error('not enough bars for tournament (' + all.length + ')');
+  const bars = all.slice(-winN);
+  const agents = list.map((a, i) => {
+    const P = cleanParams(Object.assign({}, a.params || {}, { symbols: [sym], tf }));
+    const t0 = Date.now();
+    const trades = backtestSymbol(bars, sym, P);
+    return { name: String(a.name || ('Agent ' + (i + 1))).slice(0, 40), params: P, trades, stats: duelStats(trades, Date.now() - t0) };
+  });
+  const standings = agents.map((a, i) => i).sort((x, y) => (agents[y].stats.netR - agents[x].stats.netR) || (agents[y].stats.tpN - agents[x].stats.tpN));
+  const matrix = {};
+  for (let i = 0; i < agents.length; i++) for (let j = 0; j < agents.length; j++) {
+    if (i === j) continue;
+    const d = agents[i].stats.netR - agents[j].stats.netR;
+    matrix[i + '_' + j] = Math.abs(d) > 1e-9 ? (d > 0 ? i : j) : (agents[i].stats.tpN !== agents[j].stats.tpN ? (agents[i].stats.tpN > agents[j].stats.tpN ? i : j) : 'DRAW');
+  }
+  return {
+    sym, tf, source: r.source, barsTotal: all.length, win: bars.length,
+    from: bars[0].t, to: bars[bars.length - 1].t,
+    bars: bars.map(b => ({ t: b.t, o: r6(b.o), h: r6(b.h), l: r6(b.l), c: r6(b.c) })),
+    ann: annotate(bars), agents, standings, matrix,
+    generatedAt: new Date().toISOString(),
+  };
+}
+
 /* ---------------- jobs + history ---------------- */
 function create(opts) {
   const dataDir = (opts && opts.dataDir) || __dirname;
@@ -548,8 +581,22 @@ function create(opts) {
     }).catch(e => { job.status = 'error'; job.error = e.message; log('[LAB] duel ' + id + ' failed: ' + e.message); });
     return job;
   }
+  const tourJobs = new Map();
+  function startTournamentJob(cfg) {
+    const id = 'tour-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+    const job = { id, status: 'running', startedAt: Date.now(), cfg: { sym: cfg && cfg.sym, tf: cfg && cfg.tf, win: cfg && cfg.win, n: cfg && Array.isArray(cfg.agents) ? cfg.agents.length : 0 }, result: null, error: null };
+    tourJobs.set(id, job);
+    if (tourJobs.size > 8) tourJobs.delete(tourJobs.keys().next().value);
+    runTournament(cfg || {}).then(res => {
+      job.status = 'done'; job.result = res; job.finishedAt = Date.now();
+      const champ = res.agents[res.standings[0]];
+      log('[LAB] tournament ' + id + ' done champion=' + champ.name + ' netR=' + champ.stats.netR + ' (' + res.agents.length + ' agents, ' + res.sym + ' ' + res.tf + ')');
+    }).catch(e => { job.status = 'error'; job.error = e.message; log('[LAB] tournament ' + id + ' failed: ' + e.message); });
+    return job;
+  }
   return {
-    parseIdea, cleanParams, startJob, startDuelJob,
+    parseIdea, cleanParams, startJob, startDuelJob, startTournamentJob,
+    getTournamentJob: id => tourJobs.get(id) || null,
     getDuelJob: id => duelJobs.get(id) || null,
     getJob: id => jobs.get(id) || null,
     getHistory: () => history,

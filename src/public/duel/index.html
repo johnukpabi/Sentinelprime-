@@ -53,6 +53,11 @@
   .statTbl th:first-child,.statTbl td:first-child{text-align:left;color:var(--muted)}
   .pos{color:#7ef0bc}.neg{color:#fb7185}
   .srcLine{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .mxTbl{border-collapse:collapse;font-size:11px;margin-top:12px;width:100%}
+  .mxTbl th,.mxTbl td{padding:6px 4px;border:1px solid var(--line2);text-align:center;font-variant-numeric:tabular-nums}
+  .mxTbl td[data-i]{cursor:pointer}
+  .mxTbl td.mxW{color:#f4d67a;font-weight:800;background:rgba(232,193,90,.08)}
+  .mxTbl td.mxL{color:var(--muted)}
   @media (max-width:560px){ canvas.chart{height:240px} .vsMid{flex-basis:60px} .vsNum{font-size:12.5px} .vsBadge{width:32px;height:32px;font-size:11px} }
 </style>
 </head>
@@ -86,6 +91,7 @@
     <div class="agentDesc" id="agentDesc"></div>
     <div class="ctlRow">
       <button class="labBtn" id="btnRun">RUN DUEL</button>
+      <button class="labBtn2" id="btnTour">ALL 6 AGENTS - TOURNAMENT</button>
       <button class="labBtn2" id="btnPlay" disabled>&#10074;&#10074; PAUSE</button>
       <button class="labBtn2" id="btnSkip" disabled>SKIP TO END &#9654;&#9654;</button>
       <div id="progBar"><div id="progFill"></div></div>
@@ -118,6 +124,18 @@
       <canvas class="race" id="raceCanvas"></canvas>
       <div class="srcLine" id="raceLine"></div>
     </div>
+  </section>
+
+  <section class="panel duelPanel" id="tourPanel" style="display:none">
+    <div style="font-weight:900;letter-spacing:.06em;font-size:15px;margin-bottom:4px">LEAGUE - ALL AGENTS, ONE IDENTICAL WINDOW</div>
+    <div id="tourChamp" style="font-size:13px;color:var(--muted);line-height:1.55"></div>
+    <table class="statTbl"><thead><tr><th>#</th><th>Agent</th><th>Trades</th><th>TP hits</th><th>Net R</th><th>Gross R</th><th>Engine</th></tr></thead><tbody id="tourBody"></tbody></table>
+    <div class="ctlRow">
+      <button class="labBtn" id="btnFinal">WATCH THE FINAL (1ST vs 2ND)</button>
+      <span class="srcLine" id="tourSrc" style="margin-top:0"></span>
+    </div>
+    <div id="tourMatrix"></div>
+    <div class="srcLine">Standings are net R after costs on the identical bars. Tap any matrix cell to watch that exact head-to-head replay. A league win is still not proof - the Strategy Lab house rule (both halves, breadth, forward paper) governs anything live.</div>
   </section>
 
   <section id="resultPanel">
@@ -419,6 +437,85 @@ function finish(){
   $('resultPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
+
+var TOUR=null;
+function pollTour(id){
+  return fetch('/api/lab/duel/tournament/job?id='+encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){
+    if(j.status==='done') return j.result;
+    if(j.status==='error') throw new Error(j.error||'tournament failed');
+    return new Promise(function(res,rej){ setTimeout(function(){ pollTour(id).then(res,rej); },1500); });
+  });
+}
+function watchPair(i,j){
+  if(!TOUR) return;
+  var A=TOUR.agents[i], B=TOUR.agents[j];
+  var d=A.stats.netR-B.stats.netR, winner='DRAW';
+  if(Math.abs(d)>1e-9) winner=d>0?'A':'B';
+  else if(A.stats.tpN!==B.stats.tpN) winner=A.stats.tpN>B.stats.tpN?'A':'B';
+  var RR={sym:TOUR.sym, tf:TOUR.tf, source:TOUR.source, win:TOUR.win, from:TOUR.from, to:TOUR.to, bars:TOUR.bars, ann:TOUR.ann,
+    A:A, B:B, winner:winner, marginR:Math.round(Math.abs(d)*10000)/10000, generatedAt:TOUR.generatedAt};
+  prep(RR);
+  $('stagePanel').style.display='block';
+  ['chkA','chkB'].forEach(function(id){ $(id).innerHTML=''; });
+  $('resultPanel').style.display='none';
+  $('btnPlay').disabled=false; $('btnSkip').disabled=false;
+  $('duelState').textContent='READY';
+  $('duelStatus').textContent='Head-to-head replay: '+A.name+' (A) vs '+B.name+' (B) on the tournament window. Press PLAY.';
+  draw();
+  $('stagePanel').scrollIntoView({behavior:'smooth', block:'start'});
+  play();
+}
+function renderTour(T){
+  TOUR=T;
+  var champ=T.agents[T.standings[0]], second=T.agents[T.standings[1]];
+  $('tourChamp').innerHTML = '<b style="color:var(--gold2)">&#127942; Champion on this window: '+champ.name+' ('+fmtR(champ.stats.netR)+' net)</b>' +
+    (champ.stats.netR<0 ? ' - best of a losing field; no agent was profitable after costs on these bars.' :
+     ' Runner-up: '+second.name+' ('+fmtR(second.stats.netR)+').');
+  $('tourBody').innerHTML = T.standings.map(function(ai,k){
+    var a=T.agents[ai], s=a.stats;
+    var cls=s.netR>0?'pos':(s.netR<0?'neg':'');
+    return '<tr><td>'+(k+1)+'</td><td style="text-align:left;color:var(--text);font-weight:700">'+a.name+'</td><td>'+s.n+'</td><td>'+s.tpN+'</td><td class="'+cls+'">'+fmtR(s.netR)+'</td><td>'+fmtR(s.grossR)+'</td><td>'+s.engineMs+' ms</td></tr>';
+  }).join('');
+  var d0=new Date(T.from), d1=new Date(T.to);
+  $('tourSrc').textContent = T.sym+' '+T.tf+' · '+T.source+' · '+T.win+' bars · '+d0.toISOString().slice(0,16).replace('T',' ')+' → '+d1.toISOString().slice(0,16).replace('T',' ')+' UTC';
+  var init=function(n){ return n.split(' ').map(function(w){return w[0];}).join('').slice(0,2); };
+  var html='<table class="mxTbl"><tr><th></th>'+T.agents.map(function(a){ return '<th>'+init(a.name)+'</th>'; }).join('')+'</tr>';
+  T.agents.forEach(function(a,i){
+    html+='<tr><th style="text-align:left">'+init(a.name)+'</th>';
+    T.agents.forEach(function(b,j){
+      if(i===j){ html+='<td>—</td>'; return; }
+      var w=T.matrix[i+'_'+j], d=a.stats.netR-b.stats.netR;
+      var lab = w==='DRAW' ? 'D 0.00' : (w===i ? 'W +'+Math.abs(d).toFixed(2) : 'L -'+Math.abs(d).toFixed(2));
+      html+='<td data-i="'+i+'" data-j="'+j+'" class="'+(w===i?'mxW':(w==='DRAW'?'':'mxL'))+'">'+lab+'</td>';
+    });
+    html+='</tr>';
+  });
+  html+='</table>';
+  $('tourMatrix').innerHTML=html;
+  $('tourPanel').style.display='block';
+}
+function runTournament(){
+  var agents=Object.keys(AGENTS).map(function(k){ return {name:AGENTS[k].name, params:AGENTS[k].params}; });
+  var body={ sym:$('symSel').value, tf:$('tfSel').value, win:parseInt($('winSel').value,10), agents:agents };
+  $('btnTour').disabled=true; $('btnRun').disabled=true;
+  $('duelState').textContent='TOURNAMENT';
+  $('duelStatus').textContent='Running all '+agents.length+' agents on the identical '+body.sym+' '+body.tf+' window (real bars, OANDA first, costs counted)…';
+  fetch('/api/lab/duel/tournament',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok||!j.jobId) throw new Error(j.error||'could not start tournament');
+      return pollTour(j.jobId);
+    }).then(function(T){
+      renderTour(T);
+      $('btnTour').disabled=false; $('btnRun').disabled=false;
+      $('duelState').textContent='READY';
+      $('duelStatus').textContent='League complete: '+T.agents.length+' agents on '+T.win+' bars from '+T.source+'. Tap any matrix cell to watch that head-to-head, or WATCH THE FINAL.';
+      $('tourPanel').scrollIntoView({behavior:'smooth', block:'start'});
+    }).catch(function(e){
+      $('btnTour').disabled=false; $('btnRun').disabled=false; $('duelState').textContent='ERROR';
+      $('duelStatus').textContent='Tournament failed: '+e.message;
+    });
+}
+
 function pollJob(id){
   return fetch('/api/lab/duel/job?id='+encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){
     if(j.status==='done') return j.result;
@@ -454,6 +551,9 @@ function run(){
     });
 }
 $('btnRun').addEventListener('click',run);
+$('btnTour').addEventListener('click',runTournament);
+$('btnFinal').addEventListener('click',function(){ if(TOUR) watchPair(TOUR.standings[0], TOUR.standings[1]); });
+$('tourMatrix').addEventListener('click',function(ev){ var td=ev.target.closest?ev.target.closest('td[data-i]'):null; if(td) watchPair(+td.getAttribute('data-i'), +td.getAttribute('data-j')); });
 $('btnRematch').addEventListener('click',run);
 $('btnPlay').addEventListener('click',function(){ playing?pause():play(); });
 $('btnSkip').addEventListener('click',function(){ if(!R) return; cur=R.bars.length-1; replaySecs+=10; draw(); finish(); });
