@@ -157,7 +157,7 @@
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
 var AGENTS = {
-  trend:{name:'TREND RUNNER', desc:'Supertrend flip · 100-bar swing stop (+0.25 ATR buffer, cap 2%) · TP 1.5R · ENHANCED v2.3.117: losses halved on the 24-window grid (-13R -> -6R); full-history Lab proof still FAILS both halves — damage cut, not a live edge', params:{entry:'stFlip',stopMode:'swing',swingN:100,tpMult:1.5,session:'any',direction:'both'}},
+  trend:{name:'TREND RUNNER', desc:'Supertrend flip · 100-bar swing stop (+0.25 ATR buffer, cap 2%) · TP 1.5R · ENHANCED v2.3.117: losses halved on the 24-window grid (-13R -> -6R); full-history Lab proof still FAILS both halves — damage cut, not a live edge · BTC ONLY (owner order v2.3.118)', params:{entry:'stFlip',stopMode:'swing',swingN:100,tpMult:1.5,session:'any',direction:'both'}},
   ema:{name:'EMA CROSSER', desc:'EMA 9/21 cross · ATR×2 stop · TP 2R', params:{entry:'emaCross',stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
   don:{name:'DONCHIAN RACER', desc:'20-bar Donchian breakout · ATR×2 stop · TP 2R', params:{entry:'donchian',donN:20,stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
   macd:{name:'MACD SURFER', desc:'MACD histogram cross · ATR×1.5 · TP 1.5R · SMA50 trend gate', params:{entry:'macdCross',stopMode:'atr',atrMult:1.5,tpMult:1.5,session:'any',direction:'both',htfFilter:true}},
@@ -173,7 +173,17 @@ $('agentASel').value='trend'; $('agentBSel').value='ema';
 function desc(){
   $('agentDesc').innerHTML = '<b>A — '+AGENTS[$('agentASel').value].name+':</b> '+AGENTS[$('agentASel').value].desc+' &nbsp;·&nbsp; <b>B — '+AGENTS[$('agentBSel').value].name+':</b> '+AGENTS[$('agentBSel').value].desc;
 }
-$('agentASel').addEventListener('change',desc); $('agentBSel').addEventListener('change',desc); desc();
+function guardBTC(){
+  var a=$('agentASel').value, b=$('agentBSel').value;
+  if((a==='trend'||b==='trend') && $('symSel').value!=='BTC'){
+    $('symSel').value='BTC';
+    $('duelStatus').textContent='TREND RUNNER (enhanced) is BTC-only — symbol pinned to BTC. Pick a different agent to trade other symbols.';
+  }
+}
+$('agentASel').addEventListener('change',function(){ desc(); guardBTC(); });
+$('agentBSel').addEventListener('change',function(){ desc(); guardBTC(); });
+$('symSel').addEventListener('change',guardBTC);
+desc();
 
 var R=null, cur=70, playing=false, rafId=null, lastTs=0, replaySecs=0, cumA=[], cumB=[], ema9=[], ema21=[], chkDefs=[];
 var CHK = [
@@ -495,11 +505,13 @@ function renderTour(T){
   $('tourPanel').style.display='block';
 }
 function runTournament(){
-  var agents=Object.keys(AGENTS).map(function(k){ return {name:AGENTS[k].name, params:AGENTS[k].params}; });
+  var symNow=$('symSel').value;
+  var exclNote = symNow!=='BTC' ? ' TREND RUNNER is BTC-only (owner order) — excluded on '+symNow+', so this is a 5-agent league.' : '';
+  var agents=Object.keys(AGENTS).filter(function(k){ return !(k==='trend' && symNow!=='BTC'); }).map(function(k){ return {name:AGENTS[k].name, params:AGENTS[k].params}; });
   var body={ sym:$('symSel').value, tf:$('tfSel').value, win:parseInt($('winSel').value,10), agents:agents };
   $('btnTour').disabled=true; $('btnRun').disabled=true;
   $('duelState').textContent='TOURNAMENT';
-  $('duelStatus').textContent='Running all '+agents.length+' agents on the identical '+body.sym+' '+body.tf+' window (real bars, OANDA first, costs counted)…';
+  $('duelStatus').textContent='Running all '+agents.length+' agents on the identical '+body.sym+' '+body.tf+' window (real bars, OANDA first, costs counted)…'+exclNote;
   fetch('/api/lab/duel/tournament',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){ return r.json(); }).then(function(j){
       if(!j.ok||!j.jobId) throw new Error(j.error||'could not start tournament');
@@ -508,7 +520,7 @@ function runTournament(){
       renderTour(T);
       $('btnTour').disabled=false; $('btnRun').disabled=false;
       $('duelState').textContent='READY';
-      $('duelStatus').textContent='League complete: '+T.agents.length+' agents on '+T.win+' bars from '+T.source+'. Tap any matrix cell to watch that head-to-head, or WATCH THE FINAL.';
+      $('duelStatus').textContent='League complete: '+T.agents.length+' agents on '+T.win+' bars from '+T.source+'. Tap any matrix cell to watch that head-to-head, or WATCH THE FINAL.'+exclNote;
       $('tourPanel').scrollIntoView({behavior:'smooth', block:'start'});
     }).catch(function(e){
       $('btnTour').disabled=false; $('btnRun').disabled=false; $('duelState').textContent='ERROR';
