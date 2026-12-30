@@ -35,6 +35,7 @@ function costOf(s) {
 }
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const r4 = x => (x == null || !isFinite(x)) ? null : +(Math.round(x * 10000) / 10000);
+const r6 = x => (x == null || !isFinite(x)) ? null : +(Math.round(x * 1000000) / 1000000);
 
 /* ---------------- plain-words parser ---------------- */
 const SYM_TOKENS = [
@@ -343,7 +344,7 @@ function backtestSymbol(bars, sym, P) {
     }
     if (gross == null) gross = clamp((bars[exitJ].c - entry) * dirn / risk, -1, P.tpMult);
     const costR = entry * cost / risk;
-    trades.push({ t: b.t, sym, dir: dirn > 0 ? 'LONG' : 'SHORT', grossR: r4(gross), netR: r4(gross - costR), costR: r4(costR), tp: tpHit });
+    trades.push({ t: b.t, i0: i, i1: doneJ, entry: r6(entry), stop: r6(stop), tp: r6(tp), sym, dir: dirn > 0 ? 'LONG' : 'SHORT', grossR: r4(gross), netR: r4(gross - costR), costR: r4(costR), tp: tpHit });
     nextAllowed = doneJ + 1;
   }
   return trades;
@@ -398,6 +399,117 @@ async function runBacktest(params) {
   return { params: P, agg, verdict: { pass, reasons }, barsInfo, sampleNote, generatedAt: new Date().toISOString() };
 }
 
+
+/* ---------------- DUEL (v2.3.115): two rule engines, same bars, replay race ----------------
+   Annotations are computed from the bars themselves (closed-bar pivots, sweeps, breaks,
+   order blocks, FVGs, fib legs) - the same SMC vocabulary shown in the reference reel,
+   but every label is a deterministic function of the price data, not a drawing. */
+function annotate(bars) {
+  const n = bars.length, ev = [];
+  if (n < 60) return ev;
+  const pivH = [], pivL = []; /* {i,px,seen} */
+  for (let i = 2; i < n - 2; i++) {
+    const b = bars[i];
+    if (b.h > bars[i-1].h && b.h > bars[i-2].h && b.h > bars[i+1].h && b.h > bars[i+2].h) {
+      const prev = pivH[pivH.length - 1];
+      pivH.push({ i, px: b.h, seen: i + 2 });
+      ev.push({ kind: 'pivot', i, seen: i + 2, px: r6(b.h), label: prev ? (b.h > prev.px ? 'HH' : 'LH') : 'H' });
+    }
+    if (b.l < bars[i-1].l && b.l < bars[i-2].l && b.l < bars[i+1].l && b.l < bars[i+2].l) {
+      const prev = pivL[pivL.length - 1];
+      pivL.push({ i, px: b.l, seen: i + 2 });
+      ev.push({ kind: 'pivot', i, seen: i + 2, px: r6(b.l), label: prev ? (b.l < prev.px ? 'LL' : 'HL') : 'L' });
+    }
+  }
+  const lastSeen = (arr, j) => { for (let k = arr.length - 1; k >= 0; k--) if (arr[k].seen <= j) return arr[k]; return null; };
+  let prevBreakDir = 0, fibN = 0, obN = 0;
+  for (let j = 3; j < n; j++) {
+    const b = bars[j], pb = bars[j - 1];
+    const lh = lastSeen(pivH, j), ll = lastSeen(pivL, j);
+    /* liquidity sweeps: wick raids a confirmed pool, close back inside */
+    if (ll && b.l < ll.px && b.c > ll.px && pb.c >= ll.px) ev.push({ kind: 'sweep', i: j, seen: j, side: 'sell', px: r6(ll.px) });
+    if (lh && b.h > lh.px && b.c < lh.px && pb.c <= lh.px) ev.push({ kind: 'sweep', i: j, seen: j, side: 'buy', px: r6(lh.px) });
+    /* structure breaks */
+    let brk = 0;
+    if (lh && pb.c <= lh.px && b.c > lh.px) brk = 1;
+    else if (ll && pb.c >= ll.px && b.c < ll.px) brk = -1;
+    if (brk) {
+      const label = (prevBreakDir && prevBreakDir !== brk) ? 'CHoCH' : 'BOS';
+      ev.push({ kind: 'break', i: j, seen: j, dir: brk, label, px: r6(brk > 0 ? lh.px : ll.px) });
+      prevBreakDir = brk;
+      if (obN < 10) {
+        for (let k = j - 1; k >= Math.max(0, j - 20); k--) {
+          const cnd = brk > 0 ? (bars[k].c < bars[k].o) : (bars[k].c > bars[k].o);
+          if (cnd) { ev.push({ kind: 'ob', i0: k, i1: Math.min(n - 1, k + 16), seen: j, dir: brk, top: r6(bars[k].h), bot: r6(bars[k].l) }); obN++; break; }
+        }
+      }
+      if (fibN < 5) {
+        const base = brk > 0 ? ll : lh;
+        if (base) {
+          let ext = base.px;
+          for (let k = base.i; k <= j; k++) ext = brk > 0 ? Math.max(ext, bars[k].h) : Math.min(ext, bars[k].l);
+          const span = Math.abs(ext - base.px);
+          if (span > 0) {
+            const lv = [0.5, 0.618, 0.786].map(f => ({ label: String(f), px: r6(brk > 0 ? ext - f * span : ext + f * span) }));
+            ev.push({ kind: 'fib', i0: base.i, i1: Math.min(n - 1, j + 14), seen: j, dir: brk, levels: lv });
+            fibN++;
+          }
+        }
+      }
+    }
+    /* fair value gaps */
+    if (b.l > bars[j - 2].h) ev.push({ kind: 'fvg', i0: j - 2, i1: Math.min(n - 1, j + 10), seen: j, dir: 1, top: r6(b.l), bot: r6(bars[j - 2].h) });
+    else if (b.h < bars[j - 2].l) ev.push({ kind: 'fvg', i0: j - 2, i1: Math.min(n - 1, j + 10), seen: j, dir: -1, top: r6(bars[j - 2].l), bot: r6(b.h) });
+  }
+  if (IND) {
+    const ind = IND.compute(bars);
+    for (let j = 22; j < n; j++) {
+      const a = ind.ema9 && ind.ema9[j], b2 = ind.ema21 && ind.ema21[j], pa = ind.ema9 && ind.ema9[j - 1], pb2 = ind.ema21 && ind.ema21[j - 1];
+      if (a == null || b2 == null || pa == null || pb2 == null) continue;
+      if ((pa <= pb2 && a > b2) || (pa >= pb2 && a < b2)) { ev.push({ kind: 'emaX', i: j, seen: j }); break; }
+    }
+  }
+  return ev.filter(e => (e.seen != null ? e.seen : e.i) < n).slice(0, 600);
+}
+
+function duelStats(trades, ms) {
+  const n = trades.length;
+  const net = trades.reduce((s, x) => s + (x.netR || 0), 0);
+  return {
+    n, netR: r4(net), grossR: r4(trades.reduce((s, x) => s + (x.grossR || 0), 0)),
+    avgNetR: n ? r4(net / n) : 0, tpN: trades.filter(x => x.tp).length,
+    winN: trades.filter(x => (x.netR || 0) > 0).length, engineMs: ms,
+  };
+}
+
+async function runDuel(cfg) {
+  const sym = String((cfg && cfg.sym) || 'BTC').toUpperCase();
+  const tf = ['5m', '15m', '1H'].includes(cfg && cfg.tf) ? cfg.tf : '1H';
+  const winN = clamp(Math.round((cfg && cfg.win) || 400), 200, 1200);
+  const r = await fetchBars(sym, tf);
+  const all = r.bars || [];
+  if (all.length < 200) throw new Error('not enough bars for duel (' + all.length + ')');
+  const bars = all.slice(-winN);
+  const mk = who => {
+    const P = cleanParams(Object.assign({}, (cfg[who] && cfg[who].params) || {}, { symbols: [sym], tf }));
+    const t0 = Date.now();
+    const trades = backtestSymbol(bars, sym, P);
+    return { name: String((cfg[who] && cfg[who].name) || who).slice(0, 40), params: P, trades, stats: duelStats(trades, Date.now() - t0) };
+  };
+  const A = mk('a'), B = mk('b');
+  let winner = 'DRAW';
+  if (Math.abs(A.stats.netR - B.stats.netR) > 1e-9) winner = A.stats.netR > B.stats.netR ? 'A' : 'B';
+  else if (A.stats.tpN !== B.stats.tpN) winner = A.stats.tpN > B.stats.tpN ? 'A' : 'B';
+  return {
+    sym, tf, source: r.source, barsTotal: all.length, win: bars.length,
+    from: bars[0].t, to: bars[bars.length - 1].t,
+    bars: bars.map(b => ({ t: b.t, o: r6(b.o), h: r6(b.h), l: r6(b.l), c: r6(b.c) })),
+    ann: annotate(bars), A, B, winner,
+    marginR: r4(Math.abs(A.stats.netR - B.stats.netR)),
+    generatedAt: new Date().toISOString(),
+  };
+}
+
 /* ---------------- jobs + history ---------------- */
 function create(opts) {
   const dataDir = (opts && opts.dataDir) || __dirname;
@@ -424,8 +536,21 @@ function create(opts) {
     }).catch(e => { job.status = 'error'; job.error = e.message; log('[LAB] job ' + id + ' failed: ' + e.message); });
     return job;
   }
+  const duelJobs = new Map();
+  function startDuelJob(cfg) {
+    const id = 'duel-' + Date.now().toString(36) + Math.floor(Math.random() * 1e4);
+    const job = { id, status: 'running', startedAt: Date.now(), cfg: { sym: cfg && cfg.sym, tf: cfg && cfg.tf, win: cfg && cfg.win }, result: null, error: null };
+    duelJobs.set(id, job);
+    if (duelJobs.size > 12) duelJobs.delete(duelJobs.keys().next().value);
+    runDuel(cfg || {}).then(res => {
+      job.status = 'done'; job.result = res; job.finishedAt = Date.now();
+      log('[LAB] duel ' + id + ' done ' + res.A.name + ' ' + res.A.stats.netR + 'R vs ' + res.B.name + ' ' + res.B.stats.netR + 'R winner=' + res.winner);
+    }).catch(e => { job.status = 'error'; job.error = e.message; log('[LAB] duel ' + id + ' failed: ' + e.message); });
+    return job;
+  }
   return {
-    parseIdea, cleanParams, startJob,
+    parseIdea, cleanParams, startJob, startDuelJob,
+    getDuelJob: id => duelJobs.get(id) || null,
     getJob: id => jobs.get(id) || null,
     getHistory: () => history,
     universes: { crypto: CRYPTO, fxmajors: FXMAJ, all: ALL24 },

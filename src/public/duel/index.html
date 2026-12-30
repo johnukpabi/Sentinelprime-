@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategy Duel — Two Agents, Same Chart</title>
+<link rel="stylesheet" href="/vane/styles.css?v=5">
+<style>
+  /* v2.3.115 STRATEGY DUEL - split-screen agent race (reference: @spikecharting VS reel),
+     but the racers are real rule engines on real bars, winner decided by net R after costs. */
+  .duelWrap{max-width:1080px;margin:0 auto;padding:14px 12px 44px}
+  .duelPanel{margin-bottom:14px}
+  .duelGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .duelGrid label{font-size:10.5px;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px}
+  .duelGrid select{width:100%;background:#0a101d;border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:9px 10px;font-size:13.5px}
+  .agentDesc{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+  .agentDesc b{color:var(--gold2)}
+  .labBtn{background:linear-gradient(180deg,#f4d67a,#c9a120);color:#1a1206;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:14px;letter-spacing:.04em;cursor:pointer}
+  .labBtn:disabled{opacity:.45;cursor:wait}
+  .labBtn2{background:transparent;color:var(--gold2);border:1px solid rgba(212,175,55,.5);border-radius:12px;padding:11px 18px;font-weight:700;font-size:13px;cursor:pointer}
+  #duelStatus{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:18px}
+  /* VS stage */
+  .vsBand{display:flex;align-items:stretch;gap:8px}
+  .vsCol{flex:1 1 0;min-width:0}
+  .vsHead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .vsIcon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#14100a;flex:0 0 auto}
+  .vsIcon.a{background:linear-gradient(160deg,#f4d67a,#c9a120)}
+  .vsIcon.b{background:linear-gradient(160deg,#5eead4,#0d9488);color:#04211d}
+  .vsName{font-weight:800;font-size:12.5px;letter-spacing:.04em;line-height:1.25}
+  .vsName small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;line-height:1.35}
+  .vsMid{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-left:1px solid rgba(94,234,212,.35);border-right:1px solid rgba(232,193,90,.35);padding:6px 2px}
+  .vsNum{font-size:15px;font-weight:900;letter-spacing:.02em;text-align:center;line-height:1.15}
+  .vsNum.a{color:#f4d67a}.vsNum.b{color:#5eead4}
+  .vsBadge{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold2);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:#0a101d}
+  .vsClock{font-size:10.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+  canvas.chart{width:100%;height:300px;display:block;background:#070b14;border:1px solid var(--line2);border-radius:12px}
+  canvas.race{width:100%;height:74px;display:block;background:#070b14;border:1px solid var(--line2);border-radius:12px}
+  .chkRow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chk{font-size:9.5px;letter-spacing:.04em;padding:3px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);background:#0a101d}
+  .chk.on{border-color:rgba(47,213,152,.6);color:#7ef0bc;background:rgba(47,213,152,.08)}
+  .chk.onA{border-color:rgba(232,193,90,.7);color:#f4d67a;background:rgba(232,193,90,.1)}
+  .chk.onB{border-color:rgba(94,234,212,.7);color:#5eead4;background:rgba(94,234,212,.1)}
+  .liveR{font-size:12px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+  .ctlRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  #progBar{flex:1 1 160px;height:8px;background:#0a101d;border:1px solid var(--line2);border-radius:99px;overflow:hidden}
+  #progFill{height:100%;width:0%;background:linear-gradient(90deg,#c9a120,#f4d67a)}
+  #resultPanel{display:none;border:2px solid rgba(232,193,90,.55);background:rgba(232,193,90,.06);border-radius:16px;padding:16px;text-align:center}
+  #trophy{font-size:44px;line-height:1}
+  #winnerLine{font-size:19px;font-weight:900;letter-spacing:.03em;margin:6px 0 2px}
+  #winnerSub{font-size:13px;color:var(--muted);line-height:1.55}
+  .statTbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  .statTbl th,.statTbl td{padding:7px 8px;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
+  .statTbl th:first-child,.statTbl td:first-child{text-align:left;color:var(--muted)}
+  .pos{color:#7ef0bc}.neg{color:#fb7185}
+  .srcLine{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  @media (max-width:560px){ canvas.chart{height:240px} .vsMid{flex-basis:60px} .vsNum{font-size:12.5px} .vsBadge{width:32px;height:32px;font-size:11px} }
+</style>
+</head>
+<body>
+<div class="duelWrap">
+  <header class="hd">
+    <div class="medal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></div>
+    <div>
+      <h1>STRATEGY DUEL</h1>
+      <p class="sub">TWO AGENTS · SAME CHART · SAME BARS · NET R AFTER COSTS WINS</p>
+    </div>
+  </header>
+  <nav class="pills">
+    <a class="pill" href="/">&#8592; PRIME</a>
+    <a class="pill" href="/vane/">VANE</a>
+    <a class="pill" href="/lab/">STRATEGY LAB</a>
+    <span class="pill on" id="duelState">READY</span>
+  </nav>
+
+  <section class="panel duelPanel">
+    <div class="duelGrid">
+      <div><label>SYMBOL</label><select id="symSel"></select></div>
+      <div><label>TIMEFRAME</label><select id="tfSel"><option>5m</option><option>15m</option><option selected>1H</option></select></div>
+      <div><label>WINDOW (BARS)</label><select id="winSel"><option>250</option><option selected>400</option><option>700</option><option>1100</option></select></div>
+      <div><label>REPLAY SPEED</label><select id="speedSel"><option value="3">3 bars/s</option><option value="10" selected>10 bars/s</option><option value="30">30 bars/s</option><option value="120">120 bars/s</option></select></div>
+    </div>
+    <div class="duelGrid" style="margin-top:12px">
+      <div><label>AGENT A (LEFT · GOLD)</label><select id="agentASel"></select></div>
+      <div><label>AGENT B (RIGHT · TEAL)</label><select id="agentBSel"></select></div>
+    </div>
+    <div class="agentDesc" id="agentDesc"></div>
+    <div class="ctlRow">
+      <button class="labBtn" id="btnRun">RUN DUEL</button>
+      <button class="labBtn2" id="btnPlay" disabled>&#10074;&#10074; PAUSE</button>
+      <button class="labBtn2" id="btnSkip" disabled>SKIP TO END &#9654;&#9654;</button>
+      <div id="progBar"><div id="progFill"></div></div>
+    </div>
+    <div id="duelStatus">Pick two agents, then RUN DUEL. Both trade the exact same real bars (OANDA first) with the same costs — the replay draws structure, sweeps, order blocks and FVGs computed from the bars as they appear.</div>
+  </section>
+
+  <section class="panel duelPanel" id="stagePanel" style="display:none">
+    <div class="vsBand">
+      <div class="vsCol">
+        <div class="vsHead"><div class="vsIcon a" id="iconA">A</div><div class="vsName" id="nameA">—<small id="subA"></small></div></div>
+        <canvas class="chart" id="chartA"></canvas>
+        <div class="liveR" id="liveA"></div>
+        <div class="chkRow" id="chkA"></div>
+      </div>
+      <div class="vsMid">
+        <div class="vsNum a" id="numA">0.00R</div>
+        <div class="vsBadge">VS</div>
+        <div class="vsNum b" id="numB">0.00R</div>
+        <div class="vsClock" id="raceClock">00:00.0<br><span id="barCount"></span></div>
+      </div>
+      <div class="vsCol">
+        <div class="vsHead"><div class="vsIcon b" id="iconB">B</div><div class="vsName" id="nameB">—<small id="subB"></small></div></div>
+        <canvas class="chart" id="chartB"></canvas>
+        <div class="liveR" id="liveB"></div>
+        <div class="chkRow" id="chkB"></div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <canvas class="race" id="raceCanvas"></canvas>
+      <div class="srcLine" id="raceLine"></div>
+    </div>
+  </section>
+
+  <section id="resultPanel">
+    <div id="trophy">&#127942;</div>
+    <div id="winnerLine"></div>
+    <div id="winnerSub"></div>
+    <table class="statTbl"><thead><tr><th></th><th id="thA">A</th><th id="thB">B</th></tr></thead><tbody id="statBody"></tbody></table>
+    <div class="srcLine" id="resultSrc"></div>
+    <div class="ctlRow" style="justify-content:center">
+      <button class="labBtn" id="btnRematch">REMATCH</button>
+      <a class="labBtn2" href="/lab/" style="text-decoration:none">OPEN STRATEGY LAB</a>
+    </div>
+    <div class="srcLine">A duel win is a race result on one window — not proof. Before any rule goes live it must still pass the house rule in Strategy Lab (net positive after costs in both halves, breadth, forward paper).</div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var AGENTS = {
+  trend:{name:'TREND RUNNER', desc:'Supertrend flip · 50-bar swing stop (+0.25 ATR buffer) · TP 1.5R', params:{entry:'stFlip',stopMode:'swing',swingN:50,tpMult:1.5,session:'any',direction:'both'}},
+  ema:{name:'EMA CROSSER', desc:'EMA 9/21 cross · ATR×2 stop · TP 2R', params:{entry:'emaCross',stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
+  don:{name:'DONCHIAN RACER', desc:'20-bar Donchian breakout · ATR×2 stop · TP 2R', params:{entry:'donchian',donN:20,stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
+  macd:{name:'MACD SURFER', desc:'MACD histogram cross · ATR×1.5 · TP 1.5R · SMA50 trend gate', params:{entry:'macdCross',stopMode:'atr',atrMult:1.5,tpMult:1.5,session:'any',direction:'both',htfFilter:true}},
+  rsi:{name:'RSI REBOUND', desc:'RSI crosses back above 50 · ATR×1.5 · TP 1R · long only with SMA50 gate', params:{entry:'rsiPullback',stopMode:'atr',atrMult:1.5,tpMult:1,session:'any',direction:'long',htfFilter:true}},
+  vwap:{name:'VWAP BOUNCER', desc:'Price crosses back over VWAP · ATR×1.5 · TP 1.5R', params:{entry:'vwapBounce',stopMode:'atr',atrMult:1.5,tpMult:1.5,session:'any',direction:'both'}}
+};
+var SYMS = ['BTC','ETH','SOL','XRP','GOLD','EURUSD','GBPUSD','USDJPY','SPX','INDEX'];
+SYMS.forEach(function(s){ var o=document.createElement('option'); o.textContent=s; $('symSel').appendChild(o); });
+Object.keys(AGENTS).forEach(function(k){
+  [$('agentASel'),$('agentBSel')].forEach(function(sel){ var o=document.createElement('option'); o.value=k; o.textContent=AGENTS[k].name; sel.appendChild(o); });
+});
+$('agentASel').value='trend'; $('agentBSel').value='ema';
+function desc(){
+  $('agentDesc').innerHTML = '<b>A — '+AGENTS[$('agentASel').value].name+':</b> '+AGENTS[$('agentASel').value].desc+' &nbsp;·&nbsp; <b>B — '+AGENTS[$('agentBSel').value].name+':</b> '+AGENTS[$('agentBSel').value].desc;
+}
+$('agentASel').addEventListener('change',desc); $('agentBSel').addEventListener('change',desc); desc();
+
+var R=null, cur=70, playing=false, rafId=null, lastTs=0, replaySecs=0, cumA=[], cumB=[], ema9=[], ema21=[], chkDefs=[];
+var CHK = [
+  ['Structure', function(e){ return e.kind==='pivot'; }],
+  ['Liquidity', function(e){ return e.kind==='pivot'; }],
+  ['Averages', function(e){ return e.kind==='emaX'; }],
+  ['Trend', function(e){ return e.kind==='break' && e.label==='BOS'; }],
+  ['Sweep', function(e){ return e.kind==='sweep'; }],
+  ['CHoCH·BOS', function(e){ return e.kind==='break'; }],
+  ['Order Block', function(e){ return e.kind==='ob'; }],
+  ['FVG', function(e){ return e.kind==='fvg'; }],
+  ['Fibonacci', function(e){ return e.kind==='fib'; }]
+];
+function fmtR(x){ return (x>0?'+':'')+(+x).toFixed(2)+'R'; }
+function fmtClock(sec){ var m=Math.floor(sec/60), s=sec-m*60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s.toFixed(1); }
+function emaArr(vals,k){ var out=new Array(vals.length).fill(null), a=2/(k+1), v=null;
+  for(var i=0;i<vals.length;i++){ v = v==null? vals[i] : vals[i]*a+v*(1-a); out[i]=v; } return out; }
+function firstIdx(pred){ for(var i=0;i<R.ann.length;i++){ if(pred(R.ann[i])) return R.ann[i].seen!=null?R.ann[i].seen:R.ann[i].i; } return Infinity; }
+function buildChk(agent){
+  var defs = CHK.map(function(c){ return {label:c[0], at:firstIdx(c[1])}; });
+  defs.push({label:'Entry·SL·TP', at: agent.trades.length? agent.trades[0].i0 : Infinity});
+  return defs;
+}
+function realizedAt(trades, cum){ return cum[Math.min(cur|0, cum.length-1)]||0; }
+
+function prep(result){
+  R = result; cur = 70; replaySecs = 0;
+  var closes = R.bars.map(function(b){return b.c;});
+  ema9 = emaArr(closes,9); ema21 = emaArr(closes,21);
+  function cumOf(trades){ var c=new Array(R.bars.length).fill(0), run=0, byBar={};
+    trades.forEach(function(t){ byBar[t.i1]=(byBar[t.i1]||0)+t.netR; });
+    for(var i=0;i<R.bars.length;i++){ run += byBar[i]||0; c[i]=run; } return c; }
+  cumA = cumOf(R.A.trades); cumB = cumOf(R.B.trades);
+  chkDefs = { A: buildChk(R.A), B: buildChk(R.B) };
+  $('nameA').innerHTML = R.A.name + '<small>'+R.A.params.entry+' · '+R.sym+' '+R.tf+'</small>';
+  $('nameB').innerHTML = R.B.name + '<small>'+R.B.params.entry+' · '+R.sym+' '+R.tf+'</small>';
+  $('iconA').textContent = R.A.name.split(' ').map(function(w){return w[0];}).join('').slice(0,2);
+  $('iconB').textContent = R.B.name.split(' ').map(function(w){return w[0];}).join('').slice(0,2);
+  $('thA').textContent = R.A.name; $('thB').textContent = R.B.name;
+  $('raceLine').textContent = 'Race strip: cumulative realized net R (booked at trade exit) · gold = A · teal = B';
+}
+
+function drawSide(cv, agent, color, emaC){
+  if(!R) return;
+  var ci = Math.min(cur|0, R.bars.length-1);
+  var dpr = window.devicePixelRatio||1;
+  var W = cv.clientWidth, H = cv.clientHeight; if(!W||!H) return;
+  if(cv.width !== W*dpr || cv.height !== H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+  var g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,W,H);
+  var start = Math.max(0, ci-149), end = ci, span = Math.max(10, end-start+1);
+  var padL=6, padR=44, padT=12, padB=16;
+  var cw = (W-padL-padR)/span, ch = H-padT-padB;
+  var mn=Infinity, mx=-Infinity, i, b;
+  for(i=start;i<=end;i++){ b=R.bars[i]; if(b.l<mn)mn=b.l; if(b.h>mx)mx=b.h; }
+  R.ann.forEach(function(e){
+    if(e.seen!=null && e.seen>ci) return;
+    if(e.top!=null && e.i1!=null && e.i1>=start && e.i0<=end){ mn=Math.min(mn,e.bot); mx=Math.max(mx,e.top); }
+    if(e.kind==='fib' && e.i1>=start) e.levels.forEach(function(lv){ mn=Math.min(mn,lv.px); mx=Math.max(mx,lv.px); });
+  });
+  agent.trades.forEach(function(t){
+    if(t.i0>ci || t.i1<start) return;
+    var tt = Math.min(t.i1, ci);
+    mn=Math.min(mn,t.stop,t.entry); mx=Math.max(mx,t.tp,t.entry);
+    if(tt>t.i0){ mn=Math.min(mn,t.stop); mx=Math.max(mx,t.tp); }
+  });
+  if(!isFinite(mn)||!isFinite(mx)||mx<=mn){ mx=(mn||1)*1.01+1e-9; mn=(mn||1)*0.99; }
+  var pad=(mx-mn)*0.08; mx+=pad; mn-=pad;
+  var X=function(idx){ return padL+(idx-start+0.5)*cw; };
+  var Y=function(p){ return padT+(mx-p)/(mx-mn)*ch; };
+  /* zones: OB / FVG / Fib */
+  R.ann.forEach(function(e){
+    if(e.seen!=null && e.seen>ci) return;
+    if(e.kind==='ob'||e.kind==='fvg'){
+      if(e.i1<start||e.i0>end) return;
+      var x0=X(Math.max(e.i0,start)), x1=X(Math.min(e.i1,end)+1);
+      g.fillStyle = e.kind==='ob' ? (e.dir>0?'rgba(47,213,152,0.13)':'rgba(246,70,93,0.13)') : 'rgba(96,150,255,0.10)';
+      g.fillRect(x0, Y(e.top), Math.max(1,x1-x0), Math.max(1,Y(e.bot)-Y(e.top)));
+      g.fillStyle = e.kind==='ob' ? 'rgba(150,220,190,0.85)' : 'rgba(150,180,255,0.85)';
+      g.font='8px sans-serif'; g.fillText(e.kind==='ob'?'ORDER BLOCK':'FVG', x0+2, Y(e.top)+9);
+    }
+    if(e.kind==='fib' && ci>=e.seen && ci<=e.i1 && e.i1>=start){
+      var fx0=X(Math.max(e.i0,start)), fx1=X(Math.min(e.i1,end)+1);
+      e.levels.forEach(function(lv){
+        g.strokeStyle='rgba(232,197,90,0.45)'; g.setLineDash([4,4]);
+        g.beginPath(); g.moveTo(fx0,Y(lv.px)); g.lineTo(fx1,Y(lv.px)); g.stroke(); g.setLineDash([]);
+        g.fillStyle='rgba(232,197,90,0.8)'; g.font='8px sans-serif'; g.fillText(lv.label, fx1-16, Y(lv.px)-2);
+      });
+    }
+  });
+  /* grid price labels */
+  g.font='9px sans-serif'; g.fillStyle='rgba(148,163,184,0.8)';
+  for(i=0;i<=3;i++){ var p=mn+(mx-mn)*i/3; g.fillText(p>=1?p.toFixed(2):p.toFixed(4), W-padR+4, Y(p)+3); }
+  /* candles */
+  var bw=Math.max(1,cw*0.62);
+  for(i=start;i<=end;i++){
+    b=R.bars[i]; var up=b.c>=b.o, col= up?'#2ebd85':'#f6465d';
+    g.strokeStyle=col; g.beginPath(); g.moveTo(X(i),Y(b.h)); g.lineTo(X(i),Y(b.l)); g.stroke();
+    g.fillStyle=col;
+    var y0=Y(Math.max(b.o,b.c)), y1=Y(Math.min(b.o,b.c));
+    g.fillRect(X(i)-bw/2, y0, bw, Math.max(1,y1-y0));
+  }
+  /* averages */
+  function line(arr,col){ g.strokeStyle=col; g.lineWidth=1; g.beginPath(); var started=false;
+    for(var j=start;j<=end;j++){ if(arr[j]==null) continue; var x=X(j),y=Y(arr[j]); if(!started){g.moveTo(x,y);started=true;} else g.lineTo(x,y); } g.stroke(); }
+  line(ema9,'rgba(232,197,90,0.55)'); line(ema21,'rgba(96,150,255,0.55)');
+  /* structure / sweep / break labels */
+  g.font='bold 8.5px sans-serif';
+  var lastPivX=-99, lastSwpX=-99, lastBrkX=-99;
+  R.ann.forEach(function(e){
+    if(e.seen!=null && e.seen>ci) return;
+    if(e.i<start||e.i>end) return;
+    if(e.kind==='pivot'){
+      if(X(e.i)-lastPivX<10) return; lastPivX=X(e.i);
+      g.fillStyle = (e.label==='HH'||e.label==='LH') ? 'rgba(251,146,60,0.9)' : 'rgba(94,234,212,0.9)';
+      g.fillText(e.label, X(e.i)-6, (e.label==='HH'||e.label==='LH')? Y(e.px)-3 : Y(e.px)+10);
+    } else if(e.kind==='sweep'){
+      if(X(e.i)-lastSwpX<30) return; lastSwpX=X(e.i);
+      g.strokeStyle='rgba(232,197,90,0.5)'; g.setLineDash([3,3]);
+      g.beginPath(); g.moveTo(X(Math.max(start,e.i-8)),Y(e.px)); g.lineTo(X(Math.min(end,e.i+8)),Y(e.px)); g.stroke(); g.setLineDash([]);
+      g.fillStyle='#f4d67a'; g.fillText(e.side==='sell'?'SWEEP':'SWEEP', X(e.i)-12, Y(e.px)+(e.side==='sell'?11:-4));
+    } else if(e.kind==='break'){
+      if(X(e.i)-lastBrkX<30) return; lastBrkX=X(e.i);
+      g.fillStyle = e.label==='CHoCH' ? '#fb923c' : 'rgba(226,232,240,0.85)';
+      g.fillText(e.label, X(e.i)+2, Y(e.px)+(e.dir>0?-4:10));
+    }
+  });
+  /* agent trades */
+  agent.trades.forEach(function(t){
+    if(t.i0>ci || t.i0<start-40) return;
+    var dirn = t.dir==='LONG'?1:-1;
+    var risk = Math.abs(t.entry-t.stop)||1e-9;
+    var upto = Math.min(t.i1, ci);
+    if(t.i0>=start){
+      var x0=X(t.i0);
+      g.fillStyle = dirn>0? '#2ebd85':'#f6465d';
+      g.beginPath(); g.moveTo(x0, Y(t.entry)+(dirn>0?9:-9));
+      g.lineTo(x0-4, Y(t.entry)+(dirn>0?2:-2)); g.lineTo(x0+4, Y(t.entry)+(dirn>0?2:-2)); g.closePath(); g.fill();
+    }
+    if(upto>t.i0){
+      var xa=X(Math.max(t.i0,start)), xb=X(upto);
+      g.fillStyle='rgba(47,213,152,0.10)'; g.fillRect(xa, Y(Math.max(t.entry,t.tp)), Math.max(1,xb-xa), Math.max(1,Math.abs(Y(t.tp)-Y(t.entry))));
+      g.fillStyle='rgba(246,70,93,0.10)'; g.fillRect(xa, Y(Math.min(t.entry,t.stop)), Math.max(1,xb-xa), Math.max(1,Math.abs(Y(t.stop)-Y(t.entry))));
+      g.strokeStyle='rgba(246,70,93,0.8)'; g.setLineDash([5,3]);
+      g.beginPath(); g.moveTo(xa,Y(t.stop)); g.lineTo(xb,Y(t.stop)); g.stroke();
+      g.strokeStyle='rgba(47,213,152,0.8)';
+      g.beginPath(); g.moveTo(xa,Y(t.tp)); g.lineTo(xb,Y(t.tp)); g.stroke(); g.setLineDash([]);
+      g.font='bold 8.5px sans-serif';
+      g.fillStyle='#f6465d'; g.fillText('SL', xb+2, Y(t.stop)+3);
+      g.fillStyle='#2ebd85'; g.fillText('TP', xb-10, Y(t.tp)-2);
+      if(t.i1>ci){
+        var fr=(R.bars[ci].c-t.entry)*dirn/risk;
+        g.font='bold 11px sans-serif';
+        g.fillStyle = fr>=0? '#3ddc97':'#fb7185';
+        g.fillText(fmtR(fr), Math.max(padL,xb-44), Y(R.bars[ci].c)+(dirn>0?-8:16));
+      }
+    }
+    if(t.i1<=ci && t.i1>=start){
+      g.font='bold 10px sans-serif';
+      g.fillStyle = t.tp? '#3ddc97' : (t.netR>0? '#3ddc97':'#fb7185');
+      g.fillText(t.tp?'✓':(t.netR>0?'✓':'✗'), X(t.i1)-3, Y(t.entry)+(dirn>0?-6:14));
+    }
+  });
+  /* current price tag */
+  var last=R.bars[ci];
+  g.fillStyle = last.c>=last.o? 'rgba(46,189,133,0.9)':'rgba(246,70,93,0.9)';
+  g.fillRect(W-padR+1, Y(last.c)-7, padR-2, 14);
+  g.fillStyle='#04120c'; g.font='bold 8.5px sans-serif';
+  g.fillText(last.c>=1?last.c.toFixed(2):last.c.toFixed(4), W-padR+4, Y(last.c)+3);
+}
+
+function drawRace(){
+  var cv=$('raceCanvas'); if(!R) return;
+  var dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight; if(!W||!H) return;
+  if(cv.width!==W*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+  var g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  var padL=8,padR=8,padT=8,padB=12,w=W-padL-padR,h=H-padT-padB;
+  var mn=0,mx=0,i;
+  for(i=70;i<R.bars.length;i++){ mn=Math.min(mn,cumA[i],cumB[i]); mx=Math.max(mx,cumA[i],cumB[i]); }
+  if(mx-mn<1){ mx=1; mn=-1; }
+  var Y=function(v){ return padT+(mx-v)/(mx-mn)*h; };
+  var X=function(idx){ return padL+(idx-70)/Math.max(1,R.bars.length-1-70)*w; };
+  g.strokeStyle='rgba(148,163,184,0.4)'; g.setLineDash([3,3]);
+  g.beginPath(); g.moveTo(padL,Y(0)); g.lineTo(padL+w,Y(0)); g.stroke(); g.setLineDash([]);
+  function pl(cum,col){ g.strokeStyle=col; g.lineWidth=2; g.beginPath();
+    for(var j=70;j<=(cur|0)&&j<R.bars.length;j++){ var x=X(j),y=Y(cum[j]); j===70?g.moveTo(x,y):g.lineTo(x,y); } g.stroke(); lastX=X(Math.min(cur|0,R.bars.length-1)); }
+  var lastX=padL; pl(cumA,'#e8c15a'); pl(cumB,'#2dd4bf');
+  g.fillStyle='#e8c15a'; g.beginPath(); g.arc(lastX,Y(cumA[Math.min(cur|0,R.bars.length-1)]),3,0,7); g.fill();
+  g.fillStyle='#2dd4bf'; g.beginPath(); g.arc(lastX,Y(cumB[Math.min(cur|0,R.bars.length-1)]),3,0,7); g.fill();
+  g.font='9px sans-serif'; g.fillStyle='rgba(148,163,184,0.9)';
+  g.fillText('A '+fmtR(cumA[Math.min(cur|0,R.bars.length-1)]), padL+2, 10);
+  g.fillStyle='#5eead4'; g.fillText('B '+fmtR(cumB[Math.min(cur|0,R.bars.length-1)]), padL+62, 10);
+}
+
+function renderChk(which){
+  var defs=chkDefs[which], el=$(which==='A'?'chkA':'chkB');
+  if(!el.children.length){ defs.forEach(function(d){ var s=document.createElement('span'); s.className='chk'; s.textContent=d.label; el.appendChild(s); }); }
+  defs.forEach(function(d,i){ var c=el.children[i]; if(!c) return;
+    var on=cur>=d.at; c.className='chk'+(on?(' on'+which):''); });
+}
+
+function draw(){
+  if(!R) return;
+  drawSide($('chartA'), R.A, '#e8c15a');
+  drawSide($('chartB'), R.B, '#2dd4bf');
+  drawRace();
+  var ra=realizedAt(R.A.trades,cumA), rb=realizedAt(R.B.trades,cumB);
+  $('numA').textContent=fmtR(ra); $('numB').textContent=fmtR(rb);
+  $('numA').style.color = ra>=0? '#7ef0bc':'#fb7185';
+  $('numB').style.color = rb>=0? '#7ef0bc':'#fb7185';
+  var ci=Math.min(cur|0,R.bars.length-1);
+  var openA=R.A.trades.filter(function(t){return t.i0<=ci&&t.i1>ci;}).length;
+  var openB=R.B.trades.filter(function(t){return t.i0<=ci&&t.i1>ci;}).length;
+  $('liveA').innerHTML = '<span style="color:#f4d67a">A net</span> '+fmtR(ra)+' <span style="color:var(--muted)">· trades closed '+R.A.trades.filter(function(t){return t.i1<=ci;}).length+(openA?' · <span style="color:#7ef0bc">IN TRADE</span>':'')+'</span>';
+  $('liveB').innerHTML = '<span style="color:#5eead4">B net</span> '+fmtR(rb)+' <span style="color:var(--muted)">· trades closed '+R.B.trades.filter(function(t){return t.i1<=ci;}).length+(openB?' · <span style="color:#7ef0bc">IN TRADE</span>':'')+'</span>';
+  $('raceClock').innerHTML = fmtClock(replaySecs)+'<br><span id="barCount">bar '+ci+' / '+(R.bars.length-1)+'</span>';
+  $('progFill').style.width = (ci/(R.bars.length-1)*100).toFixed(1)+'%';
+  renderChk('A'); renderChk('B');
+}
+
+function loop(ts){
+  if(!playing) return;
+  if(!lastTs) lastTs=ts;
+  var dt=(ts-lastTs)/1000; lastTs=ts;
+  var sp=parseFloat($('speedSel').value)||10;
+  cur += sp*dt; replaySecs += dt;
+  if(cur>=R.bars.length-1){ cur=R.bars.length-1; draw(); finish(); return; }
+  draw();
+  rafId=requestAnimationFrame(loop);
+}
+function play(){ if(!R||playing) return; if(cur>=R.bars.length-1) cur=70;
+  playing=true; lastTs=0; $('btnPlay').innerHTML='❚❚ PAUSE'; $('duelState').textContent='RACING';
+  rafId=requestAnimationFrame(loop); }
+function pause(){ playing=false; if(rafId) cancelAnimationFrame(rafId); $('btnPlay').innerHTML='▶ PLAY'; $('duelState').textContent='PAUSED'; }
+
+function statRow(label, a, b, cls){
+  return '<tr><td>'+label+'</td><td class="'+(cls?cls(a):'')+'">'+a+'</td><td class="'+(cls?cls(b):'')+'">'+b+'</td></tr>';
+}
+function finish(){
+  pause(); $('duelState').textContent='FINISHED';
+  var w=R.winner, name = w==='A'?R.A.name : w==='B'?R.B.name : null;
+  var sA=R.A.stats, sB=R.B.stats;
+  $('trophy').innerHTML = w==='DRAW' ? '🤝' : '🏆';
+  $('winnerLine').textContent = w==='DRAW' ? 'DEAD HEAT — '+fmtR(sA.netR)+' vs '+fmtR(sB.netR)
+    : name+' WINS by '+Math.abs(R.marginR)+'R';
+  var bothNeg = sA.netR<0 && sB.netR<0;
+  $('winnerSub').innerHTML = w==='DRAW' ? 'Identical net result on this window.'
+    : (bothNeg ? 'Neither agent made money after costs on this window — the winner lost less. A duel win is <b>not</b> proof of edge.'
+       : 'Net after costs on the same '+R.win+' real bars. Engine speed: A '+sA.engineMs+' ms vs B '+sB.engineMs+' ms (full-window backtest).');
+  var sgn=function(v){ return v>0?'pos':(v<0?'neg':''); };
+  $('statBody').innerHTML =
+    statRow('Trades', sA.n, sB.n) +
+    statRow('TP hits', sA.tpN, sB.tpN) +
+    statRow('Winning trades', sA.winN, sB.winN) +
+    statRow('Net R (after costs)', fmtR(sA.netR), fmtR(sB.netR), function(v){ return sgn(parseFloat(v)); }) +
+    statRow('Gross R', fmtR(sA.grossR), fmtR(sB.grossR), function(v){ return sgn(parseFloat(v)); }) +
+    statRow('Avg net R / trade', fmtR(sA.avgNetR), fmtR(sB.avgNetR));
+  var d0=new Date(R.from), d1=new Date(R.to);
+  $('resultSrc').textContent = R.sym+' '+R.tf+' · data: '+R.source+' · '+R.win+' bars · '+d0.toISOString().slice(0,16).replace('T',' ')+' → '+d1.toISOString().slice(0,16).replace('T',' ')+' UTC · run '+R.generatedAt.slice(0,19).replace('T',' ')+' · rules: A = '+R.A.params.entry+'/'+R.A.params.stopMode+' stop/TP '+R.A.params.tpMult+'R · B = '+R.B.params.entry+'/'+R.B.params.stopMode+' stop/TP '+R.B.params.tpMult+'R';
+  $('resultPanel').style.display='block';
+  $('resultPanel').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function pollJob(id){
+  return fetch('/api/lab/duel/job?id='+encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){
+    if(j.status==='done') return j.result;
+    if(j.status==='error') throw new Error(j.error||'duel failed');
+    return new Promise(function(res,rej){ setTimeout(function(){ pollJob(id).then(res,rej); },1500); });
+  });
+}
+function run(){
+  var aKey=$('agentASel').value, bKey=$('agentBSel').value;
+  var body={ sym:$('symSel').value, tf:$('tfSel').value, win:parseInt($('winSel').value,10),
+    a:{name:AGENTS[aKey].name, params:AGENTS[aKey].params},
+    b:{name:AGENTS[bKey].name, params:AGENTS[bKey].params} };
+  $('btnRun').disabled=true; $('btnPlay').disabled=true; $('btnSkip').disabled=true;
+  $('duelState').textContent='FETCHING BARS';
+  $('duelStatus').textContent='Fetching real '+body.sym+' '+body.tf+' bars (OANDA first) and running both agents on the identical window…';
+  $('resultPanel').style.display='none';
+  fetch('/api/lab/duel/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok||!j.jobId) throw new Error(j.error||'could not start duel');
+      return pollJob(j.jobId);
+    }).then(function(result){
+      prep(result);
+      $('stagePanel').style.display='block';
+      ['chkA','chkB'].forEach(function(id){ $(id).innerHTML=''; });
+      $('btnRun').disabled=false; $('btnPlay').disabled=false; $('btnSkip').disabled=false;
+      $('duelState').textContent='READY';
+      $('duelStatus').textContent='Both agents ran the same '+result.win+' bars from '+result.source+'. Press PLAY — candles replay bar by bar; each agent takes its own trades live on the replay.';
+      draw();
+      play();
+    }).catch(function(e){
+      $('btnRun').disabled=false; $('duelState').textContent='ERROR';
+      $('duelStatus').textContent='Duel failed: '+e.message+' — if you are not signed in as owner the lab routes stay locked.';
+    });
+}
+$('btnRun').addEventListener('click',run);
+$('btnRematch').addEventListener('click',run);
+$('btnPlay').addEventListener('click',function(){ playing?pause():play(); });
+$('btnSkip').addEventListener('click',function(){ if(!R) return; cur=R.bars.length-1; replaySecs+=10; draw(); finish(); });
+window.addEventListener('resize',function(){ draw(); });
+})();
+</script>
+</body>
+</html>
