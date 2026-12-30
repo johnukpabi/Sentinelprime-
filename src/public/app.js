@@ -5113,6 +5113,7 @@ window.PRIME_GO = function (p, o) {
     if (p === 'chat') { try { if (!document.querySelector('#jvO.on') && window.JOHN) JOHN.close(); } catch {} window.PCHAT && PCHAT.open(); return 'chat'; }
     if (p === 'john') { window.JOHN && JOHN.open(); return 'john'; }
     if (p === 'vane') { try { location.href = '/vane/'; } catch (e) {} return 'vane'; }   /* v2.3.89 Vane Sentinel page */
+    if (p === 'lab' || p === 'strategy' || p === 'quant') { try { location.href = '/lab/'; } catch (e) {} return 'lab'; }   /* v2.3.114 Strategy Lab */
     if (p === 'board' || p === 's3' || p === 'meridian' || p === 'signalboard') { try { location.href = '/s3/'; } catch (e) {} return 'board'; }   /* v2.3.108 signal board seat */
     const t = T[p]; if (!t) return '';
     if (t === 'owner' && !(typeof ME !== 'undefined' && ME && ME.owner)) return '';
