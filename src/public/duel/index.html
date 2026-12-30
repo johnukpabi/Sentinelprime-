@@ -157,7 +157,7 @@
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
 var AGENTS = {
-  trend:{name:'TREND RUNNER', desc:'Supertrend flip · 50-bar swing stop (+0.25 ATR buffer) · TP 1.5R', params:{entry:'stFlip',stopMode:'swing',swingN:50,tpMult:1.5,session:'any',direction:'both'}},
+  trend:{name:'TREND RUNNER', desc:'Supertrend flip · 100-bar swing stop (+0.25 ATR buffer, cap 2%) · TP 1.5R · ENHANCED v2.3.117: losses halved on the 24-window grid (-13R -> -6R); full-history Lab proof still FAILS both halves — damage cut, not a live edge', params:{entry:'stFlip',stopMode:'swing',swingN:100,tpMult:1.5,session:'any',direction:'both'}},
   ema:{name:'EMA CROSSER', desc:'EMA 9/21 cross · ATR×2 stop · TP 2R', params:{entry:'emaCross',stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
   don:{name:'DONCHIAN RACER', desc:'20-bar Donchian breakout · ATR×2 stop · TP 2R', params:{entry:'donchian',donN:20,stopMode:'atr',atrMult:2,tpMult:2,session:'any',direction:'both'}},
   macd:{name:'MACD SURFER', desc:'MACD histogram cross · ATR×1.5 · TP 1.5R · SMA50 trend gate', params:{entry:'macdCross',stopMode:'atr',atrMult:1.5,tpMult:1.5,session:'any',direction:'both',htfFilter:true}},
