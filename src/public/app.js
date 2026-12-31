@@ -2005,6 +2005,13 @@ function renderOwner() {
   </div>
   <div data-owg="mem">${memCard()}${accCard()}</div>
   <div data-owg="trade">${(CTX = CTX_OWNER || CTX, ctCard())}${flCard()}</div>
+  <div data-owg="fxai"><div class="hdr" style="margin-top:14px"><span class="lbl">📊 Sentinel FX AI</span></div>
+  <div style="background:linear-gradient(135deg,#0a1a2a,#08090c);border:1.5px solid #2f6a8a;border-radius:14px;padding:14px;margin-top:10px">
+    <div style="display:flex;align-items:center;gap:10px"><b style="flex:1;color:#8ec5ff;font-size:13px;letter-spacing:1px">📊 SENTINEL FX AI</b></div>
+    <div class="mut" style="font-size:11.5px;margin-top:8px;line-height:1.5">Your separate FX AI app — live dashboard, smart-money signals, scanner, price alerts, trade journal and performance. It runs on its own server with its own sign-in. This button takes you straight there.</div>
+    <a class="btn gold" id="fxaiGo" href="#" style="display:block;text-align:center;text-decoration:none;width:100%;margin-top:12px;box-sizing:border-box;padding:13px">🚀 Open Sentinel FX AI</a>
+    <div class="mut" id="fxaiNote" style="font-size:11px;margin-top:8px;line-height:1.45">Checking the FX AI address…</div>
+  </div></div>
   <div data-owg="alerts"><div class="hdr" style="margin-top:14px"><span class="lbl">👑 Owner notifications</span></div>
   ${(function(){
     const on = OW.lockOn !== false;
@@ -2081,6 +2088,15 @@ function renderOwner() {
     try { await navigator.clipboard.writeText(u); toast('Secure device link copied · send it to the new device'); } catch (x) { toast('Copy the one-use link below to the new device'); }
   } catch (e) { toast(e.message || 'Could not create a device link'); } eb.disabled = false; };
   $('#owOut').onclick = async () => { try { await post('api/owner/forget', { key: owKey, endpoint: await pushEndpoint() }); } catch {} owKey = ''; LS.set('owKey', ''); LS.set('meOwn', 0); OW = null; toast('Logged out'); try { const r = await fetch('api/me', { cache: 'no-store', credentials: 'same-origin' }); if (r.status === 401) { location.replace('/login'); return; } } catch {} renderOwner(); };
+  /* v2.3.119 📊 FX AI section: owner-only link to the Sentinel FX AI app (address from server FXAI_URL; unset = honest not-set note, no fake button) */
+  const fxGo = el.querySelector('#fxaiGo');
+  if (fxGo && !window.VIEWER) {
+    const fxNote = el.querySelector('#fxaiNote');
+    const applyFx = u => { if (!fxGo.isConnected) return; if (u) { fxGo.href = u; if (fxNote) fxNote.textContent = 'Opens the FX AI app at ' + u.replace(/^https?:\/\//, '').replace(/\/$/, '') + '. You sign in there with your FX AI account.'; } else { fxGo.style.display = 'none'; if (fxNote) fxNote.innerHTML = '⚠️ The FX AI web address is not set on this server yet. Set the server env <code>FXAI_URL</code> to the FX AI app address and restart Prime — the button appears only when the address is real.'; } };
+    if (typeof window.__fxaiUrl === 'string') applyFx(window.__fxaiUrl);
+    else fetch('api/fxai', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).then(j => { window.__fxaiUrl = (j && j.url) || ''; applyFx(window.__fxaiUrl); }).catch(() => applyFx(''));
+  }
+  if (window.VIEWER) setTimeout(() => { const b = el.querySelector('[data-owgo="fxai"]'); if (b) b.style.display = 'none'; }, 0);
   if (window.VIEWER) vBanner(el);
 }
 /* v2.0.68 👁 view-only banner + no log-out / test buttons for viewers */
@@ -5695,8 +5711,8 @@ try { const g0 = new URLSearchParams(location.search); if (g0.get('go')) setTime
 
 /* ═════════ v1.9.38 owner panel in 6 simple sections · ☰ Menu settings moved inside (owner Nov 14) */
 var OWP = null, OWBOX = null;
-const OWG = [['home', '🏠 Overview', 'App users, devices online and recent activity.'], ['mem', '🎟 Members', 'Make and manage access codes for members.'], ['trade', '🤖 Trading', 'cTrader auto-trade and forming trades. Real-money switches are here.'], ['set', '⚙ Settings', 'App look, quality pass mark, signal settings and markets on/off.'], ['alerts', '🔔 Alerts', 'Your owner alerts, phone alerts, voice and pop-up.'], ['sys', '🛠 System', 'Live data feeds, agent console and log out.']];
-const owGcur = () => { const g = LS.get('owG', 'home'); return OWG.some(x => x[0] === g) ? g : 'home'; };
+const OWG = [['home', '🏠 Overview', 'App users, devices online and recent activity.'], ['mem', '🎟 Members', 'Make and manage access codes for members.'], ['trade', '🤖 Trading', 'cTrader auto-trade and forming trades. Real-money switches are here.'], ['fxai', '📊 FX AI', 'Open the Sentinel FX AI app — dashboard, signals, alerts and journal.'], ['set', '⚙ Settings', 'App look, quality pass mark, signal settings and markets on/off.'], ['alerts', '🔔 Alerts', 'Your owner alerts, phone alerts, voice and pop-up.'], ['sys', '🛠 System', 'Live data feeds, agent console and log out.']];
+const owGcur = () => { const g = LS.get('owG', 'home'); return OWG.some(x => x[0] === g) && !(window.VIEWER && g === 'fxai') ? g : 'home'; };   /* v2.3.119 viewers never land on the FX AI section */
 function owMoreShort(el) {
   el.dataset.done = '';
   el.innerHTML = `<button class="btn gold" id="bOwner" style="width:100%;font-size:16px;padding:14px">👑 Open Owner panel</button>
