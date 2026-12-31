@@ -5716,9 +5716,17 @@ const owGcur = () => { const g = LS.get('owG', 'home'); return OWG.some(x => x[0
 function owMoreShort(el) {
   el.dataset.done = '';
   el.innerHTML = `<button class="btn gold" id="bOwner" style="width:100%;font-size:16px;padding:14px">👑 Open Owner panel</button>
-  <div class="mut" style="font-size:11.5px;margin:7px 0 16px;text-align:center;line-height:1.45">All your settings are in the Owner panel now: members, auto-trade, markets, signal settings, alerts and system.</div>
+  <div class="mut" style="font-size:11.5px;margin:7px 0 12px;text-align:center;line-height:1.45">All your settings are in the Owner panel now: members, auto-trade, markets, signal settings, alerts and system.</div>
+  <button class="btn" id="fxaiGo2" style="width:100%;margin-bottom:14px;display:none">📊 Open Sentinel FX AI</button>
   ${SNAP ? '' : '<button class="btn" id="bTut" style="width:100%;margin-bottom:14px">🎬 Watch the intro video (7½ min)</button>'}${aimHtml()}
   <div class="note n" style="margin-top:18px">Sentinel FX Prime by Greg Ballerz (GB_FX). Trading is risky. Not financial advice.</div>`;
+  /* v2.3.120 📊 owner More-tab shortcut to FX AI (same server FXAI_URL gate as the panel section) */
+  const fx2 = document.getElementById('fxaiGo2');
+  if (fx2 && !window.VIEWER) {
+    const show2 = u => { if (!fx2.isConnected) return; if (u) { fx2.style.display = ''; fx2.onclick = () => { location.href = u; }; } };
+    if (typeof window.__fxaiUrl === 'string') show2(window.__fxaiUrl);
+    else fetch('api/fxai', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).then(j => { window.__fxaiUrl = (j && j.url) || ''; show2(window.__fxaiUrl); }).catch(() => {});
+  }
   const c = $('#console'); if (c) c.style.display = 'none';
 }
 function owSplit() {
